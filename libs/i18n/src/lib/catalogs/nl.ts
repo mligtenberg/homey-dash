@@ -710,6 +710,7 @@ export const NL: Record<string, string> = {
   'For a screen that is too slow to hear it itself': 'Voor een scherm dat te traag is om het zelf te horen',
   'Only {done} of {total} changes went through': 'Maar {done} van de {total} wijzigingen lukte',
   'Homey did not do it': 'Homey deed het niet',
+  'Wait a moment': 'Wacht even',
   "I'm listening": 'Ik luister',
   'One moment…': 'Een moment…',
   'Timer for {length}': 'Timer voor {length}',

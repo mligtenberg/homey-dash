@@ -23,9 +23,15 @@ export const RESULT_MS = 6_000;
 const VOICE_BASE = '/voice/';
 /** The score (0 to 1) from which the voice service counts the wake word as said, when it hears it for a screen (`WAKE_THRESHOLD` in its app.py); the detector on a screen has its own. */
 export const SERVER_WAKE_THRESHOLD = 0.5;
-/** How much of the audio before the wake word goes with it; how long a command may take to come. */
-const PREROLL = 16000 * 2;
+/**
+ * How much of the audio from before the screen heard the wake word goes with it. The detector fires about 0.3 s after "hey jarvis"
+ * ends, so this holds the end of the phrase and the start of a command said straight after it; more (it was 2 s) puts the whole
+ * phrase in front of the command, which makes Whistle take the sentence for English.
+ */
+const PREROLL = 16000 * 0.8;
 const SESSION_MS = 12_000;
+/** After the wake word the screen says "wait a moment" this long before "I'm listening" and its cue: someone who talks at once is not yet heard as the command, the audio from before it goes along. */
+export const READY_MS = 600;
 /** Below this loudness (and 3 times the room's own) the detector rests; it keeps going for GATE_TAIL blocks of 80 ms after the sound, and starts from GATE_PREROLL blocks before it. */
 const GATE_MIN = 0.012;
 const GATE_TAIL = 20;
@@ -191,6 +197,7 @@ export interface VoiceResult {
 /** What a screen shows of voice: nothing, waiting for a command, working it out, or the answer. */
 export type VoicePhase =
   | { kind: 'off' }
+  | { kind: 'waking' }
   | { kind: 'awake' }
   | { kind: 'thinking'; heard?: string }
   | { kind: 'result'; result: VoiceResult };
@@ -207,8 +214,9 @@ export type VoiceEvent =
 export function nextPhase(phase: VoicePhase, event: VoiceEvent): VoicePhase {
   switch (event.type) {
     case 'state':
-      if (event.state === 'awake') return phase.kind === 'result' ? phase : { kind: 'awake' };
-      if (event.state === 'thinking') return phase.kind === 'awake' ? { kind: 'thinking' } : phase;
+      // While the screen asks to wait a moment it is not listening yet; a timer makes it 'awake'.
+      if (event.state === 'awake') return phase.kind === 'result' || phase.kind === 'waking' ? phase : { kind: 'awake' };
+      if (event.state === 'thinking') return phase.kind === 'awake' || phase.kind === 'waking' ? { kind: 'thinking' } : phase;
       if (event.state === 'idle') return phase.kind === 'result' ? phase : { kind: 'off' };
       return phase;
     case 'heard':
@@ -268,6 +276,7 @@ export class Voice {
   private detector?: Detector;
   private session?: ReturnType<typeof setTimeout>;
   private clear?: ReturnType<typeof setTimeout>;
+  private ready?: ReturnType<typeof setTimeout>;
   private stopped = true;
   /** When the microphone last delivered audio; a screen that went idle can have it taken away without saying so. */
   private lastBlock = 0;
@@ -357,6 +366,7 @@ export class Voice {
   /** Takes an event the way HomeyDash sends it; also how a screen is tried without a microphone. */
   receive(event: VoiceEvent) {
     clearTimeout(this.clear);
+    if (event.type === 'result' || (event.type === 'state' && event.state === 'thinking')) clearTimeout(this.ready);
     const before = this.phase().kind;
     this.phase.update((phase) => nextPhase(phase, event));
     const after = this.phase().kind;
@@ -366,7 +376,7 @@ export class Voice {
   }
 
   // The wake word is listened for here on the screen (microWakeWord's "hey jarvis", run in the browser), so no audio
-  // leaves the screen until it is said. Then the last two seconds and what follows go to HomeyDash, which has the command
+  // leaves the screen until it is said. Then the last 0.8 s and what follows go to HomeyDash, which has the command
   // understood and carried out, and answers with how it went.
   private async start(retry = false) {
     this.stopped = false;
@@ -452,6 +462,7 @@ export class Voice {
     };
     const end = () => {
       clearTimeout(this.session);
+      clearTimeout(this.ready);
       this.ws?.close();
       this.ws = undefined;
       ww.reset();
@@ -463,8 +474,14 @@ export class Voice {
       }
     };
     const trigger = () => {
-      this.phase.set({ kind: 'awake' });
-      playCue('listen');
+      this.phase.set({ kind: 'waking' });
+      clearTimeout(this.ready);
+      // Only now is the screen really listening: say so, and play the cue.
+      this.ready = setTimeout(() => {
+        if (this.phase().kind !== 'waking') return;
+        this.phase.set({ kind: 'awake' });
+        playCue('listen');
+      }, READY_MS);
       const ws = (this.ws = new WebSocket(
         `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/api/voice/listen?screen=${screenId()}`,
       ));
@@ -636,6 +653,8 @@ export class VoiceFeedback {
   protected readonly shown = computed(() => {
     const phase = this.phase();
     switch (phase.kind) {
+      case 'waking':
+        return { tone: 'neutral', icon: null, main: t('Wait a moment'), sub: '' };
       case 'awake':
         return { tone: 'neutral', icon: LucideMic, main: t("I'm listening"), sub: '' };
       case 'thinking':
