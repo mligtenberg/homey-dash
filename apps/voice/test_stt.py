@@ -151,3 +151,11 @@ def test_whistle_gets_keywords_and_no_prompt(mgr, tmp_path, monkeypatch):
     monkeypatch.setattr(mgr, "_whistle", lambda opt: Fake())
     assert mgr.transcribe([0.0], "a prompt", ["Keuken"]) == "zet het licht aan"
     assert seen == {"language": "nl", "keywords": ["Keuken"]}
+
+
+def test_keywords_keep_whistle_dutch():
+    import app as voice_app
+
+    kw = voice_app.keywords("Jarvis")
+    # Without the verb and the numbers, a fast "zet een timer voor vijf seconden" came out as "set een timer for faith seconden".
+    assert {"zet", "stop", "vijf", "seconden", "minuten", "uur"} <= set(kw)

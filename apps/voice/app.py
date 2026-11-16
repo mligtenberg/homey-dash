@@ -90,13 +90,18 @@ def prompt(wake_words: str = WAKE) -> str:
               " Zet een timer voor vijf seconden. Zet een timer voor tien minuten. Stop de timer.")
 
 
+# Spoken fast, Whistle takes "zet een timer voor vijf seconden" for English ("set a timer for faith seconds"); naming the Dutch
+# verb and the numbers keeps it in Dutch. The exact list matters (it is chaotic): see test_keywords_keep_whistle_dutch.
+NUMBER_KEYWORDS = ["een", "twee", "drie", "vier", "vijf", "zes", "zeven", "acht", "negen", "tien", "vijftien", "twintig", "dertig", "veertig", "vijftig", "zestig"]
+
+
 def keywords(wake_words: str = WAKE) -> list[str]:
     """What Whistle is biased towards (it takes words, not a prompt): the wake phrase, the rooms, the verbs and the timer units ("vijf seconden" came out as "waif schonden" without them)."""
     try:
         zones = source.get()["zones"]
     except CatalogUnavailable:
         zones = []
-    return [wake_words.split(",")[0].strip().title(), *sorted(set(zones)), "timer", "dim", "warmer", "licht", "lichten", "procent", "seconden", "minuten", "uur"]
+    return [wake_words.split(",")[0].strip().title(), *sorted(set(zones)), "timer", "dim", "warmer", "licht", "lichten", "procent", "seconden", "minuten", "uur", "zet", "stop", *NUMBER_KEYWORDS]
 
 
 models = stt.Manager()
