@@ -154,6 +154,11 @@ export class Realtime {
     return this.hub.invoke<PlexSnapshot>('Plex');
   }
 
+  /** The server's clock (ms since the epoch), to correct for a screen whose own clock is off. */
+  serverTime() {
+    return this.hub.invoke<number>('ServerTime');
+  }
+
   /** The timers every screen shares; changes that follow arrive as `Timers`. */
   timers() {
     return this.hub.invoke<TimerView[]>('Timers');

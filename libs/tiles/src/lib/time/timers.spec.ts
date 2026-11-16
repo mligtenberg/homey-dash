@@ -99,9 +99,22 @@ describe('Timers', () => {
   it('takes the backend\'s timers when it connects', async () => {
     realtime.timerList = [{ id: 'kept', seconds: 60, end: Date.now() + 60_000, paused: 20_000, name: 'Roast', sound: 'nonsense' }];
     realtime.reconnect();
-    await Promise.resolve();
-    await Promise.resolve();
+    await vi.advanceTimersByTimeAsync(0);
     expect(timers.timers()).toMatchObject([{ id: 'kept', paused: 20_000, name: 'Roast', sound: 'beep' }]);
+  });
+
+  it('counts a timer from the server\'s clock when this screen\'s own is behind', async () => {
+    realtime.serverClockOffset = 4_000;
+    // Set by voice on the server, for five seconds from the server's now.
+    realtime.timerList = [{ id: 'voice', seconds: 5, end: Date.now() + 4_000 + 5_000, paused: null, name: null, sound: 'beep' }];
+    realtime.reconnect();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(timerLeft(only(), timers.now())).toBe(5_000);
+    vi.advanceTimersByTime(2_000);
+    expect(timerLeft(only(), timers.now())).toBe(3_000);
+    // A timer started on this screen is stamped in server time too, so other screens see the same length.
+    timers.add(60);
+    expect(timers.timers().find((t) => t.seconds === 60)!.end - (Date.now() + 4_000)).toBe(60_000);
   });
 
   it('cuts off the sound at once when the timer that rings is stopped', () => {

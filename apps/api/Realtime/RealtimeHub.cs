@@ -67,6 +67,10 @@ public sealed class RealtimeHub(
     // Every Plex account's libraries, and what plays now. Changes that follow arrive as Plex and PlexSessions.
     public PlexSnapshot Plex() => plexWatcher.Snapshot;
 
+    // The server's clock (ms since the epoch). Timers end at an absolute time, so a screen whose own clock is off works out the
+    // difference with this, instead of showing a timer too long or too short.
+    public long ServerTime() => time.GetUtcNow().ToUnixTimeMilliseconds();
+
     // The timers every screen shares. Changes that follow arrive as Timers.
     public Task<List<TimerView>> Timers() => TimerEndpoints.ListAsync(db, Context.ConnectionAborted);
 

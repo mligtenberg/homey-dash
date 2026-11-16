@@ -113,6 +113,13 @@ export class FakeRealtime implements Partial<Realtime> {
     return this.plexSnapshot;
   }
 
+  /** What the server's clock says; tests move it away from the screen's to see timers corrected. */
+  serverClockOffset = 0;
+
+  async serverTime() {
+    return Date.now() + this.serverClockOffset;
+  }
+
   /** The shared timers, kept as the backend keeps them: saving or removing one tells every listener, this one too. */
   timerList: TimerView[] = [];
 

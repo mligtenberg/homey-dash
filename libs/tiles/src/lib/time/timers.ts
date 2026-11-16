@@ -105,6 +105,8 @@ export class Timers {
   readonly timers = signal<Timer[]>(load());
   /** The time now (ms), ticking each second while any timer exists. */
   readonly now = signal(Date.now());
+  /** How far the server's clock is ahead of this screen's (ms). A timer's end is a server time, so a screen whose clock is off would show it too long or too short. */
+  private offset = 0;
   /** What the modal starts a new timer with; the sound is the one last picked. */
   readonly draft = signal<TimerDraft>({ hours: 0, minutes: 5, seconds: 0, name: '', sound: lastSound() });
 
@@ -126,14 +128,31 @@ export class Timers {
     for (const event of ['pointerdown', 'keydown']) window.addEventListener(event, () => this.unlock(), { capture: true, passive: true });
     // What was missed while the connection was down arrives with the list again.
     this.realtime.on('Timers', (timers) => this.replace(normalizeAll(timers)));
-    this.realtime.whenConnected(() => void this.realtime.timers().then((timers) => this.replace(normalizeAll(timers)), () => undefined));
+    this.realtime.whenConnected(() => void this.syncClock().then(() => this.realtime.timers()).then((timers) => this.replace(normalizeAll(timers)), () => undefined));
+  }
+
+  /** The time now by the server's clock (ms): what timers' ends are compared with. */
+  private clock() {
+    return Date.now() + this.offset;
+  }
+
+  /** Measures the server's clock against this screen's, halfway through the round trip; keeps the old offset when the server can't say. */
+  private async syncClock() {
+    try {
+      const sent = Date.now();
+      const server = await this.realtime.serverTime();
+      this.offset = server - (sent + Date.now()) / 2;
+      this.now.set(this.clock());
+    } catch {
+      // An older server has no clock to ask; timers then run on this screen's own.
+    }
   }
 
   add(seconds: number, name = '', sound: TimerSound = this.draft().sound) {
     if (seconds <= 0) return;
     this.unlock();
     void this.load(sound);
-    this.save({ id: crypto.randomUUID(), seconds, end: Date.now() + seconds * 1000, name: name.trim() || undefined, sound });
+    this.save({ id: crypto.randomUUID(), seconds, end: this.clock() + seconds * 1000, name: name.trim() || undefined, sound });
   }
 
   /** Starts a timer from what the modal is set to. */
@@ -197,7 +216,7 @@ export class Timers {
   private change(id: string, fn: (timer: Timer, now: number) => Timer) {
     const timer = this.timers().find((t) => t.id === id);
     if (!timer) return;
-    const now = Date.now();
+    const now = this.clock();
     this.now.set(now);
     this.save(fn(timer, now));
   }
@@ -218,7 +237,7 @@ export class Timers {
 
   /** Cuts off the sound of every timer that no longer rings, at once: stopped, restarted, paused or given more time. */
   private silence(timers: Timer[]) {
-    const now = Date.now();
+    const now = this.clock();
     const ringing = new Set(timers.filter((t) => t.paused === undefined && t.end <= now).map((t) => t.sound));
     for (const [sound, sources] of this.playing) {
       if (ringing.has(sound)) continue;
@@ -241,7 +260,7 @@ export class Timers {
 
   private sync() {
     if (this.timers().length && !this.tick) {
-      this.now.set(Date.now());
+      this.now.set(this.clock());
       this.tick = setInterval(() => this.onTick(), 1000);
     } else if (!this.timers().length && this.tick) {
       clearInterval(this.tick);
@@ -250,7 +269,7 @@ export class Timers {
   }
 
   private onTick() {
-    this.now.set(Date.now());
+    this.now.set(this.clock());
     const ringing = this.timers().filter((t) => t.paused === undefined && t.end <= this.now());
     if (!ringing.length) {
       this.rung = 0;
