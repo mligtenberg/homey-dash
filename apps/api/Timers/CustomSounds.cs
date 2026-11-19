@@ -76,12 +76,12 @@ public static class CustomSoundEndpoints
             return Results.Ok(new SoundView(sound.SoundId, sound.Name, Url(sound.Id), sound.Content.Length));
         });
 
-        // What rang with it beeps instead, so no timer or display is left naming a sound that is gone.
+        // What rang with it rings with the default instead, so no timer or display is left naming a sound that is gone.
         sounds.MapDelete("/{id:guid}", async (Guid id, HomeyDashDbContext db, CancellationToken ct) =>
         {
             var soundId = CustomSound.Prefix + id;
             if (await db.CustomSounds.Where(s => s.Id == id).ExecuteDeleteAsync(ct) == 0) return Results.NotFound();
-            await db.Timers.Where(t => t.Sound == soundId).ExecuteUpdateAsync(s => s.SetProperty(t => t.Sound, "beep"), ct);
+            await db.Timers.Where(t => t.Sound == soundId).ExecuteUpdateAsync(s => s.SetProperty(t => t.Sound, TimerView.DefaultSound), ct);
             await db.Displays.Where(d => d.TimerSound == soundId).ExecuteUpdateAsync(s => s.SetProperty(d => d.TimerSound, (string?)null), ct);
             return Results.NoContent();
         });

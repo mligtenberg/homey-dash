@@ -1,0 +1,1222 @@
+{
+ "schema": "music-production/v1",
+ "title": "Bell Tower Auction",
+ "version": "1.0.r1",
+ "brief": "Timer alarm for a wall tablet across the room: heard from the first beat, pleasant on repeat, a one-shot of 10-15 s that ends on a cadence and decays.",
+ "style": "orchestral/minimalist",
+ "clock": {
+  "bars": 6,
+  "meter": [
+   4,
+   4
+  ],
+  "tempo": [
+   [
+    0,
+    132
+   ]
+  ],
+  "tail_seconds": 3.5
+ },
+ "sections": [
+  {
+   "id": "bidding",
+   "start_bar": 0,
+   "bars": 4,
+   "intent": "Rows of bells, each round a step higher, the gavel rattling between them"
+  },
+  {
+   "id": "sold",
+   "start_bar": 4,
+   "bars": 2,
+   "intent": "Sold: the whole tower on one chord over the tam-tam"
+  }
+ ],
+ "tracks": [
+  {
+   "id": "bells",
+   "name": "bells",
+   "role": "melody",
+   "engine": "soundfont",
+   "program": 14,
+   "bank": 0,
+   "drums": false,
+   "range": [
+    60,
+    77
+   ],
+   "notes": [
+    {
+     "id": "bells_b000_n000",
+     "on": 0.0,
+     "duration": 1.6,
+     "pitch": 72,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b000_n001",
+     "on": 0.5,
+     "duration": 1.6,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b000_n002",
+     "on": 1.0,
+     "duration": 1.6,
+     "pitch": 69,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b000_n003",
+     "on": 1.5,
+     "duration": 1.6,
+     "pitch": 67,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b000_n004",
+     "on": 2.0,
+     "duration": 1.6,
+     "pitch": 65,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b000_n005",
+     "on": 2.5,
+     "duration": 1.6,
+     "pitch": 64,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b000_n006",
+     "on": 3.0,
+     "duration": 1.6,
+     "pitch": 62,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b000_n007",
+     "on": 3.5,
+     "duration": 1.6,
+     "pitch": 60,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b001_n008",
+     "on": 4.0,
+     "duration": 1.6,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b001_n009",
+     "on": 4.5,
+     "duration": 1.6,
+     "pitch": 72,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b001_n010",
+     "on": 5.0,
+     "duration": 1.6,
+     "pitch": 67,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b001_n011",
+     "on": 5.5,
+     "duration": 1.6,
+     "pitch": 69,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b001_n012",
+     "on": 6.0,
+     "duration": 1.6,
+     "pitch": 64,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b001_n013",
+     "on": 6.5,
+     "duration": 1.6,
+     "pitch": 65,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b001_n014",
+     "on": 7.0,
+     "duration": 1.6,
+     "pitch": 60,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b001_n015",
+     "on": 7.5,
+     "duration": 1.6,
+     "pitch": 62,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b002_n016",
+     "on": 8.0,
+     "duration": 1.6,
+     "pitch": 74,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b002_n017",
+     "on": 8.5,
+     "duration": 1.6,
+     "pitch": 73,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b002_n018",
+     "on": 9.0,
+     "duration": 1.6,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b002_n019",
+     "on": 9.5,
+     "duration": 1.6,
+     "pitch": 69,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b002_n020",
+     "on": 10.0,
+     "duration": 1.6,
+     "pitch": 67,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b002_n021",
+     "on": 10.5,
+     "duration": 1.6,
+     "pitch": 66,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b002_n022",
+     "on": 11.0,
+     "duration": 1.6,
+     "pitch": 64,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b002_n023",
+     "on": 11.5,
+     "duration": 1.6,
+     "pitch": 62,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b003_n024",
+     "on": 12.0,
+     "duration": 1.6,
+     "pitch": 75,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b003_n025",
+     "on": 12.5,
+     "duration": 1.6,
+     "pitch": 76,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b003_n026",
+     "on": 13.0,
+     "duration": 1.6,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b003_n027",
+     "on": 13.5,
+     "duration": 1.6,
+     "pitch": 73,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b003_n028",
+     "on": 14.0,
+     "duration": 1.6,
+     "pitch": 68,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b003_n029",
+     "on": 14.5,
+     "duration": 1.6,
+     "pitch": 69,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b003_n030",
+     "on": 15.0,
+     "duration": 1.6,
+     "pitch": 64,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b003_n031",
+     "on": 15.5,
+     "duration": 1.6,
+     "pitch": 66,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b004_n032",
+     "on": 16.0,
+     "duration": 4,
+     "pitch": 65,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b004_n033",
+     "on": 16.0,
+     "duration": 4,
+     "pitch": 69,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b004_n034",
+     "on": 16.0,
+     "duration": 4,
+     "pitch": 72,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b004_n035",
+     "on": 16.0,
+     "duration": 4,
+     "pitch": 77,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b004_n036",
+     "on": 17.5,
+     "duration": 2,
+     "pitch": 72,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "bells_b004_n037",
+     "on": 18.0,
+     "duration": 2,
+     "pitch": 77,
+     "phrase": "main",
+     "articulation": "normal"
+    }
+   ],
+   "performance": {
+    "notes": {
+     "bells_b000_n000": {
+      "velocity": 97,
+      "timing_ms": -1.34,
+      "gate": 1.0222
+     },
+     "bells_b000_n001": {
+      "velocity": 74,
+      "timing_ms": -1.6,
+      "gate": 1.0183
+     },
+     "bells_b000_n002": {
+      "velocity": 79,
+      "timing_ms": -2.52,
+      "gate": 1.0207
+     },
+     "bells_b000_n003": {
+      "velocity": 71,
+      "timing_ms": -6.93,
+      "gate": 1.0288
+     },
+     "bells_b000_n004": {
+      "velocity": 78,
+      "timing_ms": -10.07,
+      "gate": 1.0241
+     },
+     "bells_b000_n005": {
+      "velocity": 73,
+      "timing_ms": -9.34,
+      "gate": 1.0344
+     },
+     "bells_b000_n006": {
+      "velocity": 74,
+      "timing_ms": -5.04,
+      "gate": 1.0224
+     },
+     "bells_b000_n007": {
+      "velocity": 71,
+      "timing_ms": -7.01,
+      "gate": 1.0433
+     },
+     "bells_b001_n008": {
+      "velocity": 97,
+      "timing_ms": -5.26,
+      "gate": 1.0418
+     },
+     "bells_b001_n009": {
+      "velocity": 73,
+      "timing_ms": 5.31,
+      "gate": 1.054
+     },
+     "bells_b001_n010": {
+      "velocity": 82,
+      "timing_ms": 7.7,
+      "gate": 1.0332
+     },
+     "bells_b001_n011": {
+      "velocity": 77,
+      "timing_ms": -1.15,
+      "gate": 1.039
+     },
+     "bells_b001_n012": {
+      "velocity": 81,
+      "timing_ms": 0.64,
+      "gate": 1.0164
+     },
+     "bells_b001_n013": {
+      "velocity": 74,
+      "timing_ms": -1.28,
+      "gate": 1.0354
+     },
+     "bells_b001_n014": {
+      "velocity": 80,
+      "timing_ms": 4.59,
+      "gate": 1.0331
+     },
+     "bells_b001_n015": {
+      "velocity": 74,
+      "timing_ms": -12.04,
+      "gate": 1.0405
+     },
+     "bells_b002_n016": {
+      "velocity": 105,
+      "timing_ms": -12.13,
+      "gate": 1.0467
+     },
+     "bells_b002_n017": {
+      "velocity": 79,
+      "timing_ms": -12.99,
+      "gate": 1.0472
+     },
+     "bells_b002_n018": {
+      "velocity": 80,
+      "timing_ms": -6.85,
+      "gate": 1.0398
+     },
+     "bells_b002_n019": {
+      "velocity": 74,
+      "timing_ms": -5.95,
+      "gate": 1.0309
+     },
+     "bells_b002_n020": {
+      "velocity": 79,
+      "timing_ms": -0.25,
+      "gate": 1.0178
+     },
+     "bells_b002_n021": {
+      "velocity": 75,
+      "timing_ms": 1.0,
+      "gate": 1.0098
+     },
+     "bells_b002_n022": {
+      "velocity": 79,
+      "timing_ms": 7.07,
+      "gate": 1.0033
+     },
+     "bells_b002_n023": {
+      "velocity": 74,
+      "timing_ms": 3.88,
+      "gate": 0.996
+     },
+     "bells_b003_n024": {
+      "velocity": 100,
+      "timing_ms": -3.61,
+      "gate": 0.9919
+     },
+     "bells_b003_n025": {
+      "velocity": 78,
+      "timing_ms": -5.55,
+      "gate": 1.0032
+     },
+     "bells_b003_n026": {
+      "velocity": 82,
+      "timing_ms": 2.41,
+      "gate": 0.9924
+     },
+     "bells_b003_n027": {
+      "velocity": 75,
+      "timing_ms": -2.63,
+      "gate": 0.9833
+     },
+     "bells_b003_n028": {
+      "velocity": 81,
+      "timing_ms": -3.93,
+      "gate": 0.9839
+     },
+     "bells_b003_n029": {
+      "velocity": 76,
+      "timing_ms": 0.82,
+      "gate": 0.9884
+     },
+     "bells_b003_n030": {
+      "velocity": 80,
+      "timing_ms": 0.29,
+      "gate": 0.9822
+     },
+     "bells_b003_n031": {
+      "velocity": 75,
+      "timing_ms": -0.33,
+      "gate": 0.9858
+     },
+     "bells_b004_n032": {
+      "velocity": 111,
+      "timing_ms": 6.43,
+      "gate": 1.0017
+     },
+     "bells_b004_n033": {
+      "velocity": 112,
+      "timing_ms": 6.43,
+      "gate": 1.0017
+     },
+     "bells_b004_n034": {
+      "velocity": 113,
+      "timing_ms": 6.43,
+      "gate": 1.0017
+     },
+     "bells_b004_n035": {
+      "velocity": 115,
+      "timing_ms": 6.43,
+      "gate": 1.0017
+     },
+     "bells_b004_n036": {
+      "velocity": 94,
+      "timing_ms": 9.07,
+      "gate": 0.9904
+     },
+     "bells_b004_n037": {
+      "velocity": 101,
+      "timing_ms": 3.77,
+      "gate": 1.0098
+     }
+    },
+    "cc": []
+   },
+   "mix": {
+    "level_dbfs": -18,
+    "level_mode": "active_rms",
+    "pan": 0.0,
+    "highpass": 60,
+    "lowpass": 16000,
+    "reverb_db": -14,
+    "delay_db": null,
+    "eq": [],
+    "automation": []
+   },
+   "soundfont": "vcsl",
+   "patch": {
+    "bank": 0,
+    "program": 14
+   }
+  },
+  {
+   "id": "gavel",
+   "name": "gavel",
+   "role": "accent",
+   "engine": "soundfont",
+   "program": 9,
+   "bank": 0,
+   "drums": false,
+   "range": [
+    84,
+    100
+   ],
+   "notes": [
+    {
+     "id": "gavel_b001_n000",
+     "on": 6.0,
+     "duration": 0.2,
+     "pitch": 96,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "gavel_b001_n001",
+     "on": 6.25,
+     "duration": 0.2,
+     "pitch": 96,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "gavel_b001_n002",
+     "on": 6.5,
+     "duration": 0.2,
+     "pitch": 96,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "gavel_b001_n003",
+     "on": 6.75,
+     "duration": 0.2,
+     "pitch": 96,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "gavel_b001_n004",
+     "on": 7.0,
+     "duration": 0.2,
+     "pitch": 96,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "gavel_b001_n005",
+     "on": 7.25,
+     "duration": 0.2,
+     "pitch": 96,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "gavel_b001_n006",
+     "on": 7.5,
+     "duration": 0.2,
+     "pitch": 96,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "gavel_b001_n007",
+     "on": 7.75,
+     "duration": 0.2,
+     "pitch": 96,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "gavel_b003_n008",
+     "on": 14.0,
+     "duration": 0.2,
+     "pitch": 100,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "gavel_b003_n009",
+     "on": 14.25,
+     "duration": 0.2,
+     "pitch": 100,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "gavel_b003_n010",
+     "on": 14.5,
+     "duration": 0.2,
+     "pitch": 100,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "gavel_b003_n011",
+     "on": 14.75,
+     "duration": 0.2,
+     "pitch": 100,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "gavel_b003_n012",
+     "on": 15.0,
+     "duration": 0.2,
+     "pitch": 100,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "gavel_b003_n013",
+     "on": 15.25,
+     "duration": 0.2,
+     "pitch": 100,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "gavel_b003_n014",
+     "on": 15.5,
+     "duration": 0.2,
+     "pitch": 100,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "gavel_b003_n015",
+     "on": 15.75,
+     "duration": 0.2,
+     "pitch": 100,
+     "phrase": "main",
+     "articulation": "normal"
+    }
+   ],
+   "performance": {
+    "notes": {
+     "gavel_b001_n000": {
+      "velocity": 68,
+      "timing_ms": 6.54,
+      "gate": 1.0
+     },
+     "gavel_b001_n001": {
+      "velocity": 74,
+      "timing_ms": 1.03,
+      "gate": 1.0
+     },
+     "gavel_b001_n002": {
+      "velocity": 81,
+      "timing_ms": 4.09,
+      "gate": 1.0
+     },
+     "gavel_b001_n003": {
+      "velocity": 81,
+      "timing_ms": 2.74,
+      "gate": 1.0
+     },
+     "gavel_b001_n004": {
+      "velocity": 88,
+      "timing_ms": -4.47,
+      "gate": 1.0
+     },
+     "gavel_b001_n005": {
+      "velocity": 90,
+      "timing_ms": -2.73,
+      "gate": 1.0
+     },
+     "gavel_b001_n006": {
+      "velocity": 93,
+      "timing_ms": -3.32,
+      "gate": 1.0
+     },
+     "gavel_b001_n007": {
+      "velocity": 97,
+      "timing_ms": -0.48,
+      "gate": 1.0
+     },
+     "gavel_b003_n008": {
+      "velocity": 70,
+      "timing_ms": 1.32,
+      "gate": 1.0
+     },
+     "gavel_b003_n009": {
+      "velocity": 72,
+      "timing_ms": 6.82,
+      "gate": 1.0
+     },
+     "gavel_b003_n010": {
+      "velocity": 78,
+      "timing_ms": 2.47,
+      "gate": 1.0
+     },
+     "gavel_b003_n011": {
+      "velocity": 82,
+      "timing_ms": -2.04,
+      "gate": 1.0
+     },
+     "gavel_b003_n012": {
+      "velocity": 81,
+      "timing_ms": -2.95,
+      "gate": 1.0
+     },
+     "gavel_b003_n013": {
+      "velocity": 88,
+      "timing_ms": -1.08,
+      "gate": 1.0
+     },
+     "gavel_b003_n014": {
+      "velocity": 94,
+      "timing_ms": -0.58,
+      "gate": 1.0
+     },
+     "gavel_b003_n015": {
+      "velocity": 105,
+      "timing_ms": -1.77,
+      "gate": 1.0
+     }
+    },
+    "cc": []
+   },
+   "mix": {
+    "level_dbfs": -25,
+    "level_mode": "active_rms",
+    "pan": 0.3,
+    "highpass": 60,
+    "lowpass": 16000,
+    "reverb_db": -16,
+    "delay_db": null,
+    "eq": [],
+    "automation": []
+   },
+   "soundfont": "iowa_perc",
+   "patch": {
+    "bank": 0,
+    "program": 9
+   }
+  },
+  {
+   "id": "crotales",
+   "name": "crotales",
+   "role": "texture",
+   "engine": "soundfont",
+   "program": 9,
+   "bank": 0,
+   "drums": false,
+   "range": [
+    84,
+    108
+   ],
+   "notes": [
+    {
+     "id": "crotales_b004_n000",
+     "on": 16.0,
+     "duration": 3,
+     "pitch": 89,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "crotales_b004_n001",
+     "on": 16.5,
+     "duration": 3,
+     "pitch": 96,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "crotales_b004_n002",
+     "on": 17.0,
+     "duration": 3,
+     "pitch": 101,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "crotales_b004_n003",
+     "on": 17.5,
+     "duration": 3,
+     "pitch": 108,
+     "phrase": "main",
+     "articulation": "normal"
+    }
+   ],
+   "performance": {
+    "notes": {
+     "crotales_b004_n000": {
+      "velocity": 98,
+      "timing_ms": -0.19,
+      "gate": 0.9883
+     },
+     "crotales_b004_n001": {
+      "velocity": 86,
+      "timing_ms": 4.16,
+      "gate": 0.9883
+     },
+     "crotales_b004_n002": {
+      "velocity": 79,
+      "timing_ms": -1.83,
+      "gate": 0.9788
+     },
+     "crotales_b004_n003": {
+      "velocity": 81,
+      "timing_ms": -5.79,
+      "gate": 1.0025
+     }
+    },
+    "cc": []
+   },
+   "mix": {
+    "level_dbfs": -27,
+    "level_mode": "active_rms",
+    "pan": -0.3,
+    "highpass": 60,
+    "lowpass": 16000,
+    "reverb_db": -14,
+    "delay_db": null,
+    "eq": [],
+    "automation": []
+   },
+   "soundfont": "iowa_perc",
+   "patch": {
+    "bank": 0,
+    "program": 10
+   }
+  },
+  {
+   "id": "timpani",
+   "name": "timpani",
+   "role": "bass",
+   "engine": "soundfont",
+   "program": 47,
+   "bank": 0,
+   "drums": false,
+   "range": [
+    38,
+    59
+   ],
+   "notes": [
+    {
+     "id": "timpani_b000_n000",
+     "on": 0.0,
+     "duration": 1.5,
+     "pitch": 48,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "timpani_b000_n001",
+     "on": 3.5,
+     "duration": 0.5,
+     "pitch": 48,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "timpani_b001_n002",
+     "on": 4.0,
+     "duration": 1.5,
+     "pitch": 43,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "timpani_b001_n003",
+     "on": 7.5,
+     "duration": 0.5,
+     "pitch": 43,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "timpani_b002_n004",
+     "on": 8.0,
+     "duration": 1.5,
+     "pitch": 50,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "timpani_b002_n005",
+     "on": 11.5,
+     "duration": 0.5,
+     "pitch": 50,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "timpani_b003_n006",
+     "on": 12.0,
+     "duration": 1.5,
+     "pitch": 52,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "timpani_b003_n007",
+     "on": 15.5,
+     "duration": 0.5,
+     "pitch": 52,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "timpani_b004_n008",
+     "on": 16.0,
+     "duration": 4,
+     "pitch": 41,
+     "phrase": "main",
+     "articulation": "normal"
+    }
+   ],
+   "performance": {
+    "notes": {
+     "timpani_b000_n000": {
+      "velocity": 91,
+      "timing_ms": 0.52,
+      "gate": 1.0036
+     },
+     "timpani_b000_n001": {
+      "velocity": 67,
+      "timing_ms": -3.85,
+      "gate": 0.9991
+     },
+     "timpani_b001_n002": {
+      "velocity": 88,
+      "timing_ms": 0.93,
+      "gate": 1.0224
+     },
+     "timpani_b001_n003": {
+      "velocity": 70,
+      "timing_ms": 4.33,
+      "gate": 1.014
+     },
+     "timpani_b002_n004": {
+      "velocity": 92,
+      "timing_ms": 2.64,
+      "gate": 1.0058
+     },
+     "timpani_b002_n005": {
+      "velocity": 73,
+      "timing_ms": 6.73,
+      "gate": 0.9842
+     },
+     "timpani_b003_n006": {
+      "velocity": 91,
+      "timing_ms": 13.0,
+      "gate": 0.9673
+     },
+     "timpani_b003_n007": {
+      "velocity": 67,
+      "timing_ms": 2.49,
+      "gate": 0.9817
+     },
+     "timpani_b004_n008": {
+      "velocity": 107,
+      "timing_ms": 6.79,
+      "gate": 0.9853
+     }
+    },
+    "cc": []
+   },
+   "mix": {
+    "level_dbfs": -23,
+    "level_mode": "active_rms",
+    "pan": 0.0,
+    "highpass": 30,
+    "lowpass": 16000,
+    "reverb_db": -16,
+    "delay_db": null,
+    "eq": [],
+    "automation": []
+   },
+   "soundfont": "vcsl",
+   "patch": {
+    "bank": 0,
+    "program": 47
+   }
+  },
+  {
+   "id": "tamtam",
+   "name": "tamtam",
+   "role": "drums",
+   "engine": "soundfont",
+   "program": 0,
+   "bank": 0,
+   "drums": true,
+   "range": [
+    27,
+    60
+   ],
+   "notes": [
+    {
+     "id": "tamtam_b004_n000",
+     "on": 16.0,
+     "duration": 6,
+     "pitch": 52,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "tamtam_b004_n001",
+     "on": 16.0,
+     "duration": 3,
+     "pitch": 49,
+     "phrase": "main",
+     "articulation": "normal"
+    }
+   ],
+   "performance": {
+    "notes": {
+     "tamtam_b004_n000": {
+      "velocity": 116,
+      "timing_ms": -1.69,
+      "gate": 1.0
+     },
+     "tamtam_b004_n001": {
+      "velocity": 101,
+      "timing_ms": -1.69,
+      "gate": 1.0
+     }
+    },
+    "cc": []
+   },
+   "mix": {
+    "level_dbfs": -16,
+    "level_mode": "peak",
+    "pan": 0.0,
+    "highpass": 30,
+    "lowpass": 16000,
+    "reverb_db": -14,
+    "delay_db": null,
+    "eq": [],
+    "automation": []
+   },
+   "soundfont": "iowa_perc",
+   "patch": {
+    "bank": 128,
+    "program": 48
+   }
+  }
+ ],
+ "harmony": [
+  {
+   "bar": 1,
+   "beat": 0,
+   "symbol": "C"
+  },
+  {
+   "bar": 2,
+   "beat": 0,
+   "symbol": "G/C"
+  },
+  {
+   "bar": 3,
+   "beat": 0,
+   "symbol": "D"
+  },
+  {
+   "bar": 4,
+   "beat": 0,
+   "symbol": "E"
+  },
+  {
+   "bar": 5,
+   "beat": 0,
+   "symbol": "F"
+  }
+ ],
+ "decisions": [
+  "Change ringing: rows of a rung-down major scale; every scale tone counts as a bell of the ring, not a chord tone."
+ ],
+ "mix": {
+  "chain": "bus",
+  "rules": 2,
+  "target_lufs": -10
+ },
+ "association": {
+  "source": "draw",
+  "seed": 2326008894,
+  "words": [
+   "thermometer",
+   "salt",
+   "banister",
+   "auction",
+   "ladle",
+   "jackhammer",
+   "waft",
+   "beetle",
+   "ruffle",
+   "bison",
+   "mantis",
+   "whittle"
+  ],
+  "whole": "A village auction held in the bell tower: the auctioneer bangs the gavel like a jackhammer while bids climb like mercury in a thermometer, a step up the banister each round. Below, a bison-heavy bell answers, beetles and a mantis scuttle in the rafters, the smell of salted soup wafts up from a ladle, ruffling the whittler who carved the bell frame. On the last bid everything rings at once: sold.",
+  "gives": [
+   {
+    "level": "form",
+    "what": "bidding rounds then one \"sold\" strike",
+    "where": "bars 1-4, 5-6"
+   },
+   {
+    "level": "harmony",
+    "what": "each round a step higher (thermometer, banister): C, C, D, E, then F",
+    "where": "bars 1-5"
+   },
+   {
+    "level": "rhythm",
+    "what": "the gavel jackhammer: sixteenth strokes on orchestra bells between rows",
+    "where": "bars 2, 4"
+   },
+   {
+    "level": "sounds",
+    "what": "the bison: a 40-inch tam-tam and low timpani under the final chord",
+    "where": "bar 5"
+   }
+  ]
+ },
+ "plan": {
+  "identity": "Tubular-bell rows that climb a step each round, ended by a sold chord over a tam-tam.",
+  "high_point": {
+   "section": "sold",
+   "means": "every bell, crotales, timpani and tam-tam struck together, a step above the last row"
+  },
+  "sections": [
+   {
+    "section": "bidding",
+    "sounds": [
+     "bells",
+     "gavel",
+     "timpani"
+    ],
+    "leads": "bells"
+   },
+   {
+    "section": "sold",
+    "sounds": [
+     "bells",
+     "crotales",
+     "timpani",
+     "tamtam"
+    ],
+    "leads": "bells",
+    "register": {
+     "bells": "higher"
+    },
+    "differs": "all instruments at once on one chord, then ringing"
+   }
+  ]
+ }
+}

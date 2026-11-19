@@ -16,9 +16,8 @@ const UNITS: readonly { unit: Unit; label: string; max: number; step: number }[]
 
 /** What each timer sound is called. */
 export const SOUND_LABELS: Record<BuiltinSound, string> = {
-  beep: 'Beep', bell: 'Bell', chime: 'Chime', kitchen: 'Kitchen timer', pulse: 'Pulse', siren: 'Siren', musicbox: 'Music box',
-  piano: 'Piano', marimba: 'Marimba', flute: 'Flute', harp: 'Harp',
-  ocarina: 'Clock tower song', fanfare: "Hero's fanfare", fairy: 'Fairy harp', treasure: 'Treasure found', village: 'Village dance', none: 'Silent',
+  belltower: 'Bell tower', sunrise: 'Watermill circus', steelpan: 'Steel pan', arcade: 'Arcade', nightdrive: 'Night drive',
+  jig: 'Kingfisher jig', vibes: 'Vibraphone swing', kalimba: 'Kalimba morning', house: 'House piano', rondo: 'Piano rondo', none: 'Silent',
 };
 
 /** What a timer can ring with: the built-in sounds, then the ones uploaded in Management, and silence last (their names are the uploader's own, not translated). */

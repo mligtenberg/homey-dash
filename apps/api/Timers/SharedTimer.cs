@@ -14,13 +14,16 @@ public sealed class SharedTimer
     public long End { get; set; }
     public long? Paused { get; set; }
     public string? Name { get; set; }
-    public string Sound { get; set; } = "beep";
+    public string Sound { get; set; } = TimerView.DefaultSound;
 }
 
 /// <summary>A timer as screens send and receive it. Mirrored in libs/api-client/src/lib/timers.ts.</summary>
 public sealed record TimerView(Guid Id, int Seconds, long End, long? Paused, string? Name, string Sound)
 {
-    public static readonly string[] Sounds = ["beep", "bell", "chime", "kitchen", "pulse", "siren", "musicbox", "piano", "marimba", "flute", "harp", "ocarina", "fanfare", "fairy", "treasure", "village", "none"];
+    public static readonly string[] Sounds = ["belltower", "sunrise", "steelpan", "arcade", "nightdrive", "jig", "vibes", "kalimba", "house", "rondo", "none"];
+
+    /// <summary>What a timer rings with when it names no sound, or one that is gone. Mirrored in libs/tiles/src/lib/time/timers.ts.</summary>
+    public const string DefaultSound = "belltower";
 
     public static TimerView Of(SharedTimer t) => new(t.Id, t.Seconds, t.End, t.Paused, t.Name, t.Sound);
 
@@ -31,6 +34,6 @@ public sealed record TimerView(Guid Id, int Seconds, long End, long? Paused, str
         t.Paused = Paused;
         var name = Name?.Trim();
         t.Name = string.IsNullOrEmpty(name) ? null : name[..Math.Min(name.Length, SharedTimer.MaxNameLength)];
-        t.Sound = CustomSound.IsSound(Sound) ? Sound : "beep";
+        t.Sound = CustomSound.IsSound(Sound) ? Sound : DefaultSound;
     }
 }

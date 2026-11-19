@@ -237,7 +237,7 @@ export class DisplaysStore {
     this.api.setLanguage(display.id, language).subscribe({ next: (d) => this.replace(d), error: () => this.fail('set the language of') });
   }
 
-  // What timers started by voice on the display ring with, or null for a beep.
+  // What timers started by voice on the display ring with, or null for the default.
   setTimerSound(display: DisplayInfo, sound: string | null) {
     this.api.setTimerSound(display.id, sound).subscribe({ next: (d) => this.replace(d), error: () => this.fail('set the timer sound of') });
   }

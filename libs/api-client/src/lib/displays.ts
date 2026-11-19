@@ -93,7 +93,7 @@ export interface DisplaySummary {
   /** The zone in Homey the screen is in (its Homey's account and the zone's id), for what it hears; null when it is not placed. */
   zoneAccountId?: number | null;
   zoneId?: string | null;
-  /** What timers started by voice on this display ring with (a timer sound's id); null for a beep. */
+  /** What timers started by voice on this display ring with (a timer sound's id); null for the default. */
   timerSound?: string | null;
 }
 
@@ -236,7 +236,7 @@ export class DisplaysApi {
     return this.http.put<DisplayInfo>(`/api/displays/${id}/language`, { language });
   }
 
-  /** Sets what timers started by voice on this display ring with; null for a beep. */
+  /** Sets what timers started by voice on this display ring with; null for the default. */
   setTimerSound(id: string, sound: string | null) {
     return this.http.put<DisplayInfo>(`/api/displays/${id}/timer-sound`, { sound });
   }

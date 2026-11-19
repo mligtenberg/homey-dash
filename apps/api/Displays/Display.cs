@@ -31,7 +31,7 @@ public sealed class Display
     // The language its screen speaks, one of Languages.Supported; null to follow the screen's browser.
     public string? Language { get; set; }
 
-    // What the timers started by voice on this display ring with, one of TimerView.Sounds; null for a beep.
+    // What the timers started by voice on this display ring with, one of TimerView.Sounds; null for the default.
     public string? TimerSound { get; set; }
 
     // The zone in Homey the screen is in, for what it hears: "turn off the lights" means the lights of this zone. Both

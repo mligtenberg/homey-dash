@@ -1,0 +1,2266 @@
+{
+ "schema": "music-production/v1",
+ "title": "Watermill Circus",
+ "version": "1.0.r1",
+ "brief": "Timer alarm for a wall tablet across the room: heard from the first beat, pleasant on repeat, a one-shot of 10-15 s that ends on a cadence and decays.",
+ "style": "orchestral/cinematic",
+ "clock": {
+  "bars": 10,
+  "meter": [
+   6,
+   8
+  ],
+  "tempo": [
+   [
+    0,
+    150
+   ]
+  ],
+  "tail_seconds": 2.5
+ },
+ "sections": [
+  {
+   "id": "mill",
+   "start_bar": 0,
+   "bars": 2,
+   "intent": "The watermill turns: rolling spiccato strings, the hen clucks"
+  },
+  {
+   "id": "waking",
+   "start_bar": 2,
+   "bars": 4,
+   "intent": "The horn rises over the turning strings"
+  },
+  {
+   "id": "circus",
+   "start_bar": 6,
+   "bars": 2,
+   "intent": "The circus brass: bVII and the dominant"
+  },
+  {
+   "id": "arrival",
+   "start_bar": 8,
+   "bars": 2,
+   "intent": "D major arrival with glockenspiel feathers"
+  }
+ ],
+ "tracks": [
+  {
+   "id": "strings",
+   "name": "strings",
+   "role": "rhythm",
+   "engine": "soundfont",
+   "program": 48,
+   "bank": 0,
+   "drums": false,
+   "range": [
+    48,
+    86
+   ],
+   "notes": [
+    {
+     "id": "strings_b000_n000",
+     "on": 0.0,
+     "duration": 0.45,
+     "pitch": 50,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b000_n001",
+     "on": 0.5,
+     "duration": 0.45,
+     "pitch": 57,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b000_n002",
+     "on": 1.0,
+     "duration": 0.45,
+     "pitch": 62,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b000_n003",
+     "on": 1.5,
+     "duration": 0.45,
+     "pitch": 57,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b000_n004",
+     "on": 2.0,
+     "duration": 0.45,
+     "pitch": 66,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b000_n005",
+     "on": 2.5,
+     "duration": 0.45,
+     "pitch": 62,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b001_n006",
+     "on": 3.0,
+     "duration": 0.45,
+     "pitch": 50,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b001_n007",
+     "on": 3.5,
+     "duration": 0.45,
+     "pitch": 62,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b001_n008",
+     "on": 4.0,
+     "duration": 0.45,
+     "pitch": 57,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b001_n009",
+     "on": 4.5,
+     "duration": 0.45,
+     "pitch": 66,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b001_n010",
+     "on": 5.0,
+     "duration": 0.45,
+     "pitch": 62,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b001_n011",
+     "on": 5.5,
+     "duration": 0.45,
+     "pitch": 57,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b002_n012",
+     "on": 6.0,
+     "duration": 0.45,
+     "pitch": 55,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b002_n013",
+     "on": 6.5,
+     "duration": 0.45,
+     "pitch": 59,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b002_n014",
+     "on": 7.0,
+     "duration": 0.45,
+     "pitch": 62,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b002_n015",
+     "on": 7.5,
+     "duration": 0.45,
+     "pitch": 59,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b002_n016",
+     "on": 8.0,
+     "duration": 0.45,
+     "pitch": 67,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b002_n017",
+     "on": 8.5,
+     "duration": 0.45,
+     "pitch": 62,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b003_n018",
+     "on": 9.0,
+     "duration": 0.45,
+     "pitch": 54,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b003_n019",
+     "on": 9.5,
+     "duration": 0.45,
+     "pitch": 62,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b003_n020",
+     "on": 10.0,
+     "duration": 0.45,
+     "pitch": 57,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b003_n021",
+     "on": 10.5,
+     "duration": 0.45,
+     "pitch": 66,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b003_n022",
+     "on": 11.0,
+     "duration": 0.45,
+     "pitch": 62,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b003_n023",
+     "on": 11.5,
+     "duration": 0.45,
+     "pitch": 57,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b004_n024",
+     "on": 12.0,
+     "duration": 0.45,
+     "pitch": 54,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b004_n025",
+     "on": 12.5,
+     "duration": 0.45,
+     "pitch": 59,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b004_n026",
+     "on": 13.0,
+     "duration": 0.45,
+     "pitch": 62,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b004_n027",
+     "on": 13.5,
+     "duration": 0.45,
+     "pitch": 59,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b004_n028",
+     "on": 14.0,
+     "duration": 0.45,
+     "pitch": 66,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b004_n029",
+     "on": 14.5,
+     "duration": 0.45,
+     "pitch": 62,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b005_n030",
+     "on": 15.0,
+     "duration": 0.45,
+     "pitch": 55,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b005_n031",
+     "on": 15.5,
+     "duration": 0.45,
+     "pitch": 62,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b005_n032",
+     "on": 16.0,
+     "duration": 0.45,
+     "pitch": 59,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b005_n033",
+     "on": 16.5,
+     "duration": 0.45,
+     "pitch": 67,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b005_n034",
+     "on": 17.0,
+     "duration": 0.45,
+     "pitch": 62,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b005_n035",
+     "on": 17.5,
+     "duration": 0.45,
+     "pitch": 59,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b006_n036",
+     "on": 18.0,
+     "duration": 0.45,
+     "pitch": 52,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b006_n037",
+     "on": 18.5,
+     "duration": 0.45,
+     "pitch": 55,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b006_n038",
+     "on": 19.0,
+     "duration": 0.45,
+     "pitch": 60,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b006_n039",
+     "on": 19.5,
+     "duration": 0.45,
+     "pitch": 55,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b006_n040",
+     "on": 20.0,
+     "duration": 0.45,
+     "pitch": 64,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b006_n041",
+     "on": 20.5,
+     "duration": 0.45,
+     "pitch": 60,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b007_n042",
+     "on": 21.0,
+     "duration": 0.45,
+     "pitch": 52,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b007_n043",
+     "on": 21.5,
+     "duration": 0.45,
+     "pitch": 61,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b007_n044",
+     "on": 22.0,
+     "duration": 0.45,
+     "pitch": 55,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b007_n045",
+     "on": 22.5,
+     "duration": 0.45,
+     "pitch": 64,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b007_n046",
+     "on": 23.0,
+     "duration": 0.45,
+     "pitch": 61,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b007_n047",
+     "on": 23.5,
+     "duration": 0.45,
+     "pitch": 55,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b008_n048",
+     "on": 24.0,
+     "duration": 0.45,
+     "pitch": 50,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b008_n049",
+     "on": 24.5,
+     "duration": 0.45,
+     "pitch": 57,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b008_n050",
+     "on": 25.0,
+     "duration": 0.45,
+     "pitch": 62,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b008_n051",
+     "on": 25.5,
+     "duration": 0.45,
+     "pitch": 66,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b008_n052",
+     "on": 26.0,
+     "duration": 0.45,
+     "pitch": 62,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "strings_b008_n053",
+     "on": 26.5,
+     "duration": 0.45,
+     "pitch": 66,
+     "phrase": "main",
+     "articulation": "normal"
+    }
+   ],
+   "performance": {
+    "notes": {
+     "strings_b000_n000": {
+      "velocity": 93,
+      "timing_ms": 4.81,
+      "gate": 0.9248
+     },
+     "strings_b000_n001": {
+      "velocity": 77,
+      "timing_ms": 5.27,
+      "gate": 0.9416
+     },
+     "strings_b000_n002": {
+      "velocity": 74,
+      "timing_ms": 7.59,
+      "gate": 0.9463
+     },
+     "strings_b000_n003": {
+      "velocity": 89,
+      "timing_ms": 4.84,
+      "gate": 0.9607
+     },
+     "strings_b000_n004": {
+      "velocity": 76,
+      "timing_ms": -1.4,
+      "gate": 0.9808
+     },
+     "strings_b000_n005": {
+      "velocity": 74,
+      "timing_ms": -4.75,
+      "gate": 0.9949
+     },
+     "strings_b001_n006": {
+      "velocity": 90,
+      "timing_ms": -0.53,
+      "gate": 0.9648
+     },
+     "strings_b001_n007": {
+      "velocity": 74,
+      "timing_ms": -1.46,
+      "gate": 0.9511
+     },
+     "strings_b001_n008": {
+      "velocity": 78,
+      "timing_ms": 0.39,
+      "gate": 0.9948
+     },
+     "strings_b001_n009": {
+      "velocity": 94,
+      "timing_ms": 4.12,
+      "gate": 1.0082
+     },
+     "strings_b001_n010": {
+      "velocity": 75,
+      "timing_ms": 0.83,
+      "gate": 1.0211
+     },
+     "strings_b001_n011": {
+      "velocity": 74,
+      "timing_ms": 3.41,
+      "gate": 1.0369
+     },
+     "strings_b002_n012": {
+      "velocity": 94,
+      "timing_ms": 2.17,
+      "gate": 1.0041
+     },
+     "strings_b002_n013": {
+      "velocity": 76,
+      "timing_ms": 3.33,
+      "gate": 1.0031
+     },
+     "strings_b002_n014": {
+      "velocity": 76,
+      "timing_ms": -0.85,
+      "gate": 1.0088
+     },
+     "strings_b002_n015": {
+      "velocity": 95,
+      "timing_ms": -1.63,
+      "gate": 0.961
+     },
+     "strings_b002_n016": {
+      "velocity": 74,
+      "timing_ms": -6.5,
+      "gate": 0.975
+     },
+     "strings_b002_n017": {
+      "velocity": 74,
+      "timing_ms": -5.21,
+      "gate": 0.981
+     },
+     "strings_b003_n018": {
+      "velocity": 89,
+      "timing_ms": -2.55,
+      "gate": 0.979
+     },
+     "strings_b003_n019": {
+      "velocity": 73,
+      "timing_ms": -9.13,
+      "gate": 0.9936
+     },
+     "strings_b003_n020": {
+      "velocity": 77,
+      "timing_ms": -7.97,
+      "gate": 0.9883
+     },
+     "strings_b003_n021": {
+      "velocity": 92,
+      "timing_ms": -5.84,
+      "gate": 0.9335
+     },
+     "strings_b003_n022": {
+      "velocity": 78,
+      "timing_ms": -5.52,
+      "gate": 0.9337
+     },
+     "strings_b003_n023": {
+      "velocity": 76,
+      "timing_ms": -2.82,
+      "gate": 0.9291
+     },
+     "strings_b004_n024": {
+      "velocity": 94,
+      "timing_ms": -4.44,
+      "gate": 0.9227
+     },
+     "strings_b004_n025": {
+      "velocity": 76,
+      "timing_ms": 1.62,
+      "gate": 0.9435
+     },
+     "strings_b004_n026": {
+      "velocity": 74,
+      "timing_ms": -1.35,
+      "gate": 0.9637
+     },
+     "strings_b004_n027": {
+      "velocity": 91,
+      "timing_ms": -2.1,
+      "gate": 0.9411
+     },
+     "strings_b004_n028": {
+      "velocity": 73,
+      "timing_ms": -2.75,
+      "gate": 0.9215
+     },
+     "strings_b004_n029": {
+      "velocity": 75,
+      "timing_ms": -1.34,
+      "gate": 0.9361
+     },
+     "strings_b005_n030": {
+      "velocity": 91,
+      "timing_ms": 1.26,
+      "gate": 0.9525
+     },
+     "strings_b005_n031": {
+      "velocity": 76,
+      "timing_ms": 1.75,
+      "gate": 0.9504
+     },
+     "strings_b005_n032": {
+      "velocity": 70,
+      "timing_ms": -2.42,
+      "gate": 0.9476
+     },
+     "strings_b005_n033": {
+      "velocity": 88,
+      "timing_ms": 3.26,
+      "gate": 0.9491
+     },
+     "strings_b005_n034": {
+      "velocity": 69,
+      "timing_ms": 5.5,
+      "gate": 0.9375
+     },
+     "strings_b005_n035": {
+      "velocity": 72,
+      "timing_ms": 3.95,
+      "gate": 0.943
+     },
+     "strings_b006_n036": {
+      "velocity": 90,
+      "timing_ms": 4.32,
+      "gate": 0.9498
+     },
+     "strings_b006_n037": {
+      "velocity": 69,
+      "timing_ms": 2.36,
+      "gate": 0.9677
+     },
+     "strings_b006_n038": {
+      "velocity": 72,
+      "timing_ms": -0.66,
+      "gate": 0.9488
+     },
+     "strings_b006_n039": {
+      "velocity": 87,
+      "timing_ms": 4.66,
+      "gate": 0.9403
+     },
+     "strings_b006_n040": {
+      "velocity": 72,
+      "timing_ms": 2.22,
+      "gate": 0.9636
+     },
+     "strings_b006_n041": {
+      "velocity": 71,
+      "timing_ms": 2.93,
+      "gate": 0.9367
+     },
+     "strings_b007_n042": {
+      "velocity": 87,
+      "timing_ms": 1.14,
+      "gate": 0.9565
+     },
+     "strings_b007_n043": {
+      "velocity": 76,
+      "timing_ms": 2.89,
+      "gate": 0.9475
+     },
+     "strings_b007_n044": {
+      "velocity": 73,
+      "timing_ms": 4.89,
+      "gate": 0.9641
+     },
+     "strings_b007_n045": {
+      "velocity": 94,
+      "timing_ms": 1.18,
+      "gate": 0.9643
+     },
+     "strings_b007_n046": {
+      "velocity": 77,
+      "timing_ms": -0.85,
+      "gate": 1.0066
+     },
+     "strings_b007_n047": {
+      "velocity": 78,
+      "timing_ms": -6.79,
+      "gate": 0.9812
+     },
+     "strings_b008_n048": {
+      "velocity": 93,
+      "timing_ms": -3.2,
+      "gate": 0.9877
+     },
+     "strings_b008_n049": {
+      "velocity": 75,
+      "timing_ms": -2.14,
+      "gate": 1.0148
+     },
+     "strings_b008_n050": {
+      "velocity": 71,
+      "timing_ms": -3.72,
+      "gate": 1.0092
+     },
+     "strings_b008_n051": {
+      "velocity": 89,
+      "timing_ms": -5.73,
+      "gate": 0.9968
+     },
+     "strings_b008_n052": {
+      "velocity": 72,
+      "timing_ms": -6.08,
+      "gate": 0.983
+     },
+     "strings_b008_n053": {
+      "velocity": 74,
+      "timing_ms": -2.98,
+      "gate": 1.0093
+     }
+    },
+    "cc": []
+   },
+   "mix": {
+    "level_dbfs": -22,
+    "level_mode": "active_rms",
+    "pan": 0.0,
+    "highpass": 60,
+    "lowpass": 16000,
+    "reverb_db": -15,
+    "delay_db": null,
+    "eq": [],
+    "automation": []
+   },
+   "soundfont": "vsco",
+   "patch": {
+    "bank": 0,
+    "program": 45
+   }
+  },
+  {
+   "id": "lowstrings",
+   "name": "lowstrings",
+   "role": "bass",
+   "engine": "soundfont",
+   "program": 48,
+   "bank": 0,
+   "drums": false,
+   "range": [
+    36,
+    55
+   ],
+   "notes": [
+    {
+     "id": "lowstrings_b002_n000",
+     "on": 6.0,
+     "duration": 2.9,
+     "pitch": 43,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "lowstrings_b002_n001",
+     "on": 6.0,
+     "duration": 2.9,
+     "pitch": 55,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "lowstrings_b003_n002",
+     "on": 9.0,
+     "duration": 2.9,
+     "pitch": 38,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "lowstrings_b003_n003",
+     "on": 9.0,
+     "duration": 2.9,
+     "pitch": 50,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "lowstrings_b004_n004",
+     "on": 12.0,
+     "duration": 2.9,
+     "pitch": 47,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "lowstrings_b005_n005",
+     "on": 15.0,
+     "duration": 2.9,
+     "pitch": 43,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "lowstrings_b005_n006",
+     "on": 15.0,
+     "duration": 2.9,
+     "pitch": 55,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "lowstrings_b006_n007",
+     "on": 18.0,
+     "duration": 2.9,
+     "pitch": 36,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "lowstrings_b006_n008",
+     "on": 18.0,
+     "duration": 2.9,
+     "pitch": 48,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "lowstrings_b007_n009",
+     "on": 21.0,
+     "duration": 2.9,
+     "pitch": 45,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "lowstrings_b008_n010",
+     "on": 24.0,
+     "duration": 2.9,
+     "pitch": 38,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "lowstrings_b008_n011",
+     "on": 24.0,
+     "duration": 2.9,
+     "pitch": 50,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "lowstrings_b009_n012",
+     "on": 27.0,
+     "duration": 3,
+     "pitch": 38,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "lowstrings_b009_n013",
+     "on": 27.0,
+     "duration": 3,
+     "pitch": 50,
+     "phrase": "main",
+     "articulation": "normal"
+    }
+   ],
+   "performance": {
+    "notes": {
+     "lowstrings_b002_n000": {
+      "velocity": 85,
+      "timing_ms": 1.91,
+      "gate": 1.031
+     },
+     "lowstrings_b002_n001": {
+      "velocity": 85,
+      "timing_ms": 1.91,
+      "gate": 1.031
+     },
+     "lowstrings_b003_n002": {
+      "velocity": 84,
+      "timing_ms": 8.08,
+      "gate": 1.0059
+     },
+     "lowstrings_b003_n003": {
+      "velocity": 84,
+      "timing_ms": 8.08,
+      "gate": 1.0059
+     },
+     "lowstrings_b004_n004": {
+      "velocity": 85,
+      "timing_ms": 9.37,
+      "gate": 1.0071
+     },
+     "lowstrings_b005_n005": {
+      "velocity": 88,
+      "timing_ms": -0.47,
+      "gate": 0.9619
+     },
+     "lowstrings_b005_n006": {
+      "velocity": 88,
+      "timing_ms": -0.47,
+      "gate": 0.9619
+     },
+     "lowstrings_b006_n007": {
+      "velocity": 81,
+      "timing_ms": 2.06,
+      "gate": 0.9474
+     },
+     "lowstrings_b006_n008": {
+      "velocity": 81,
+      "timing_ms": 2.06,
+      "gate": 0.9474
+     },
+     "lowstrings_b007_n009": {
+      "velocity": 84,
+      "timing_ms": 3.42,
+      "gate": 1.0241
+     },
+     "lowstrings_b008_n010": {
+      "velocity": 80,
+      "timing_ms": 3.0,
+      "gate": 0.9947
+     },
+     "lowstrings_b008_n011": {
+      "velocity": 80,
+      "timing_ms": 3.0,
+      "gate": 0.9947
+     },
+     "lowstrings_b009_n012": {
+      "velocity": 78,
+      "timing_ms": 7.16,
+      "gate": 1.0294
+     },
+     "lowstrings_b009_n013": {
+      "velocity": 78,
+      "timing_ms": 7.16,
+      "gate": 1.0294
+     }
+    },
+    "cc": [],
+    "offset_ms": -60
+   },
+   "mix": {
+    "level_dbfs": -24,
+    "level_mode": "active_rms",
+    "pan": 0.0,
+    "highpass": 30,
+    "lowpass": 16000,
+    "reverb_db": -15,
+    "delay_db": null,
+    "eq": [],
+    "automation": []
+   },
+   "soundfont": "vsco",
+   "patch": {
+    "bank": 0,
+    "program": 48
+   }
+  },
+  {
+   "id": "oboe",
+   "name": "oboe",
+   "role": "countermelody",
+   "engine": "soundfont",
+   "program": 68,
+   "bank": 0,
+   "drums": false,
+   "range": [
+    70,
+    93
+   ],
+   "notes": [
+    {
+     "id": "oboe_b001_n000",
+     "on": 4.5,
+     "duration": 0.4,
+     "pitch": 81,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "oboe_b001_n001",
+     "on": 5.0,
+     "duration": 0.4,
+     "pitch": 81,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "oboe_b001_n002",
+     "on": 5.5,
+     "duration": 0.4,
+     "pitch": 83,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "oboe_b003_n003",
+     "on": 10.5,
+     "duration": 0.4,
+     "pitch": 81,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "oboe_b003_n004",
+     "on": 11.0,
+     "duration": 0.4,
+     "pitch": 81,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "oboe_b003_n005",
+     "on": 11.5,
+     "duration": 0.4,
+     "pitch": 86,
+     "phrase": "main",
+     "articulation": "normal"
+    }
+   ],
+   "performance": {
+    "notes": {
+     "oboe_b001_n000": {
+      "velocity": 92,
+      "timing_ms": 5.33,
+      "gate": 1.0
+     },
+     "oboe_b001_n001": {
+      "velocity": 87,
+      "timing_ms": 15.1,
+      "gate": 1.0
+     },
+     "oboe_b001_n002": {
+      "velocity": 95,
+      "timing_ms": 8.99,
+      "gate": 1.0
+     },
+     "oboe_b003_n003": {
+      "velocity": 82,
+      "timing_ms": -0.56,
+      "gate": 1.0
+     },
+     "oboe_b003_n004": {
+      "velocity": 80,
+      "timing_ms": -2.84,
+      "gate": 1.0
+     },
+     "oboe_b003_n005": {
+      "velocity": 102,
+      "timing_ms": 4.43,
+      "gate": 1.0
+     }
+    },
+    "cc": []
+   },
+   "mix": {
+    "level_dbfs": -24,
+    "level_mode": "active_rms",
+    "pan": 0.25,
+    "highpass": 60,
+    "lowpass": 16000,
+    "reverb_db": -14,
+    "delay_db": null,
+    "eq": [],
+    "automation": []
+   },
+   "soundfont": "vsco",
+   "patch": {
+    "bank": 1,
+    "program": 68
+   }
+  },
+  {
+   "id": "horn",
+   "name": "horn",
+   "role": "melody",
+   "engine": "soundfont",
+   "program": 60,
+   "bank": 0,
+   "drums": false,
+   "range": [
+    55,
+    77
+   ],
+   "notes": [
+    {
+     "id": "horn_b002_n000",
+     "on": 6.0,
+     "duration": 1.0,
+     "pitch": 62,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "horn_b002_n001",
+     "on": 7.0,
+     "duration": 0.5,
+     "pitch": 67,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "horn_b002_n002",
+     "on": 7.5,
+     "duration": 1.5,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "horn_b003_n003",
+     "on": 9.0,
+     "duration": 1.0,
+     "pitch": 69,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "horn_b003_n004",
+     "on": 10.0,
+     "duration": 0.5,
+     "pitch": 66,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "horn_b003_n005",
+     "on": 10.5,
+     "duration": 1.5,
+     "pitch": 62,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "horn_b004_n006",
+     "on": 12.0,
+     "duration": 1.0,
+     "pitch": 66,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "horn_b004_n007",
+     "on": 13.0,
+     "duration": 0.5,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "horn_b004_n008",
+     "on": 13.5,
+     "duration": 1.5,
+     "pitch": 74,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "horn_b005_n009",
+     "on": 15.0,
+     "duration": 1.0,
+     "pitch": 74,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "horn_b005_n010",
+     "on": 16.0,
+     "duration": 0.5,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "horn_b005_n011",
+     "on": 16.5,
+     "duration": 1.0,
+     "pitch": 67,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "horn_b005_n012",
+     "on": 17.5,
+     "duration": 0.5,
+     "pitch": 69,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "horn_b008_n013",
+     "on": 24.0,
+     "duration": 3.0,
+     "pitch": 69,
+     "phrase": "main",
+     "articulation": "normal"
+    }
+   ],
+   "performance": {
+    "notes": {
+     "horn_b002_n000": {
+      "velocity": 87,
+      "timing_ms": -4.22,
+      "gate": 0.9922
+     },
+     "horn_b002_n001": {
+      "velocity": 88,
+      "timing_ms": 1.38,
+      "gate": 0.9573
+     },
+     "horn_b002_n002": {
+      "velocity": 93,
+      "timing_ms": -5.79,
+      "gate": 1.0242
+     },
+     "horn_b003_n003": {
+      "velocity": 95,
+      "timing_ms": -5.07,
+      "gate": 0.9855
+     },
+     "horn_b003_n004": {
+      "velocity": 92,
+      "timing_ms": -3.28,
+      "gate": 0.9512
+     },
+     "horn_b003_n005": {
+      "velocity": 92,
+      "timing_ms": -1.44,
+      "gate": 0.9838
+     },
+     "horn_b004_n006": {
+      "velocity": 96,
+      "timing_ms": 2.87,
+      "gate": 0.9625
+     },
+     "horn_b004_n007": {
+      "velocity": 103,
+      "timing_ms": 0.22,
+      "gate": 0.959
+     },
+     "horn_b004_n008": {
+      "velocity": 99,
+      "timing_ms": 1.88,
+      "gate": 1.0327
+     },
+     "horn_b005_n009": {
+      "velocity": 105,
+      "timing_ms": -3.81,
+      "gate": 0.9959
+     },
+     "horn_b005_n010": {
+      "velocity": 98,
+      "timing_ms": -6.64,
+      "gate": 0.9399
+     },
+     "horn_b005_n011": {
+      "velocity": 102,
+      "timing_ms": -9.13,
+      "gate": 0.9837
+     },
+     "horn_b005_n012": {
+      "velocity": 97,
+      "timing_ms": -10.33,
+      "gate": 0.9654
+     },
+     "horn_b008_n013": {
+      "velocity": 108,
+      "timing_ms": 2.26,
+      "gate": 1.0484
+     }
+    },
+    "cc": []
+   },
+   "mix": {
+    "level_dbfs": -19,
+    "level_mode": "active_rms",
+    "pan": -0.2,
+    "highpass": 60,
+    "lowpass": 16000,
+    "reverb_db": -14,
+    "delay_db": null,
+    "eq": [],
+    "automation": []
+   },
+   "soundfont": "vsco",
+   "patch": {
+    "bank": 0,
+    "program": 60
+   }
+  },
+  {
+   "id": "trumpet",
+   "name": "trumpet",
+   "role": "melody",
+   "engine": "soundfont",
+   "program": 56,
+   "bank": 0,
+   "drums": false,
+   "range": [
+    64,
+    84
+   ],
+   "notes": [
+    {
+     "id": "trumpet_b006_n000",
+     "on": 18.0,
+     "duration": 0.5,
+     "pitch": 67,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "trumpet_b006_n001",
+     "on": 18.5,
+     "duration": 0.5,
+     "pitch": 72,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "trumpet_b006_n002",
+     "on": 19.0,
+     "duration": 0.5,
+     "pitch": 76,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "trumpet_b006_n003",
+     "on": 19.5,
+     "duration": 1.5,
+     "pitch": 79,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "trumpet_b007_n004",
+     "on": 21.0,
+     "duration": 0.45,
+     "pitch": 76,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "trumpet_b007_n005",
+     "on": 21.5,
+     "duration": 0.45,
+     "pitch": 76,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "trumpet_b007_n006",
+     "on": 22.0,
+     "duration": 0.45,
+     "pitch": 76,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "trumpet_b007_n007",
+     "on": 22.5,
+     "duration": 1.5,
+     "pitch": 73,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "trumpet_b008_n008",
+     "on": 24.0,
+     "duration": 3.0,
+     "pitch": 74,
+     "phrase": "main",
+     "articulation": "normal"
+    }
+   ],
+   "performance": {
+    "notes": {
+     "trumpet_b006_n000": {
+      "velocity": 91,
+      "timing_ms": 1.22,
+      "gate": 0.9894
+     },
+     "trumpet_b006_n001": {
+      "velocity": 96,
+      "timing_ms": -1.53,
+      "gate": 1.0044
+     },
+     "trumpet_b006_n002": {
+      "velocity": 98,
+      "timing_ms": -3.06,
+      "gate": 0.9918
+     },
+     "trumpet_b006_n003": {
+      "velocity": 114,
+      "timing_ms": -0.67,
+      "gate": 1.028
+     },
+     "trumpet_b007_n004": {
+      "velocity": 106,
+      "timing_ms": -6.33,
+      "gate": 0.9656
+     },
+     "trumpet_b007_n005": {
+      "velocity": 100,
+      "timing_ms": -1.22,
+      "gate": 0.9543
+     },
+     "trumpet_b007_n006": {
+      "velocity": 104,
+      "timing_ms": -7.28,
+      "gate": 0.9567
+     },
+     "trumpet_b007_n007": {
+      "velocity": 119,
+      "timing_ms": -3.67,
+      "gate": 1.0242
+     },
+     "trumpet_b008_n008": {
+      "velocity": 119,
+      "timing_ms": -3.18,
+      "gate": 1.0326
+     }
+    },
+    "cc": []
+   },
+   "mix": {
+    "level_dbfs": -19,
+    "level_mode": "active_rms",
+    "pan": 0.15,
+    "highpass": 60,
+    "lowpass": 16000,
+    "reverb_db": -14,
+    "delay_db": null,
+    "eq": [],
+    "automation": []
+   },
+   "soundfont": "vsco",
+   "patch": {
+    "bank": 0,
+    "program": 56
+   }
+  },
+  {
+   "id": "brass",
+   "name": "brass",
+   "role": "harmony",
+   "engine": "soundfont",
+   "program": 61,
+   "bank": 0,
+   "drums": false,
+   "range": [
+    45,
+    72
+   ],
+   "notes": [
+    {
+     "id": "brass_b006_n000",
+     "on": 18.0,
+     "duration": 1.0,
+     "pitch": 52,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "brass_b006_n001",
+     "on": 18.0,
+     "duration": 1.0,
+     "pitch": 55,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "brass_b006_n002",
+     "on": 18.0,
+     "duration": 1.0,
+     "pitch": 60,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "brass_b006_n003",
+     "on": 18.0,
+     "duration": 1.0,
+     "pitch": 64,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "brass_b006_n004",
+     "on": 19.5,
+     "duration": 1.2,
+     "pitch": 52,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "brass_b006_n005",
+     "on": 19.5,
+     "duration": 1.2,
+     "pitch": 55,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "brass_b006_n006",
+     "on": 19.5,
+     "duration": 1.2,
+     "pitch": 60,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "brass_b006_n007",
+     "on": 19.5,
+     "duration": 1.2,
+     "pitch": 64,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "brass_b007_n008",
+     "on": 21.0,
+     "duration": 1.0,
+     "pitch": 52,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "brass_b007_n009",
+     "on": 21.0,
+     "duration": 1.0,
+     "pitch": 55,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "brass_b007_n010",
+     "on": 21.0,
+     "duration": 1.0,
+     "pitch": 61,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "brass_b007_n011",
+     "on": 21.0,
+     "duration": 1.0,
+     "pitch": 64,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "brass_b007_n012",
+     "on": 22.5,
+     "duration": 1.2,
+     "pitch": 52,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "brass_b007_n013",
+     "on": 22.5,
+     "duration": 1.2,
+     "pitch": 55,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "brass_b007_n014",
+     "on": 22.5,
+     "duration": 1.2,
+     "pitch": 61,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "brass_b007_n015",
+     "on": 22.5,
+     "duration": 1.2,
+     "pitch": 64,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "brass_b007_n016",
+     "on": 22.5,
+     "duration": 1.2,
+     "pitch": 67,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "brass_b008_n017",
+     "on": 24.0,
+     "duration": 3.0,
+     "pitch": 50,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "brass_b008_n018",
+     "on": 24.0,
+     "duration": 3.0,
+     "pitch": 57,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "brass_b008_n019",
+     "on": 24.0,
+     "duration": 3.0,
+     "pitch": 62,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "brass_b008_n020",
+     "on": 24.0,
+     "duration": 3.0,
+     "pitch": 66,
+     "phrase": "main",
+     "articulation": "normal"
+    }
+   ],
+   "performance": {
+    "notes": {
+     "brass_b006_n000": {
+      "velocity": 100,
+      "timing_ms": -4.26,
+      "gate": 1.0
+     },
+     "brass_b006_n001": {
+      "velocity": 100,
+      "timing_ms": 5.55,
+      "gate": 1.0
+     },
+     "brass_b006_n002": {
+      "velocity": 100,
+      "timing_ms": 7.01,
+      "gate": 1.0
+     },
+     "brass_b006_n003": {
+      "velocity": 100,
+      "timing_ms": -12.32,
+      "gate": 1.0
+     },
+     "brass_b006_n004": {
+      "velocity": 102,
+      "timing_ms": 2.33,
+      "gate": 1.0
+     },
+     "brass_b006_n005": {
+      "velocity": 102,
+      "timing_ms": -6.9,
+      "gate": 1.0
+     },
+     "brass_b006_n006": {
+      "velocity": 102,
+      "timing_ms": 7.9,
+      "gate": 1.0
+     },
+     "brass_b006_n007": {
+      "velocity": 102,
+      "timing_ms": -9.47,
+      "gate": 1.0
+     },
+     "brass_b007_n008": {
+      "velocity": 107,
+      "timing_ms": 5.31,
+      "gate": 1.0
+     },
+     "brass_b007_n009": {
+      "velocity": 107,
+      "timing_ms": 7.33,
+      "gate": 1.0
+     },
+     "brass_b007_n010": {
+      "velocity": 107,
+      "timing_ms": 12.73,
+      "gate": 1.0
+     },
+     "brass_b007_n011": {
+      "velocity": 107,
+      "timing_ms": -6.29,
+      "gate": 1.0
+     },
+     "brass_b007_n012": {
+      "velocity": 108,
+      "timing_ms": 14.36,
+      "gate": 1.0
+     },
+     "brass_b007_n013": {
+      "velocity": 108,
+      "timing_ms": -1.71,
+      "gate": 1.0
+     },
+     "brass_b007_n014": {
+      "velocity": 108,
+      "timing_ms": 8.19,
+      "gate": 1.0
+     },
+     "brass_b007_n015": {
+      "velocity": 108,
+      "timing_ms": 5.01,
+      "gate": 1.0
+     },
+     "brass_b007_n016": {
+      "velocity": 108,
+      "timing_ms": -3.55,
+      "gate": 1.0
+     },
+     "brass_b008_n017": {
+      "velocity": 117,
+      "timing_ms": -13.13,
+      "gate": 1.015
+     },
+     "brass_b008_n018": {
+      "velocity": 117,
+      "timing_ms": -8.58,
+      "gate": 1.015
+     },
+     "brass_b008_n019": {
+      "velocity": 117,
+      "timing_ms": -10.18,
+      "gate": 1.015
+     },
+     "brass_b008_n020": {
+      "velocity": 117,
+      "timing_ms": -14.8,
+      "gate": 1.015
+     }
+    },
+    "cc": []
+   },
+   "mix": {
+    "level_dbfs": -22,
+    "level_mode": "active_rms",
+    "pan": -0.1,
+    "highpass": 60,
+    "lowpass": 16000,
+    "reverb_db": -14,
+    "delay_db": null,
+    "eq": [],
+    "automation": []
+   },
+   "soundfont": "vsco",
+   "patch": {
+    "bank": 0,
+    "program": 62
+   }
+  },
+  {
+   "id": "timpani",
+   "name": "timpani",
+   "role": "accent",
+   "engine": "soundfont",
+   "program": 47,
+   "bank": 0,
+   "drums": false,
+   "range": [
+    38,
+    59
+   ],
+   "notes": [
+    {
+     "id": "timpani_b006_n000",
+     "on": 18.0,
+     "duration": 1.0,
+     "pitch": 48,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "timpani_b006_n001",
+     "on": 19.5,
+     "duration": 1.0,
+     "pitch": 43,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "timpani_b007_n002",
+     "on": 21.0,
+     "duration": 0.25,
+     "pitch": 45,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "timpani_b007_n003",
+     "on": 21.25,
+     "duration": 0.25,
+     "pitch": 45,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "timpani_b007_n004",
+     "on": 21.5,
+     "duration": 0.25,
+     "pitch": 45,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "timpani_b007_n005",
+     "on": 21.75,
+     "duration": 0.25,
+     "pitch": 45,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "timpani_b007_n006",
+     "on": 22.0,
+     "duration": 0.25,
+     "pitch": 45,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "timpani_b007_n007",
+     "on": 22.25,
+     "duration": 0.25,
+     "pitch": 45,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "timpani_b007_n008",
+     "on": 22.5,
+     "duration": 0.25,
+     "pitch": 45,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "timpani_b007_n009",
+     "on": 22.75,
+     "duration": 0.25,
+     "pitch": 45,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "timpani_b007_n010",
+     "on": 23.0,
+     "duration": 0.25,
+     "pitch": 45,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "timpani_b007_n011",
+     "on": 23.25,
+     "duration": 0.25,
+     "pitch": 45,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "timpani_b007_n012",
+     "on": 23.5,
+     "duration": 0.25,
+     "pitch": 45,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "timpani_b007_n013",
+     "on": 23.75,
+     "duration": 0.25,
+     "pitch": 45,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "timpani_b008_n014",
+     "on": 24.0,
+     "duration": 3.0,
+     "pitch": 50,
+     "phrase": "main",
+     "articulation": "normal"
+    }
+   ],
+   "performance": {
+    "notes": {
+     "timpani_b006_n000": {
+      "velocity": 90,
+      "timing_ms": -4.66,
+      "gate": 1.0
+     },
+     "timpani_b006_n001": {
+      "velocity": 82,
+      "timing_ms": -7.79,
+      "gate": 1.0
+     },
+     "timpani_b007_n002": {
+      "velocity": 71,
+      "timing_ms": -4.03,
+      "gate": 1.0
+     },
+     "timpani_b007_n003": {
+      "velocity": 76,
+      "timing_ms": -3.44,
+      "gate": 1.0
+     },
+     "timpani_b007_n004": {
+      "velocity": 76,
+      "timing_ms": -0.97,
+      "gate": 1.0
+     },
+     "timpani_b007_n005": {
+      "velocity": 85,
+      "timing_ms": 0.41,
+      "gate": 1.0
+     },
+     "timpani_b007_n006": {
+      "velocity": 90,
+      "timing_ms": -2.84,
+      "gate": 1.0
+     },
+     "timpani_b007_n007": {
+      "velocity": 93,
+      "timing_ms": 3.41,
+      "gate": 1.0
+     },
+     "timpani_b007_n008": {
+      "velocity": 98,
+      "timing_ms": 0.11,
+      "gate": 1.0
+     },
+     "timpani_b007_n009": {
+      "velocity": 97,
+      "timing_ms": 2.91,
+      "gate": 1.0
+     },
+     "timpani_b007_n010": {
+      "velocity": 101,
+      "timing_ms": 4.34,
+      "gate": 1.0
+     },
+     "timpani_b007_n011": {
+      "velocity": 108,
+      "timing_ms": 7.9,
+      "gate": 1.0
+     },
+     "timpani_b007_n012": {
+      "velocity": 111,
+      "timing_ms": 3.85,
+      "gate": 1.0
+     },
+     "timpani_b007_n013": {
+      "velocity": 119,
+      "timing_ms": 3.78,
+      "gate": 1.0
+     },
+     "timpani_b008_n014": {
+      "velocity": 127,
+      "timing_ms": 1.01,
+      "gate": 1.0
+     }
+    },
+    "cc": []
+   },
+   "mix": {
+    "level_dbfs": -22,
+    "level_mode": "active_rms",
+    "pan": 0.0,
+    "highpass": 60,
+    "lowpass": 16000,
+    "reverb_db": -15,
+    "delay_db": null,
+    "eq": [],
+    "automation": []
+   },
+   "soundfont": "vcsl",
+   "patch": {
+    "bank": 0,
+    "program": 47
+   }
+  },
+  {
+   "id": "glock",
+   "name": "glock",
+   "role": "texture",
+   "engine": "soundfont",
+   "program": 9,
+   "bank": 0,
+   "drums": false,
+   "range": [
+    79,
+    100
+   ],
+   "notes": [
+    {
+     "id": "glock_b008_n000",
+     "on": 25.5,
+     "duration": 1.0,
+     "pitch": 86,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "glock_b008_n001",
+     "on": 26.0,
+     "duration": 1.0,
+     "pitch": 90,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "glock_b008_n002",
+     "on": 26.5,
+     "duration": 1.5,
+     "pitch": 93,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "glock_b009_n003",
+     "on": 27.0,
+     "duration": 2.5,
+     "pitch": 98,
+     "phrase": "main",
+     "articulation": "normal"
+    }
+   ],
+   "performance": {
+    "notes": {
+     "glock_b008_n000": {
+      "velocity": 91,
+      "timing_ms": 0.01,
+      "gate": 1.0429
+     },
+     "glock_b008_n001": {
+      "velocity": 89,
+      "timing_ms": -6.24,
+      "gate": 1.0011
+     },
+     "glock_b008_n002": {
+      "velocity": 101,
+      "timing_ms": -10.34,
+      "gate": 0.9616
+     },
+     "glock_b009_n003": {
+      "velocity": 99,
+      "timing_ms": -10.56,
+      "gate": 0.9686
+     }
+    },
+    "cc": []
+   },
+   "mix": {
+    "level_dbfs": -26,
+    "level_mode": "active_rms",
+    "pan": 0.3,
+    "highpass": 60,
+    "lowpass": 16000,
+    "reverb_db": -12,
+    "delay_db": null,
+    "eq": [],
+    "automation": []
+   },
+   "soundfont": "vsco",
+   "patch": {
+    "bank": 0,
+    "program": 9
+   }
+  }
+ ],
+ "harmony": [
+  {
+   "bar": 1,
+   "beat": 0,
+   "symbol": "D"
+  },
+  {
+   "bar": 2,
+   "beat": 0,
+   "symbol": "D"
+  },
+  {
+   "bar": 3,
+   "beat": 0,
+   "symbol": "G"
+  },
+  {
+   "bar": 4,
+   "beat": 0,
+   "symbol": "D"
+  },
+  {
+   "bar": 5,
+   "beat": 0,
+   "symbol": "Bm"
+  },
+  {
+   "bar": 6,
+   "beat": 0,
+   "symbol": "G"
+  },
+  {
+   "bar": 7,
+   "beat": 0,
+   "symbol": "C"
+  },
+  {
+   "bar": 8,
+   "beat": 0,
+   "symbol": "A7"
+  },
+  {
+   "bar": 9,
+   "beat": 0,
+   "symbol": "D"
+  }
+ ],
+ "decisions": [],
+ "mix": {
+  "chain": "bus",
+  "rules": 2,
+  "target_lufs": -10
+ },
+ "association": {
+  "source": "draw",
+  "seed": 939756985,
+  "words": [
+   "wheat",
+   "aquarium",
+   "cluck",
+   "blueprint",
+   "mesh",
+   "frizzy",
+   "manatee",
+   "cone",
+   "feather",
+   "cowlick",
+   "watermill",
+   "circus"
+  ],
+  "whole": "Dawn on a farm: the watermill starts turning in the wheat, a hen clucks, and a frizzy-haired kid with a cowlick runs out to the circus that went up overnight from a blueprint: a striped cone of a tent, a manatee in an aquarium tank, an acrobat light as a feather landing in the mesh net.",
+  "gives": [
+   {
+    "level": "rhythm",
+    "what": "the watermill: rolling spiccato eighths in 6/8 throughout",
+    "where": "strings, bars 1-9"
+   },
+   {
+    "level": "melody",
+    "what": "the hen: three staccato repeated oboe notes, later the trumpets' repeated E",
+    "where": "bars 2, 4, 8"
+   },
+   {
+    "level": "harmony",
+    "what": "the circus: a bVII (C major) brass chord before the dominant",
+    "where": "bars 7-8"
+   },
+   {
+    "level": "sounds",
+    "what": "the feather: glockenspiel rising over the final chord",
+    "where": "bars 9-10"
+   }
+  ]
+ },
+ "plan": {
+  "identity": "A rolling 6/8 string watermill under a rising horn, crowned by a circus brass turn to D.",
+  "high_point": {
+   "section": "arrival",
+   "means": "trumpet, horn, brass and timpani land together on D after the bVII-V turn"
+  },
+  "sections": [
+   {
+    "section": "mill",
+    "sounds": [
+     "strings",
+     "oboe"
+    ],
+    "leads": "oboe"
+   },
+   {
+    "section": "waking",
+    "sounds": [
+     "strings",
+     "lowstrings",
+     "horn",
+     "oboe"
+    ],
+    "leads": "horn"
+   },
+   {
+    "section": "circus",
+    "sounds": [
+     "strings",
+     "lowstrings",
+     "trumpet",
+     "brass",
+     "timpani"
+    ],
+    "leads": "trumpet",
+    "dynamics": "louder",
+    "differs": "brass enters on bVII"
+   },
+   {
+    "section": "arrival",
+    "sounds": [
+     "strings",
+     "lowstrings",
+     "horn",
+     "trumpet",
+     "brass",
+     "timpani",
+     "glock"
+    ],
+    "leads": "trumpet"
+   }
+  ]
+ }
+}

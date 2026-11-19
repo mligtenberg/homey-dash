@@ -1,13 +1,16 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { customSoundUrl, isCustomSound, Realtime, TimerView } from '@homey-dash/api-client';
 
-/** The sounds HomeyDash ships with. */
-export type BuiltinSound = 'beep' | 'bell' | 'chime' | 'kitchen' | 'pulse' | 'siren' | 'musicbox' | 'piano' | 'marimba' | 'flute' | 'harp' | 'ocarina' | 'fanfare' | 'fairy' | 'treasure' | 'village' | 'none';
+/** The sounds HomeyDash ships with: short pieces composed in tools/alarm-sounds, and silence. */
+export type BuiltinSound = 'belltower' | 'sunrise' | 'steelpan' | 'arcade' | 'nightdrive' | 'jig' | 'vibes' | 'kalimba' | 'house' | 'rondo' | 'none';
 
 /** What a timer plays while it rings: one of those, or a sound uploaded in Management (`custom:` and its id). */
 export type TimerSound = BuiltinSound | `custom:${string}`;
 
-export const TIMER_SOUNDS: readonly BuiltinSound[] = ['beep', 'bell', 'chime', 'kitchen', 'pulse', 'siren', 'musicbox', 'piano', 'marimba', 'flute', 'harp', 'ocarina', 'fanfare', 'fairy', 'treasure', 'village', 'none'];
+export const TIMER_SOUNDS: readonly BuiltinSound[] = ['belltower', 'sunrise', 'steelpan', 'arcade', 'nightdrive', 'jig', 'vibes', 'kalimba', 'house', 'rondo', 'none'];
+
+/** What a timer rings with until another sound is picked, and instead of one that is gone. Mirrored in apps/api/Timers/SharedTimer.cs. */
+export const DEFAULT_SOUND: BuiltinSound = 'belltower';
 
 /** A timer: running, it ends at `end` (ms since the epoch), so it survives a reload; paused, `paused` is what is left (ms). */
 export interface Timer {
@@ -34,10 +37,9 @@ export interface TimerDraft {
   sound: TimerSound;
 }
 
-/** How often (in seconds) a ringing timer plays its sound again: a bell rings on for a few seconds, a beep is over at once. */
+/** How often (in seconds) a ringing timer plays its sound again: each piece's length and a breath. */
 const SOUND_REPEAT: Record<BuiltinSound, number> = {
-  beep: 1, bell: 3, chime: 3, kitchen: 2, pulse: 2, siren: 2, musicbox: 6, piano: 6, marimba: 5, flute: 6, harp: 5,
-  ocarina: 11, fanfare: 6, fairy: 6, treasure: 5, village: 7, none: 1,
+  belltower: 17, sunrise: 17, steelpan: 16, arcade: 15, nightdrive: 17, jig: 16, vibes: 17, kalimba: 17, house: 17, rondo: 16, none: 1,
 };
 
 const KEY = 'hd-timers';
@@ -51,10 +53,10 @@ function read<T>(key: string, fallback: T): T {
   }
 }
 
-/** The sound last picked on this screen, kept in its browser; a beep until one is, or if it is no longer a sound. */
+/** The sound last picked on this screen, kept in its browser; the default until one is, or if it is no longer a sound. */
 function lastSound(): TimerSound {
-  const sound = read<TimerSound>(SOUND_KEY, 'beep');
-  return isSound(sound) ? sound : 'beep';
+  const sound = read<TimerSound>(SOUND_KEY, DEFAULT_SOUND);
+  return isSound(sound) ? sound : DEFAULT_SOUND;
 }
 
 /** Whether this is a sound a timer can ring with; an uploaded one counts, though it may since have gone. */
@@ -70,7 +72,7 @@ function write(key: string, value: unknown) {
   }
 }
 
-/** A timer as the backend or the cache gives it: nothing is null, an unknown sound beeps, and a timer from before ids were strings is dropped. */
+/** A timer as the backend or the cache gives it: nothing is null, an unknown sound rings with the default, and a timer from before ids were strings is dropped. */
 function normalize(t: Partial<TimerView>): Timer | undefined {
   if (typeof t.id !== 'string' || typeof t.end !== 'number' || typeof t.seconds !== 'number') return undefined;
   return {
@@ -79,7 +81,7 @@ function normalize(t: Partial<TimerView>): Timer | undefined {
     end: t.end,
     paused: t.paused ?? undefined,
     name: t.name ?? undefined,
-    sound: isSound(t.sound) ? t.sound : 'beep',
+    sound: isSound(t.sound) ? t.sound : DEFAULT_SOUND,
   };
 }
 
@@ -276,7 +278,7 @@ export class Timers {
       return;
     }
     void this.audio?.resume().catch(() => undefined);
-    // A bell rings on for a few seconds, so it strikes less often than a beep.
+    // Each piece plays out before it starts again.
     for (const sound of new Set(ringing.map((t) => t.sound))) if (this.rung % this.repeat(sound) === 0) this.play(sound);
     this.rung++;
   }

@@ -60,3 +60,10 @@ obj/
 __screenshots__/
 vitest.config.*.timestamp*
 .vitest
+
+# Alarm sound renders (tools/alarm-sounds/render.sh writes them; the MP3s land in apps/display/public/sounds)
+tools/alarm-sounds/*/r[0-9]*/
+tools/alarm-sounds/*/final*/
+tools/alarm-sounds/*/cache/
+tools/alarm-sounds/*.log
+tools/soundfonts/
