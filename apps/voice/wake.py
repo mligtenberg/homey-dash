@@ -18,6 +18,7 @@ AWAKE_S = 6.0               # after a bare wake phrase, the next utterance is a 
 MIN_SPEECH_FRAMES = 15      # 300 ms
 END_SILENCE_FRAMES = 45     # 900 ms: people pause mid-sentence; a half sentence is also held (app.py)
 MAX_FRAMES = 12 * 50
+MIN_AFTER_WAKE_S = 3.0      # after the wake word, what is said is not cut off sooner than this, however long the pause
 PREROLL_FRAMES = 15
 START_FRAMES = 3
 
@@ -53,7 +54,13 @@ class Segmenter:
         self._speech: list[np.ndarray] = []
         self._loud = 0
         self._silent = 0
+        self._hold = 0  # frames still to come before silence may end an utterance
         self.speaking = False
+
+    def hold(self, seconds: float = MIN_AFTER_WAKE_S):
+        """The wake word was heard: the next `seconds` of audio fed are recorded whatever the pauses (MAX_FRAMES still
+        ends it). Counted in audio, not on the clock, as the audio from before the wake word arrives all at once."""
+        self._hold = round(seconds * RATE / FRAME)
 
     def feed(self, pcm: bytes) -> list[np.ndarray]:
         self._buf = np.concatenate([self._buf, np.frombuffer(pcm, np.int16)])
@@ -65,6 +72,7 @@ class Segmenter:
         return out
 
     def _frame(self, f: np.ndarray):
+        self._hold = max(0, self._hold - 1)
         rms = float(np.sqrt(np.mean((f.astype(np.float32) / 32768.0) ** 2)))
         loud = rms > max(0.012, 3.0 * self._floor)
         if not self.speaking:
@@ -79,7 +87,8 @@ class Segmenter:
         # microphone puts speech barely over the start bar, and the dips between words must not count as silence.
         # (The floor is frozen while speaking, so the speech itself does not raise it.)
         self._silent = 0 if rms > max(0.006, 1.5 * self._floor) else self._silent + 1
-        if self._silent >= END_SILENCE_FRAMES or len(self._speech) >= MAX_FRAMES:
+        ended = self._silent >= END_SILENCE_FRAMES and not self._hold
+        if ended or len(self._speech) >= MAX_FRAMES:
             speech, self._speech, self.speaking, self._loud, self._pre = self._speech, [], False, 0, []
             if len(speech) - self._silent < MIN_SPEECH_FRAMES:
                 return None
