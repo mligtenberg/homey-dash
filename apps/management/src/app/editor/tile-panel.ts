@@ -51,7 +51,7 @@ import { TranslatePipe } from '@homey-dash/i18n';
         <!-- Where its Homey is, or a place of its own: the kind's own settings choose. -->
       } @else if (kind.target === 'photoSet') {
         <hd-photo-set-field [value]="settings().target" (picked)="setTarget($event)" />
-      } @else if (kind.target === 'plexPlayer' || kind.target === 'plexLibrary') {
+      } @else if (kind.target === 'plexPlayer' || kind.target === 'plexLibrary' || kind.target === 'jellyfinPlayer' || kind.target === 'jellyfinLibrary') {
         <hd-plex-target-field
           [type]="kind.target"
           [value]="settings().target"
@@ -160,7 +160,7 @@ export class TilePanel {
 
   protected readonly targetNoun = computed(
     () =>
-      ({ device: 'device', flow: 'flow', mood: 'mood', insight: 'recorded value', photoSet: 'photo set', plexPlayer: 'player', plexLibrary: 'library', weather: 'place', energy: 'energy', none: 'target' })[this.kind()?.target ?? 'device'],
+      ({ device: 'device', flow: 'flow', mood: 'mood', insight: 'recorded value', photoSet: 'photo set', plexPlayer: 'player', plexLibrary: 'library', jellyfinPlayer: 'player', jellyfinLibrary: 'library', weather: 'place', energy: 'energy', none: 'target' })[this.kind()?.target ?? 'device'],
   );
 
   /** What a kind that takes several targets calls them: `Moods`. */

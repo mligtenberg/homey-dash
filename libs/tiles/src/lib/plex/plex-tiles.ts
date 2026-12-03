@@ -7,6 +7,7 @@ import { RecentlyAddedTile } from './recently-added-tile';
 export * from './library-tile';
 export * from './now-playing-tile';
 export * from './plex-data';
+export * from './media-source';
 export * from './recently-added-tile';
 
 // The Plex tile kinds (ADR-0009). Mirrored for assistants in apps/api/Mcp/ManagementTools.cs.

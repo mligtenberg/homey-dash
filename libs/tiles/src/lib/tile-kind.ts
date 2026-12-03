@@ -1,4 +1,4 @@
-import { EnvironmentProviders, InjectionToken, makeEnvironmentProviders, Type } from '@angular/core';
+import { EnvironmentProviders, InjectionToken, makeEnvironmentProviders, StaticProvider, Type } from '@angular/core';
 import { TileSize } from '@homey-dash/layout';
 
 /** The hue a tile takes from the design system's kind tokens (`data-kind`). */
@@ -18,7 +18,7 @@ export type KindHue =
  * What a tile kind points at: something in Homey, a photo set, a Plex player or library, or the weather where a Homey is;
  * or nothing itself, as a logic tile, whose tiles each have their own.
  */
-export type TargetType = 'device' | 'flow' | 'mood' | 'insight' | 'photoSet' | 'plexPlayer' | 'plexLibrary' | 'weather' | 'energy' | 'none';
+export type TargetType = 'device' | 'flow' | 'mood' | 'insight' | 'photoSet' | 'plexPlayer' | 'plexLibrary' | 'jellyfinPlayer' | 'jellyfinLibrary' | 'weather' | 'energy' | 'none';
 
 /** Whether a kind's target is something in Homey, read from the Homey of the tile's account. */
 export function isHomeyTarget(target: TargetType) {
@@ -54,6 +54,11 @@ export interface TileKind<TSettings = unknown> {
   sizes: readonly TileSize[];
   defaultSettings: TSettings;
   component: Type<unknown>;
+  /**
+   * What the component is given besides its inputs, so several kinds can share one component: the Jellyfin kinds render
+   * the Plex kinds' components with Jellyfin as their `MEDIA_SOURCE`.
+   */
+  providers?: StaticProvider[];
   /**
    * The kind's own settings in Management's tile panel, below the target: a component with a `settings`
    * input (the tile's current settings) and a `changed` output that emits a patch of them.

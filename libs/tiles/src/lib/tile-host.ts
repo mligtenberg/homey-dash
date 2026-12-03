@@ -1,5 +1,5 @@
 import { NgComponentOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, input, ViewEncapsulation } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, Injector, input, ViewEncapsulation } from '@angular/core';
 import { Tile } from '@homey-dash/api-client';
 import { gridArea } from '@homey-dash/layout';
 import { TileData, TileSettings } from './tile-data';
@@ -38,7 +38,7 @@ export function homeyLost(tile: Tile, kind: TileKind | undefined, data: TileData
   },
   template: `
     @if (kind(); as kind) {
-      <ng-container *ngComponentOutlet="kind.component; inputs: inputs()" />
+      <ng-container *ngComponentOutlet="kind.component; inputs: inputs(); injector: kindInjector()" />
     } @else {
       <div class="hd-tile is-missing" [attr.data-size]="tile().size">
         <span></span>
@@ -58,6 +58,12 @@ export class TileHost {
   private readonly data = inject(TileData);
 
   protected readonly kind = computed(() => this.registry.find(this.tile().kind));
+  private readonly injector = inject(Injector);
+  /** Where the kind's component finds what the kind provides it (`TileKind.providers`); the host's own injector otherwise. */
+  protected readonly kindInjector = computed(() => {
+    const providers = this.kind()?.providers;
+    return providers?.length ? Injector.create({ providers, parent: this.injector }) : undefined;
+  });
   protected readonly lost = computed(() => homeyLost(this.tile(), this.kind(), this.data));
   protected readonly area = computed(() => gridArea(this.tile()));
 

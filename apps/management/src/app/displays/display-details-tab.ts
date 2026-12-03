@@ -2,7 +2,7 @@ import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { DisplayInfo, FULLY_FUNCTIONS, Sounds } from '@homey-dash/api-client';
-import { soundOptions } from '@homey-dash/tiles';
+import { DEFAULT_SOUND, soundOptions } from '@homey-dash/tiles';
 import { LOCALES, LOCALE_NAMES, t, TranslatePipe } from '@homey-dash/i18n';
 import { describeUserAgent } from './browser-text';
 import { DisplayContext } from './display-context';
@@ -45,7 +45,7 @@ import { DisplaysStore, isLuminanceSignal } from './displays-store';
           <label class="hd-field__label" for="display-timer-sound">{{ 'Timer sound for voice' | t }}</label>
           <select class="hd-input" id="display-timer-sound" (change)="store.setTimerSound(display, sound.value || null)" #sound>
             @for (s of sounds(); track s.id) {
-              <option [value]="s.id" [selected]="s.id === (display.timerSound ?? 'beep')">{{ s.label | t }}</option>
+              <option [value]="s.id" [selected]="s.id === (display.timerSound ?? defaultSound)">{{ s.label | t }}</option>
             }
           </select>
         </div>
@@ -196,6 +196,7 @@ export class DisplayDetailsTab {
   protected readonly names = LOCALE_NAMES;
   private readonly customSounds = inject(Sounds);
   protected readonly sounds = computed(() => soundOptions(this.customSounds.custom()));
+  protected readonly defaultSound = DEFAULT_SOUND;
 
   constructor() {
     this.customSounds.refresh();

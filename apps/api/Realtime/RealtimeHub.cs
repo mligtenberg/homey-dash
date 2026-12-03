@@ -4,6 +4,7 @@ using HomeyDash.Api.AirPlay;
 using HomeyDash.Api.Data;
 using HomeyDash.Api.Displays;
 using HomeyDash.Api.Homey;
+using HomeyDash.Api.Jellyfin;
 using HomeyDash.Api.Photos;
 using HomeyDash.Api.Plex;
 using HomeyDash.Api.Rules;
@@ -22,7 +23,7 @@ namespace HomeyDash.Api.Realtime;
 /// again when a Homey account is added, removed or renamed. A screen joins with its screen id and is told which
 /// display it is with <c>Screen</c>; Management joins to receive <c>Displays</c> with every display's status and
 /// <c>Dashboards</c> with the dashboard list. Every connection also receives <c>PhotoSets</c> whenever a photo set changes,
-/// <c>Timers</c> as the shared timers change, <c>Plex</c> and <c>PlexSessions</c> as Plex's libraries and what plays change, and <c>Forecasts</c> as the weather where
+/// <c>Timers</c> as the shared timers change, <c>Plex</c> and <c>PlexSessions</c> as Plex's libraries and what plays change, <c>Jellyfin</c> and <c>JellyfinSessions</c> likewise for Jellyfin, and <c>Forecasts</c> as the weather where
 /// each Homey is changes. A connection can subscribe to rules
 /// (ADR-0010), whose changed answers arrive as <c>RuleAnswers</c>.
 /// Mirrored in libs/api-client/src/lib/realtime.ts.
@@ -39,6 +40,9 @@ public sealed class RealtimeHub(
     PlexAccounts plexAccounts,
     PlexTimeline plexTimeline,
     PlexSignIn plexSignIn,
+    JellyfinWatcher jellyfinWatcher,
+    IJellyfin jellyfin,
+    JellyfinAccounts jellyfinAccounts,
     IAirPlay airPlay,
     AirPlayNow nowPlaying,
     PlexPlayback playback,
@@ -66,6 +70,10 @@ public sealed class RealtimeHub(
 
     // Every Plex account's libraries, and what plays now. Changes that follow arrive as Plex and PlexSessions.
     public PlexSnapshot Plex() => plexWatcher.Snapshot;
+
+    // The server's clock (ms since the epoch). Timers end at an absolute time, so a screen whose own clock is off works out the
+    // difference with this, instead of showing a timer too long or too short.
+    public long ServerTime() => time.GetUtcNow().ToUnixTimeMilliseconds();
 
     // The timers every screen shares. Changes that follow arrive as Timers.
     public Task<List<TimerView>> Timers() => TimerEndpoints.ListAsync(db, Context.ConnectionAborted);
@@ -185,6 +193,74 @@ public sealed class RealtimeHub(
             throw new HubException(e.Message);
         }
         plexWatcher.Wake(accountId);
+    }
+
+    // Every Jellyfin account's libraries, and what plays now (ADR-0017), in Plex's shapes. Changes that follow arrive as Jellyfin and
+    // JellyfinSessions.
+    public PlexSnapshot Jellyfin() => jellyfinWatcher.Snapshot;
+
+    // As SearchPlex, for a Jellyfin account.
+    public Task<IReadOnlyList<PlexItem>> SearchJellyfin(int accountId, string query, string? libraryId) =>
+        query.Trim().Length < 2 ? Task.FromResult<IReadOnlyList<PlexItem>>([])
+        : AskJellyfinAsync(accountId, (server, ct) => jellyfin.SearchAsync(server, query.Trim(), libraryId, 12, ct));
+
+    public Task<PlexPage> JellyfinLibraryItems(int accountId, string libraryId, int start, int size) =>
+        AskJellyfinAsync(accountId, async (server, ct) =>
+        {
+            var library = jellyfinWatcher.Snapshot.Accounts.FirstOrDefault(a => a.AccountId == accountId)?.Libraries.FirstOrDefault(l => l.Id == libraryId)
+                ?? (await jellyfin.LibrariesAsync(server, 0, ct)).FirstOrDefault(l => l.Id == libraryId)
+                ?? throw new HubException("Jellyfin no longer has that library.");
+            return await jellyfin.LibraryItemsAsync(server, library.Id, library.Type, Math.Max(0, start), Math.Clamp(size, 1, 100), ct);
+        });
+
+    public Task<IReadOnlyList<PlexItem>> JellyfinChildren(int accountId, string itemId) =>
+        AskJellyfinAsync(accountId, (server, ct) => jellyfin.ChildrenAsync(server, itemId, ct));
+
+    public Task<IReadOnlyList<PlexActor>> JellyfinCast(int accountId, string itemId) =>
+        AskJellyfinAsync<IReadOnlyList<PlexActor>>(accountId, async (server, ct) => (await jellyfin.ItemAsync(server, itemId, ct))?.Cast ?? []);
+
+    public Task<PlexPerson> JellyfinPerson(int accountId, PlexActor actor) =>
+        AskJellyfinAsync(accountId, (server, ct) => jellyfin.PersonAsync(server, actor, ct));
+
+    // Plays or pauses what plays on one of the account's players, or skips; the player must take remote control.
+    public async Task ControlJellyfin(int accountId, string playerId, PlexCommand command)
+    {
+        var session = jellyfinWatcher.Sessions.FirstOrDefault(s => s.AccountId == accountId && s.PlayerId == playerId)
+            ?? throw new HubException("That player isn't playing anything.");
+        await AskJellyfinAsync(accountId, async (server, ct) =>
+        {
+            await jellyfin.ControlAsync(server, session.Id, command, ct);
+            return true;
+        });
+        jellyfinWatcher.Wake(accountId);
+    }
+
+    // Where this screen's own player is in a film, episode or track, so Jellyfin keeps what was watched. A failure is only logged.
+    public async Task JellyfinProgress(int accountId, string itemId, string state, long timeMs, long durationMs)
+    {
+        if (state is not ("playing" or "paused" or "stopped")) throw new HubException("That is not a progress Jellyfin knows.");
+        if (jellyfinAccounts.Find(accountId) is not { } account) return;
+        try
+        {
+            await jellyfin.ReportAsync(account.Connection, itemId, state, Math.Max(0, timeMs), Math.Max(0, durationMs), Context.ConnectionAborted);
+        }
+        catch (JellyfinException)
+        {
+            // Playing goes on.
+        }
+    }
+
+    private async Task<T> AskJellyfinAsync<T>(int accountId, Func<JellyfinConnection, CancellationToken, Task<T>> ask)
+    {
+        if (jellyfinAccounts.Find(accountId) is not { } account) throw new HubException("Set up Jellyfin under Accounts first.");
+        try
+        {
+            return await ask(account.Connection, Context.ConnectionAborted);
+        }
+        catch (JellyfinException e)
+        {
+            throw new HubException(e.Message);
+        }
     }
 
     // The paired AirPlay receivers, or that AirPlay isn't set up (ADR-0012).

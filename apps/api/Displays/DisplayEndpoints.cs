@@ -114,7 +114,7 @@ public static partial class DisplayEndpoints
                 return Task.FromResult<IResult?>(null);
             }));
 
-        // What timers started by voice on this display ring with; null for a beep.
+        // What timers started by voice on this display ring with; null for the default.
         displays.MapPut("/{id:guid}/timer-sound", (Guid id, DisplayTimerSound body, [AsParameters] Services services, CancellationToken ct) =>
             Change(id, services, ct, display =>
             {

@@ -71,6 +71,10 @@ export interface RealtimeMessages {
   Plex: PlexOverview[];
   /** What plays on Plex, whenever more than its progress changed. */
   PlexSessions: PlexSession[];
+  /** Every Jellyfin account's status, libraries and players, in Plex's shape, whenever one changes. */
+  Jellyfin: PlexOverview[];
+  /** What plays on Jellyfin, whenever more than its progress changed. */
+  JellyfinSessions: PlexSession[];
   /** The weather where each Homey is, oldest account first, whenever one changes. */
   Forecasts: Forecast[];
   /** The traffic of every route in use, whenever one changes. */
@@ -152,6 +156,51 @@ export class Realtime {
   /** Plex's libraries and what plays now; changes that follow arrive as `Plex` and `PlexSessions`. */
   plex() {
     return this.hub.invoke<PlexSnapshot>('Plex');
+  }
+
+  /** Jellyfin's libraries and what plays now; changes that follow arrive as `Jellyfin` and `JellyfinSessions`. */
+  jellyfin() {
+    return this.hub.invoke<PlexSnapshot>('Jellyfin');
+  }
+
+  /** Items of a Jellyfin account's libraries (one, or all when `libraryId` is null) whose title matches. */
+  searchJellyfin(accountId: number, query: string, libraryId: string | null) {
+    return this.hub.invoke<PlexItem[]>('SearchJellyfin', accountId, query, libraryId);
+  }
+
+  /** A page of what a Jellyfin library holds, alphabetically: films, series or albums. */
+  jellyfinLibraryItems(accountId: number, libraryId: string, start: number, size: number) {
+    return this.hub.invoke<PlexPage>('JellyfinLibraryItems', accountId, libraryId, start, size);
+  }
+
+  /** What is under a Jellyfin item, in order: a show's seasons, a season's episodes, an album's tracks. */
+  jellyfinChildren(accountId: number, itemId: string) {
+    return this.hub.invoke<PlexItem[]>('JellyfinChildren', accountId, itemId);
+  }
+
+  /** The actors of a Jellyfin item with their pictures. */
+  jellyfinCast(accountId: number, itemId: string) {
+    return this.hub.invoke<PlexActor[]>('JellyfinCast', accountId, itemId);
+  }
+
+  /** A person from a Jellyfin cast: biography and the films and series of the server they are in. */
+  jellyfinPerson(accountId: number, actor: PlexActor) {
+    return this.hub.invoke<PlexPerson>('JellyfinPerson', accountId, actor);
+  }
+
+  /** Plays, pauses or skips on a Jellyfin player; fails when the player takes no remote control. */
+  controlJellyfin(accountId: number, playerId: string, command: PlexCommand) {
+    return this.hub.invoke<void>('ControlJellyfin', accountId, playerId, command);
+  }
+
+  /** Where this screen's own player is in a Jellyfin film, episode or track, so Jellyfin keeps what was watched. */
+  jellyfinProgress(accountId: number, itemId: string, state: 'playing' | 'paused' | 'stopped', timeMs: number, durationMs: number) {
+    return this.hub.invoke<void>('JellyfinProgress', accountId, itemId, state, timeMs, durationMs);
+  }
+
+  /** The server's clock (ms since the epoch), to correct for a screen whose own clock is off. */
+  serverTime() {
+    return this.hub.invoke<number>('ServerTime');
   }
 
   /** The timers every screen shares; changes that follow arrive as `Timers`. */

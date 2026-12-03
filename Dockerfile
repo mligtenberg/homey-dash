@@ -10,7 +10,7 @@ COPY --exclude=apps/api --exclude=apps/api-tests --exclude=libs/airplay --exclud
 RUN NX_DAEMON=false npx nx run-many -t build -p display management
 
 # --- API ---------------------------------------------------------------------
-FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0 AS api
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:11.0 AS api
 ARG TARGETARCH
 # bash, for the ${TARGETARCH/amd64/x64} substitution that dash lacks
 SHELL ["/bin/bash", "-c"]
@@ -40,7 +40,7 @@ RUN rm -r /rootfs/app/frontends/admin/backgrounds /rootfs/app/frontends/display/
 
 # --- Runtime: chiseled (distroless, non-root) --------------------------------
 # The -extra variant carries tzdata (and ICU); plain chiseled has no /usr/share/zoneinfo, so Europe/Amsterdam is missing.
-FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled-extra AS final
+FROM mcr.microsoft.com/dotnet/aspnet:11.0-noble-chiseled-extra AS final
 COPY --from=rootfs /rootfs /
 WORKDIR /app
 

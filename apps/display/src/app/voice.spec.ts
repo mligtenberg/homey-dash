@@ -20,6 +20,14 @@ describe('nextPhase', () => {
     expect(phase.kind).toBe('result');
   });
 
+  it('asks to wait a moment until the screen is ready, whatever the service says meanwhile', () => {
+    const waking: VoicePhase = { kind: 'waking' };
+    expect(nextPhase(waking, { type: 'state', state: 'awake' })).toBe(waking);
+    // An answer that comes sooner than that is still shown.
+    expect(nextPhase(waking, { type: 'state', state: 'thinking' }).kind).toBe('thinking');
+    expect(nextPhase(waking, { type: 'result', ...result }).kind).toBe('result');
+  });
+
   it('keeps the result up when the service goes back to idle', () => {
     const phase = nextPhase(off, { type: 'result', ...result });
     expect(nextPhase(phase, { type: 'state', state: 'idle' })).toBe(phase);

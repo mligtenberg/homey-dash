@@ -9,6 +9,7 @@ using HomeyDash.Api.Displays;
 using HomeyDash.Api.Homey;
 using HomeyDash.Api.Mcp;
 using HomeyDash.Api.Photos;
+using HomeyDash.Api.Jellyfin;
 using HomeyDash.Api.Plex;
 using HomeyDash.Api.Realtime;
 using HomeyDash.Api.Rules;
@@ -32,6 +33,7 @@ builder.Services.AddDbContext<HomeyDashDbContext>(options =>
 builder.Services.AddHomey(builder.Configuration);
 builder.Services.AddPhotos(builder.Configuration);
 builder.Services.AddPlex(builder.Configuration);
+builder.Services.AddJellyfin(builder.Configuration);
 builder.Services.AddAirPlay(builder.Configuration);
 builder.Services.AddWeather(builder.Configuration);
 builder.Services.AddTraffic(builder.Configuration);
@@ -66,6 +68,7 @@ using (var scope = app.Services.CreateScope())
     scope.ServiceProvider.LoadAccounts();
     scope.ServiceProvider.LoadPhotoSets();
     scope.ServiceProvider.LoadPlex();
+    scope.ServiceProvider.LoadJellyfin();
     scope.ServiceProvider.LoadTraffic();
     scope.ServiceProvider.GetRequiredService<TimerSignals>()
         .Set(await TimerEndpoints.ListAsync(scope.ServiceProvider.GetRequiredService<HomeyDashDbContext>(), CancellationToken.None));
@@ -129,6 +132,7 @@ api.MapHomey();
 api.MapAccounts();
 api.MapPhotos();
 api.MapPlex();
+api.MapJellyfin();
 api.MapAirPlay();
 api.MapWeather();
 api.MapTraffic();

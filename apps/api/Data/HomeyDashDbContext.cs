@@ -2,6 +2,7 @@ using System.Text.Json;
 using HomeyDash.Api.Accounts;
 using HomeyDash.Api.Dashboards;
 using HomeyDash.Api.Displays;
+using HomeyDash.Api.Jellyfin;
 using HomeyDash.Api.Photos;
 using HomeyDash.Api.Plex;
 using HomeyDash.Api.Timers;
@@ -18,6 +19,7 @@ public class HomeyDashDbContext(DbContextOptions<HomeyDashDbContext> options) : 
     public DbSet<HomeyAccount> HomeyAccounts => Set<HomeyAccount>();
     public DbSet<ImmichAccount> ImmichAccounts => Set<ImmichAccount>();
     public DbSet<PlexAccount> PlexAccounts => Set<PlexAccount>();
+    public DbSet<JellyfinAccount> JellyfinAccounts => Set<JellyfinAccount>();
     public DbSet<TomTomAccount> TomTomAccounts => Set<TomTomAccount>();
     public DbSet<PhotoSet> PhotoSets => Set<PhotoSet>();
     public DbSet<SharedTimer> Timers => Set<SharedTimer>();
@@ -77,6 +79,11 @@ public class HomeyDashDbContext(DbContextOptions<HomeyDashDbContext> options) : 
         });
         model.Entity<TomTomAccount>(account => account.Property(a => a.Name).HasMaxLength(AccountEndpoints.MaxNameLength));
         model.Entity<PlexAccount>(account =>
+        {
+            account.Property(a => a.Name).HasMaxLength(AccountEndpoints.MaxNameLength);
+            account.Ignore(a => a.Connection);
+        });
+        model.Entity<JellyfinAccount>(account =>
         {
             account.Property(a => a.Name).HasMaxLength(AccountEndpoints.MaxNameLength);
             account.Ignore(a => a.Connection);

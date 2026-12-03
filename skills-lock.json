@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "music-production": {
+      "source": "owoevan-dev/music-skill",
+      "commit": "424e7bd1e1f0a328adcd62552145d7172c47e450",
+      "sourceType": "github",
+      "skillPath": "skills/music-production/SKILL.md",
+      "computedHash": "ece961af0ff3be88f5f5b7278e4d1e28b969e18b971707a92b214011d7bfa30f"
+    }
+  }
+}

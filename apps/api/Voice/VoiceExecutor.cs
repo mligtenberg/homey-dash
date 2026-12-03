@@ -40,7 +40,7 @@ public sealed class VoiceExecutor(Homeys homeys, HomeyDashDbContext db, Realtime
         var seconds = value?["seconds"]?.GetValue<int>() ?? 0;
         var end = time.GetUtcNow().ToUnixTimeMilliseconds() + seconds * 1000L;
         var name = value?["name"]?.GetValue<string>();
-        await TimerEndpoints.SaveAsync(db, new TimerView(Guid.NewGuid(), seconds, end, null, name, timerSound ?? "beep"), ct);
+        await TimerEndpoints.SaveAsync(db, new TimerView(Guid.NewGuid(), seconds, end, null, name, timerSound ?? TimerView.DefaultSound), ct);
         await notifier.TimersChangedAsync(db, ct);
         steps.Add(new VoiceStep(null, name, "timer", seconds, true));
     }

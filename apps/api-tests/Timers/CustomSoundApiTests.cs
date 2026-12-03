@@ -66,7 +66,7 @@ public class CustomSoundApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
     }
 
     [Fact]
-    public async Task ADeletedSound_MakesADisplayBeepAgain()
+    public async Task ADeletedSound_PutsADisplayBackOnTheDefault()
     {
         var sound = await UploadAsync();
         var soundId = sound.GetProperty("id").GetString()!;

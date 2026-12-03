@@ -17,6 +17,8 @@ public class ApiFactory : WebApplicationFactory<Program>
 
     protected virtual bool FakePlex => true;
 
+    protected virtual bool FakeJellyfin => true;
+
     protected virtual bool FakeAirPlay => true;
 
     protected virtual bool FakeTraffic => true;
@@ -27,6 +29,7 @@ public class ApiFactory : WebApplicationFactory<Program>
         builder.UseSetting("Homey:Fake", FakeHomey ? "true" : "false");
         builder.UseSetting("Immich:Fake", FakeImmich ? "true" : "false");
         builder.UseSetting("Plex:Fake", FakePlex ? "true" : "false");
+        builder.UseSetting("Jellyfin:Fake", FakeJellyfin ? "true" : "false");
         builder.UseSetting("AirPlay:Fake", FakeAirPlay ? "true" : "false");
         // Tests never ask Open-Meteo or Buienradar.
         builder.UseSetting("Weather:Fake", "true");

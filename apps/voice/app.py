@@ -90,13 +90,18 @@ def prompt(wake_words: str = WAKE) -> str:
               " Zet een timer voor vijf seconden. Zet een timer voor tien minuten. Stop de timer.")
 
 
+# Spoken fast, Whistle takes "zet een timer voor vijf seconden" for English ("set a timer for faith seconds"); naming the Dutch
+# verb and the numbers keeps it in Dutch. The exact list matters (it is chaotic): see test_keywords_keep_whistle_dutch.
+NUMBER_KEYWORDS = ["een", "twee", "drie", "vier", "vijf", "zes", "zeven", "acht", "negen", "tien", "vijftien", "twintig", "dertig", "veertig", "vijftig", "zestig"]
+
+
 def keywords(wake_words: str = WAKE) -> list[str]:
     """What Whistle is biased towards (it takes words, not a prompt): the wake phrase, the rooms, the verbs and the timer units ("vijf seconden" came out as "waif schonden" without them)."""
     try:
         zones = source.get()["zones"]
     except CatalogUnavailable:
         zones = []
-    return [wake_words.split(",")[0].strip().title(), *sorted(set(zones)), "timer", "dim", "warmer", "licht", "lichten", "procent", "seconden", "minuten", "uur"]
+    return [wake_words.split(",")[0].strip().title(), *sorted(set(zones)), "timer", "dim", "warmer", "licht", "lichten", "procent", "seconden", "minuten", "uur", "zet", "stop", *NUMBER_KEYWORDS]
 
 
 models = stt.Manager()
@@ -271,6 +276,7 @@ async def listen(ws: WebSocket, engine: str = "rules", zone: str | None = None, 
     active = not detect  # false while the detector waits for the wake word
     ring = b""
     cool = 0.0
+    hold_next = False
 
     async def state(s: str):
         nonlocal last
@@ -287,9 +293,13 @@ async def listen(ws: WebSocket, engine: str = "rules", zone: str | None = None, 
             if msg.get("text"):
                 if json.loads(msg["text"]).get("type") == "arm":
                     awake_until = time.time() + wake.AWAKE_S
+                    hold_next = True  # the first audio after "arm" is what the screen kept from before the wake word
                     await state("awake")
                 continue
             pcm = msg.get("bytes") or b""
+            if hold_next and pcm:
+                seg.hold(wake.MIN_AFTER_WAKE_S + len(pcm) / 2 / wake.RATE)
+                hold_next = False
             if not active:
                 ring = (ring + pcm)[-PREROLL_BYTES:]
                 score = detector.feed(pcm)
@@ -300,6 +310,7 @@ async def listen(ws: WebSocket, engine: str = "rules", zone: str | None = None, 
                 log.info("wake word heard")
                 active, pcm, ring = True, ring, b""
                 seg, awake_until = wake.Segmenter(), time.time() + wake.AWAKE_S
+                seg.hold(wake.MIN_AFTER_WAKE_S + len(ring) / 2 / wake.RATE)  # from the wake word, at the end of the ring
                 await state("awake")
             for utt in seg.feed(pcm):
                 if held is not None and time.time() < held_until:  # the rest of a sentence that was paused in

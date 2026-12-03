@@ -6,6 +6,7 @@ using HomeyDash.Api.Data;
 using HomeyDash.Api.Displays;
 using HomeyDash.Api.Homey;
 using HomeyDash.Api.Photos;
+using HomeyDash.Api.Jellyfin;
 using HomeyDash.Api.Plex;
 using HomeyDash.Api.Realtime;
 using HomeyDash.Api.Rules;
@@ -21,7 +22,7 @@ namespace HomeyDash.Api.Mcp;
 /// </summary>
 [McpServerToolType]
 public sealed class ManagementTools(
-    HomeyDashDbContext db, Homeys homeys, PlexWatcher plex, TargetCatalog targets, RealtimeNotifier notifier, DisplayPresence presence,
+    HomeyDashDbContext db, Homeys homeys, PlexWatcher plex, JellyfinWatcher jellyfin, TargetCatalog targets, RealtimeNotifier notifier, DisplayPresence presence,
     RuleEngine rules, TimeProvider time)
 {
     public const string Path = "/mcp";
@@ -29,7 +30,7 @@ public sealed class ManagementTools(
     // Arguments and results read and write dashboards as the API does. The SDK needs a resolver set explicitly.
     public static JsonSerializerOptions Json { get; } = new(Dashboard.Json) { TypeInfoResolver = new DefaultJsonTypeInfoResolver() };
 
-    // Mirrors CORE_TILES in libs/tiles/src/lib/core/core-tiles.ts, PLEX_TILES in libs/tiles/src/lib/plex/plex-tiles.ts, WEATHER_TILES in libs/tiles/src/lib/weather/weather-tiles.ts, TRAFFIC_TILES in libs/tiles/src/lib/traffic/traffic-tiles.ts, TIME_TILES in libs/tiles/src/lib/time/time-tiles.ts, SONOS_TILES in libs/tiles/src/lib/sonos/sonos-tiles.ts and
+    // Mirrors CORE_TILES in libs/tiles/src/lib/core/core-tiles.ts, PLEX_TILES in libs/tiles/src/lib/plex/plex-tiles.ts, JELLYFIN_TILES in libs/tiles/src/lib/jellyfin/jellyfin-tiles.ts, WEATHER_TILES in libs/tiles/src/lib/weather/weather-tiles.ts, TRAFFIC_TILES in libs/tiles/src/lib/traffic/traffic-tiles.ts, TIME_TILES in libs/tiles/src/lib/time/time-tiles.ts, SONOS_TILES in libs/tiles/src/lib/sonos/sonos-tiles.ts and
     // LOGIC_TILES in libs/tiles/src/lib/logic/logic-tile.ts; the API only looks inside a logic tile's rules (ADR-0003, ADR-0010).
     private const string TileKinds = """
         Tile kinds, with the sizes each supports and the target type its settings.target takes:
@@ -48,6 +49,9 @@ public sealed class ManagementTools(
         - "plex-library" (small, wide, full, large, full-large): a Plex library; its posters on the tile, and a press opens everything
           in it, films, series or albums, alphabetically; settings.target is "plex-library:all" (every library, as tabs) or a
           library's target.
+        - "jellyfin-now-playing", "jellyfin-recent" and "jellyfin-library" (small, wide, full, large, full-large): the same three
+          for a Jellyfin server, in Jellyfin's colours; their targets are "jellyfin-player:any" or a player's target, and
+          "jellyfin-library:all" or a library's target.
         - "weather" (small, wide, full, large, full-large): the weather where a Homey is, from Open-Meteo, with Buienradar's rain
           for the next two hours in the Netherlands and Belgium; small shows now, wide adds the next hours or rain, large and
           full-large the coming days. A press opens the full forecast. settings.target is "weather:here" for where a Homey is
@@ -89,8 +93,8 @@ public sealed class ManagementTools(
           settings.minShowSeconds keeps a tile it switched to on screen at least that long (default 0). The tiles it holds
           take its size, so hold only kinds that support that size, and never another logic tile. Keep a dashboard's
           existing logic tiles as they are when changing other parts of the draft.
-        Every tile's settings may have a "label" that overrides its target's name. A home can have several Homey and Plex
-        accounts: a Homey, weather, energy or Plex tile's settings.account is the account of its target (list_targets gives it); left out, the
+        Every tile's settings may have a "label" that overrides its target's name. A home can have several Homey, Plex and Jellyfin
+        accounts: a Homey, weather, energy, Plex or Jellyfin tile's settings.account is the account of its target (list_targets gives it); left out, the
         oldest account. A mood-list tile's moods are all in its one account.
         """;
 
@@ -285,7 +289,7 @@ public sealed class ManagementTools(
         album and are made in Management, so assistants can only use the ones that exist.
         """)]
     public async Task<IEnumerable<Target>> ListTargets(
-        [Description("device, flow, mood, insight, photoSet, plexPlayer, plexLibrary, weather or energy")] string type, CancellationToken ct) =>
+        [Description("device, flow, mood, insight, photoSet, plexPlayer, plexLibrary, jellyfinPlayer, jellyfinLibrary, weather or energy")] string type, CancellationToken ct) =>
         type switch
         {
             "device" => homeys.All.SelectMany(h => h.State.Devices.OrderBy(d => d.Name).Select(d =>
@@ -302,10 +306,16 @@ public sealed class ManagementTools(
             "plexLibrary" => plex.Overviews.SelectMany(o => (IEnumerable<Target>)[
                 new Target(TargetCatalog.AllPlexLibraries, "All libraries", $"on {o.AccountName}", o.AccountId),
                 .. o.Libraries.Select(l => new Target(TargetCatalog.PlexLibraryPrefix + l.Id, l.Title, $"{l.Type} on {o.AccountName}", o.AccountId))]),
+            "jellyfinPlayer" => jellyfin.Overviews.SelectMany(o => (IEnumerable<Target>)[
+                new Target(TargetCatalog.AnyJellyfinPlayer, "Any player", $"whatever plays on {o.AccountName}", o.AccountId),
+                .. o.Players.Select(p => new Target(TargetCatalog.JellyfinPlayerPrefix + p.Id, p.Name, $"on {o.AccountName}, played since HomeyDash started", o.AccountId))]),
+            "jellyfinLibrary" => jellyfin.Overviews.SelectMany(o => (IEnumerable<Target>)[
+                new Target(TargetCatalog.AllJellyfinLibraries, "All libraries", $"on {o.AccountName}", o.AccountId),
+                .. o.Libraries.Select(l => new Target(TargetCatalog.JellyfinLibraryPrefix + l.Id, l.Title, $"{l.Type} on {o.AccountName}", o.AccountId))]),
             "energy" => homeys.All.Select(h => new Target(TargetCatalog.EnergyHome, "Energy", $"of {h.Name}", h.AccountId)),
             "weather" => homeys.All.Select(h => new Target(TargetCatalog.WeatherHere, "Weather", $"where {h.Name} is", h.AccountId))
                 .Append(new Target(TargetCatalog.WeatherPlace, "Weather at a place", "the place in settings.place")),
-            _ => throw new McpException($"Unknown target type {type}; use device, flow, mood, insight, photoSet, plexPlayer, plexLibrary, weather or energy."),
+            _ => throw new McpException($"Unknown target type {type}; use device, flow, mood, insight, photoSet, plexPlayer, plexLibrary, jellyfinPlayer, jellyfinLibrary, weather or energy."),
         };
 
     public sealed record ZoneInfo(string Id, string Name, string Path, string? ParentId, string Homey, int Account, int Devices, int Moods);

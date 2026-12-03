@@ -75,7 +75,7 @@ export class SoundsPanel implements OnDestroy {
   }
 
   protected remove(sound: CustomSoundInfo) {
-    if (!confirm(t('Delete this sound? Timers and displays that use it will beep instead.'))) return;
+    if (!confirm(t('Delete this sound? Timers and displays that use it will ring with the bell tower instead.'))) return;
     if (this.playing() === sound.id) this.play(sound);
     this.sounds.remove(sound).subscribe({ next: () => this.sounds.refresh(), error: () => this.error.set(t('Could not delete that sound.')) });
   }

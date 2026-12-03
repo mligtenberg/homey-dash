@@ -1,0 +1,1940 @@
+{
+ "schema": "music-production/v1",
+ "title": "Scarlet Hoodie Morning",
+ "version": "1.0.r4",
+ "brief": "Timer alarm for a wall tablet across the room: heard from the first beat, pleasant on repeat, a one-shot of 10-15 s that ends on a cadence and decays.",
+ "style": "game/town",
+ "clock": {
+  "bars": 6,
+  "meter": [
+   4,
+   4
+  ],
+  "tempo": [
+   [
+    0,
+    112
+   ]
+  ],
+  "tail_seconds": 2
+ },
+ "sections": [
+  {
+   "id": "wake",
+   "start_bar": 0,
+   "bars": 4,
+   "intent": "The kalimba tune over a rocking kalimba accompaniment"
+  },
+  {
+   "id": "pothole",
+   "start_bar": 4,
+   "bars": 2,
+   "intent": "The bump in the road, then the bright last chord on chimes"
+  }
+ ],
+ "tracks": [
+  {
+   "id": "kalimba",
+   "name": "kalimba",
+   "role": "melody",
+   "engine": "soundfont",
+   "program": 108,
+   "bank": 0,
+   "drums": false,
+   "range": [
+    67,
+    93
+   ],
+   "notes": [
+    {
+     "id": "kalimba_b000_n000",
+     "on": 0.0,
+     "duration": 0.5,
+     "pitch": 74,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "kalimba_b000_n001",
+     "on": 0.5,
+     "duration": 0.5,
+     "pitch": 79,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "kalimba_b000_n002",
+     "on": 1.0,
+     "duration": 1,
+     "pitch": 83,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "kalimba_b000_n003",
+     "on": 2.0,
+     "duration": 0.5,
+     "pitch": 81,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "kalimba_b000_n004",
+     "on": 2.5,
+     "duration": 0.5,
+     "pitch": 79,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "kalimba_b000_n005",
+     "on": 3.0,
+     "duration": 1,
+     "pitch": 76,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "kalimba_b001_n006",
+     "on": 4.0,
+     "duration": 0.5,
+     "pitch": 79,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "kalimba_b001_n007",
+     "on": 4.5,
+     "duration": 0.5,
+     "pitch": 76,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "kalimba_b001_n008",
+     "on": 5.0,
+     "duration": 1,
+     "pitch": 74,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "kalimba_b001_n009",
+     "on": 6.0,
+     "duration": 0.5,
+     "pitch": 76,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "kalimba_b001_n010",
+     "on": 6.5,
+     "duration": 0.5,
+     "pitch": 79,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "kalimba_b001_n011",
+     "on": 7.0,
+     "duration": 1,
+     "pitch": 83,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "kalimba_b002_n012",
+     "on": 8.0,
+     "duration": 1,
+     "pitch": 84,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "kalimba_b002_n013",
+     "on": 9.0,
+     "duration": 0.5,
+     "pitch": 83,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "kalimba_b002_n014",
+     "on": 9.5,
+     "duration": 0.5,
+     "pitch": 81,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "kalimba_b002_n015",
+     "on": 10.0,
+     "duration": 1,
+     "pitch": 79,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "kalimba_b002_n016",
+     "on": 11.0,
+     "duration": 1,
+     "pitch": 76,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "kalimba_b003_n017",
+     "on": 12.0,
+     "duration": 0.5,
+     "pitch": 78,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "kalimba_b003_n018",
+     "on": 12.5,
+     "duration": 0.5,
+     "pitch": 79,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "kalimba_b003_n019",
+     "on": 13.0,
+     "duration": 1.5,
+     "pitch": 81,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "kalimba_b003_n020",
+     "on": 14.5,
+     "duration": 0.5,
+     "pitch": 74,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "kalimba_b003_n021",
+     "on": 15.0,
+     "duration": 1,
+     "pitch": 78,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "kalimba_b004_n022",
+     "on": 16.0,
+     "duration": 0.5,
+     "pitch": 79,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "kalimba_b004_n023",
+     "on": 16.5,
+     "duration": 0.5,
+     "pitch": 83,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "kalimba_b004_n024",
+     "on": 17.0,
+     "duration": 1,
+     "pitch": 86,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "kalimba_b005_n025",
+     "on": 20.0,
+     "duration": 3,
+     "pitch": 67,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "kalimba_b005_n026",
+     "on": 20.125,
+     "duration": 3,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "kalimba_b005_n027",
+     "on": 20.25,
+     "duration": 3,
+     "pitch": 74,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "kalimba_b005_n028",
+     "on": 20.375,
+     "duration": 3,
+     "pitch": 79,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "kalimba_b005_n029",
+     "on": 20.5,
+     "duration": 3,
+     "pitch": 83,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "kalimba_b005_n030",
+     "on": 20.625,
+     "duration": 3,
+     "pitch": 86,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "kalimba_b005_n031",
+     "on": 20.75,
+     "duration": 3,
+     "pitch": 91,
+     "phrase": "main",
+     "articulation": "normal"
+    }
+   ],
+   "performance": {
+    "notes": {
+     "kalimba_b000_n000": {
+      "velocity": 94,
+      "timing_ms": 8.16,
+      "gate": 0.9922
+     },
+     "kalimba_b000_n001": {
+      "velocity": 90,
+      "timing_ms": 6.15,
+      "gate": 0.9832
+     },
+     "kalimba_b000_n002": {
+      "velocity": 90,
+      "timing_ms": -4.27,
+      "gate": 1.0087
+     },
+     "kalimba_b000_n003": {
+      "velocity": 91,
+      "timing_ms": 2.84,
+      "gate": 0.9555
+     },
+     "kalimba_b000_n004": {
+      "velocity": 90,
+      "timing_ms": -0.46,
+      "gate": 0.9987
+     },
+     "kalimba_b000_n005": {
+      "velocity": 92,
+      "timing_ms": 3.82,
+      "gate": 1.0027
+     },
+     "kalimba_b001_n006": {
+      "velocity": 103,
+      "timing_ms": 6.71,
+      "gate": 0.943
+     },
+     "kalimba_b001_n007": {
+      "velocity": 93,
+      "timing_ms": 2.81,
+      "gate": 0.9376
+     },
+     "kalimba_b001_n008": {
+      "velocity": 96,
+      "timing_ms": 3.58,
+      "gate": 0.9961
+     },
+     "kalimba_b001_n009": {
+      "velocity": 93,
+      "timing_ms": 10.51,
+      "gate": 0.9491
+     },
+     "kalimba_b001_n010": {
+      "velocity": 99,
+      "timing_ms": 11.8,
+      "gate": 0.9821
+     },
+     "kalimba_b001_n011": {
+      "velocity": 106,
+      "timing_ms": 1.95,
+      "gate": 1.0295
+     },
+     "kalimba_b002_n012": {
+      "velocity": 103,
+      "timing_ms": 2.35,
+      "gate": 1.0226
+     },
+     "kalimba_b002_n013": {
+      "velocity": 104,
+      "timing_ms": 5.92,
+      "gate": 0.9749
+     },
+     "kalimba_b002_n014": {
+      "velocity": 102,
+      "timing_ms": 2.85,
+      "gate": 0.9413
+     },
+     "kalimba_b002_n015": {
+      "velocity": 103,
+      "timing_ms": -3.7,
+      "gate": 0.9833
+     },
+     "kalimba_b002_n016": {
+      "velocity": 104,
+      "timing_ms": -8.93,
+      "gate": 0.9823
+     },
+     "kalimba_b003_n017": {
+      "velocity": 107,
+      "timing_ms": 1.27,
+      "gate": 0.968
+     },
+     "kalimba_b003_n018": {
+      "velocity": 110,
+      "timing_ms": 2.23,
+      "gate": 0.9876
+     },
+     "kalimba_b003_n019": {
+      "velocity": 106,
+      "timing_ms": 6.49,
+      "gate": 1.0655
+     },
+     "kalimba_b003_n020": {
+      "velocity": 100,
+      "timing_ms": 5.47,
+      "gate": 0.9512
+     },
+     "kalimba_b003_n021": {
+      "velocity": 103,
+      "timing_ms": 1.21,
+      "gate": 0.9824
+     },
+     "kalimba_b004_n022": {
+      "velocity": 101,
+      "timing_ms": -1.32,
+      "gate": 0.9593
+     },
+     "kalimba_b004_n023": {
+      "velocity": 105,
+      "timing_ms": -3.03,
+      "gate": 0.978
+     },
+     "kalimba_b004_n024": {
+      "velocity": 104,
+      "timing_ms": -4.89,
+      "gate": 1.0006
+     },
+     "kalimba_b005_n025": {
+      "velocity": 77,
+      "timing_ms": -6.18,
+      "gate": 0.9898
+     },
+     "kalimba_b005_n026": {
+      "velocity": 81,
+      "timing_ms": -6.08,
+      "gate": 0.9898
+     },
+     "kalimba_b005_n027": {
+      "velocity": 82,
+      "timing_ms": -5.94,
+      "gate": 0.9975
+     },
+     "kalimba_b005_n028": {
+      "velocity": 92,
+      "timing_ms": -1.91,
+      "gate": 0.9965
+     },
+     "kalimba_b005_n029": {
+      "velocity": 96,
+      "timing_ms": -6.25,
+      "gate": 0.9965
+     },
+     "kalimba_b005_n030": {
+      "velocity": 101,
+      "timing_ms": -6.58,
+      "gate": 0.9965
+     },
+     "kalimba_b005_n031": {
+      "velocity": 111,
+      "timing_ms": -8.25,
+      "gate": 0.9711
+     }
+    },
+    "cc": []
+   },
+   "mix": {
+    "level_dbfs": -17,
+    "level_mode": "active_rms",
+    "pan": 0.1,
+    "highpass": 60,
+    "lowpass": 16000,
+    "reverb_db": -15,
+    "delay_db": null,
+    "eq": [],
+    "automation": []
+   },
+   "soundfont": "vcsl_world",
+   "patch": {
+    "bank": 0,
+    "program": 108
+   }
+  },
+  {
+   "id": "rocking",
+   "name": "rocking",
+   "role": "rhythm",
+   "engine": "soundfont",
+   "program": 108,
+   "bank": 0,
+   "drums": false,
+   "range": [
+    43,
+    67
+   ],
+   "notes": [
+    {
+     "id": "rocking_b000_n000",
+     "on": 0.0,
+     "duration": 0.5,
+     "pitch": 43,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b000_n001",
+     "on": 0.5,
+     "duration": 0.5,
+     "pitch": 50,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b000_n002",
+     "on": 1.0,
+     "duration": 0.5,
+     "pitch": 55,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b000_n003",
+     "on": 1.5,
+     "duration": 0.5,
+     "pitch": 50,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b000_n004",
+     "on": 2.0,
+     "duration": 0.5,
+     "pitch": 43,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b000_n005",
+     "on": 2.5,
+     "duration": 0.5,
+     "pitch": 50,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b000_n006",
+     "on": 3.0,
+     "duration": 0.5,
+     "pitch": 55,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b000_n007",
+     "on": 3.5,
+     "duration": 0.5,
+     "pitch": 50,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b001_n008",
+     "on": 4.0,
+     "duration": 0.5,
+     "pitch": 52,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b001_n009",
+     "on": 4.5,
+     "duration": 0.5,
+     "pitch": 59,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b001_n010",
+     "on": 5.0,
+     "duration": 0.5,
+     "pitch": 64,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b001_n011",
+     "on": 5.5,
+     "duration": 0.5,
+     "pitch": 59,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b001_n012",
+     "on": 6.0,
+     "duration": 0.5,
+     "pitch": 52,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b001_n013",
+     "on": 6.5,
+     "duration": 0.5,
+     "pitch": 59,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b001_n014",
+     "on": 7.0,
+     "duration": 0.5,
+     "pitch": 64,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b001_n015",
+     "on": 7.5,
+     "duration": 0.5,
+     "pitch": 59,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b002_n016",
+     "on": 8.0,
+     "duration": 0.5,
+     "pitch": 48,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b002_n017",
+     "on": 8.5,
+     "duration": 0.5,
+     "pitch": 55,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b002_n018",
+     "on": 9.0,
+     "duration": 0.5,
+     "pitch": 60,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b002_n019",
+     "on": 9.5,
+     "duration": 0.5,
+     "pitch": 55,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b002_n020",
+     "on": 10.0,
+     "duration": 0.5,
+     "pitch": 48,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b002_n021",
+     "on": 10.5,
+     "duration": 0.5,
+     "pitch": 55,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b002_n022",
+     "on": 11.0,
+     "duration": 0.5,
+     "pitch": 60,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b002_n023",
+     "on": 11.5,
+     "duration": 0.5,
+     "pitch": 55,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b003_n024",
+     "on": 12.0,
+     "duration": 0.5,
+     "pitch": 50,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b003_n025",
+     "on": 12.5,
+     "duration": 0.5,
+     "pitch": 57,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b003_n026",
+     "on": 13.0,
+     "duration": 0.5,
+     "pitch": 62,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b003_n027",
+     "on": 13.5,
+     "duration": 0.5,
+     "pitch": 57,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b003_n028",
+     "on": 14.0,
+     "duration": 0.5,
+     "pitch": 50,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b003_n029",
+     "on": 14.5,
+     "duration": 0.5,
+     "pitch": 57,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b003_n030",
+     "on": 15.0,
+     "duration": 0.5,
+     "pitch": 62,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b003_n031",
+     "on": 15.5,
+     "duration": 0.5,
+     "pitch": 57,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b004_n032",
+     "on": 16.0,
+     "duration": 0.5,
+     "pitch": 43,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b004_n033",
+     "on": 16.5,
+     "duration": 0.5,
+     "pitch": 50,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b004_n034",
+     "on": 17.0,
+     "duration": 0.5,
+     "pitch": 55,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b004_n035",
+     "on": 17.5,
+     "duration": 0.5,
+     "pitch": 50,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b004_n036",
+     "on": 19.0,
+     "duration": 0.8,
+     "pitch": 43,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b005_n037",
+     "on": 20.0,
+     "duration": 3,
+     "pitch": 43,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "rocking_b005_n038",
+     "on": 20.0,
+     "duration": 3,
+     "pitch": 55,
+     "phrase": "main",
+     "articulation": "normal"
+    }
+   ],
+   "performance": {
+    "notes": {
+     "rocking_b000_n000": {
+      "velocity": 90,
+      "timing_ms": 0.76,
+      "gate": 0.9644
+     },
+     "rocking_b000_n001": {
+      "velocity": 69,
+      "timing_ms": -1.65,
+      "gate": 0.9505
+     },
+     "rocking_b000_n002": {
+      "velocity": 70,
+      "timing_ms": 3.34,
+      "gate": 0.9516
+     },
+     "rocking_b000_n003": {
+      "velocity": 71,
+      "timing_ms": 7.36,
+      "gate": 0.9507
+     },
+     "rocking_b000_n004": {
+      "velocity": 91,
+      "timing_ms": 5.81,
+      "gate": 0.9353
+     },
+     "rocking_b000_n005": {
+      "velocity": 71,
+      "timing_ms": 3.6,
+      "gate": 0.944
+     },
+     "rocking_b000_n006": {
+      "velocity": 71,
+      "timing_ms": 0.05,
+      "gate": 0.9562
+     },
+     "rocking_b000_n007": {
+      "velocity": 69,
+      "timing_ms": 3.93,
+      "gate": 0.9541
+     },
+     "rocking_b001_n008": {
+      "velocity": 89,
+      "timing_ms": -3.28,
+      "gate": 0.9502
+     },
+     "rocking_b001_n009": {
+      "velocity": 69,
+      "timing_ms": -2.04,
+      "gate": 0.9342
+     },
+     "rocking_b001_n010": {
+      "velocity": 69,
+      "timing_ms": 1.16,
+      "gate": 0.93
+     },
+     "rocking_b001_n011": {
+      "velocity": 68,
+      "timing_ms": -6.47,
+      "gate": 0.9305
+     },
+     "rocking_b001_n012": {
+      "velocity": 89,
+      "timing_ms": -4.32,
+      "gate": 0.9361
+     },
+     "rocking_b001_n013": {
+      "velocity": 69,
+      "timing_ms": -2.7,
+      "gate": 0.9313
+     },
+     "rocking_b001_n014": {
+      "velocity": 71,
+      "timing_ms": -2.99,
+      "gate": 0.93
+     },
+     "rocking_b001_n015": {
+      "velocity": 70,
+      "timing_ms": -3.4,
+      "gate": 0.9227
+     },
+     "rocking_b002_n016": {
+      "velocity": 89,
+      "timing_ms": 0.11,
+      "gate": 0.9258
+     },
+     "rocking_b002_n017": {
+      "velocity": 70,
+      "timing_ms": -3.35,
+      "gate": 0.931
+     },
+     "rocking_b002_n018": {
+      "velocity": 67,
+      "timing_ms": -3.07,
+      "gate": 0.9356
+     },
+     "rocking_b002_n019": {
+      "velocity": 69,
+      "timing_ms": -2.88,
+      "gate": 0.943
+     },
+     "rocking_b002_n020": {
+      "velocity": 87,
+      "timing_ms": -4.07,
+      "gate": 0.9396
+     },
+     "rocking_b002_n021": {
+      "velocity": 65,
+      "timing_ms": -5.27,
+      "gate": 0.9687
+     },
+     "rocking_b002_n022": {
+      "velocity": 69,
+      "timing_ms": -1.12,
+      "gate": 0.9652
+     },
+     "rocking_b002_n023": {
+      "velocity": 67,
+      "timing_ms": -6.21,
+      "gate": 0.9838
+     },
+     "rocking_b003_n024": {
+      "velocity": 87,
+      "timing_ms": -3.69,
+      "gate": 0.981
+     },
+     "rocking_b003_n025": {
+      "velocity": 67,
+      "timing_ms": -7.8,
+      "gate": 0.9949
+     },
+     "rocking_b003_n026": {
+      "velocity": 67,
+      "timing_ms": -3.86,
+      "gate": 0.9771
+     },
+     "rocking_b003_n027": {
+      "velocity": 65,
+      "timing_ms": 1.4,
+      "gate": 0.9977
+     },
+     "rocking_b003_n028": {
+      "velocity": 84,
+      "timing_ms": 1.48,
+      "gate": 1.0143
+     },
+     "rocking_b003_n029": {
+      "velocity": 67,
+      "timing_ms": 4.09,
+      "gate": 1.0154
+     },
+     "rocking_b003_n030": {
+      "velocity": 67,
+      "timing_ms": 5.03,
+      "gate": 1.0116
+     },
+     "rocking_b003_n031": {
+      "velocity": 63,
+      "timing_ms": 6.95,
+      "gate": 1.0173
+     },
+     "rocking_b004_n032": {
+      "velocity": 82,
+      "timing_ms": 5.8,
+      "gate": 1.0134
+     },
+     "rocking_b004_n033": {
+      "velocity": 64,
+      "timing_ms": 7.04,
+      "gate": 1.0123
+     },
+     "rocking_b004_n034": {
+      "velocity": 72,
+      "timing_ms": 3.06,
+      "gate": 1.0114
+     },
+     "rocking_b004_n035": {
+      "velocity": 63,
+      "timing_ms": 0.07,
+      "gate": 0.978
+     },
+     "rocking_b004_n036": {
+      "velocity": 103,
+      "timing_ms": -5.61,
+      "gate": 1.023
+     },
+     "rocking_b005_n037": {
+      "velocity": 101,
+      "timing_ms": -1.61,
+      "gate": 1.0515
+     },
+     "rocking_b005_n038": {
+      "velocity": 101,
+      "timing_ms": -1.61,
+      "gate": 1.0515
+     }
+    },
+    "cc": []
+   },
+   "mix": {
+    "level_dbfs": -23,
+    "level_mode": "active_rms",
+    "pan": -0.2,
+    "highpass": 60,
+    "lowpass": 16000,
+    "reverb_db": -16,
+    "delay_db": null,
+    "eq": [],
+    "automation": []
+   },
+   "soundfont": "vcsl_world",
+   "patch": {
+    "bank": 0,
+    "program": 108
+   }
+  },
+  {
+   "id": "chimes",
+   "name": "chimes",
+   "role": "countermelody",
+   "engine": "soundfont",
+   "program": 14,
+   "bank": 0,
+   "drums": false,
+   "range": [
+    79,
+    98
+   ],
+   "notes": [
+    {
+     "id": "chimes_b000_n000",
+     "on": 0.0,
+     "duration": 1.5,
+     "pitch": 95,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "chimes_b001_n001",
+     "on": 4.0,
+     "duration": 1.5,
+     "pitch": 91,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "chimes_b002_n002",
+     "on": 8.0,
+     "duration": 1.5,
+     "pitch": 84,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "chimes_b003_n003",
+     "on": 12.0,
+     "duration": 1.5,
+     "pitch": 93,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "chimes_b005_n004",
+     "on": 20.0,
+     "duration": 3,
+     "pitch": 79,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "chimes_b005_n005",
+     "on": 20.0,
+     "duration": 3,
+     "pitch": 83,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "chimes_b005_n006",
+     "on": 20.0,
+     "duration": 3,
+     "pitch": 86,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "chimes_b005_n007",
+     "on": 20.5,
+     "duration": 3,
+     "pitch": 91,
+     "phrase": "main",
+     "articulation": "normal"
+    }
+   ],
+   "performance": {
+    "notes": {
+     "chimes_b000_n000": {
+      "velocity": 79,
+      "timing_ms": 3.61,
+      "gate": 1.0
+     },
+     "chimes_b001_n001": {
+      "velocity": 78,
+      "timing_ms": 4.83,
+      "gate": 1.0
+     },
+     "chimes_b002_n002": {
+      "velocity": 80,
+      "timing_ms": -1.39,
+      "gate": 1.0
+     },
+     "chimes_b003_n003": {
+      "velocity": 79,
+      "timing_ms": 3.58,
+      "gate": 1.0
+     },
+     "chimes_b005_n004": {
+      "velocity": 105,
+      "timing_ms": -9.92,
+      "gate": 1.0
+     },
+     "chimes_b005_n005": {
+      "velocity": 106,
+      "timing_ms": -3.82,
+      "gate": 1.0
+     },
+     "chimes_b005_n006": {
+      "velocity": 107,
+      "timing_ms": -2.46,
+      "gate": 1.0
+     },
+     "chimes_b005_n007": {
+      "velocity": 106,
+      "timing_ms": -2.66,
+      "gate": 1.0
+     }
+    },
+    "cc": []
+   },
+   "mix": {
+    "level_dbfs": -22,
+    "level_mode": "active_rms",
+    "pan": 0.2,
+    "highpass": 60,
+    "lowpass": 16000,
+    "reverb_db": -13,
+    "delay_db": null,
+    "eq": [],
+    "automation": []
+   },
+   "soundfont": "vcsl_world",
+   "patch": {
+    "bank": 0,
+    "program": 14
+   }
+  },
+  {
+   "id": "perc",
+   "name": "perc",
+   "role": "drums",
+   "engine": "soundfont",
+   "program": 0,
+   "bank": 0,
+   "drums": true,
+   "range": [
+    35,
+    84
+   ],
+   "notes": [
+    {
+     "id": "perc_b004_n000",
+     "on": 19.0,
+     "duration": 0.5,
+     "pitch": 78,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b000_n001",
+     "on": 0.0,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b000_n002",
+     "on": 0.5,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b000_n003",
+     "on": 1.0,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b000_n004",
+     "on": 1.5,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b000_n005",
+     "on": 2.0,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b000_n006",
+     "on": 2.5,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b000_n007",
+     "on": 3.0,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b000_n008",
+     "on": 3.5,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b000_n009",
+     "on": 0.0,
+     "duration": 0.4,
+     "pitch": 77,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b000_n010",
+     "on": 2.0,
+     "duration": 0.4,
+     "pitch": 76,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b001_n011",
+     "on": 4.0,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b001_n012",
+     "on": 4.5,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b001_n013",
+     "on": 5.0,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b001_n014",
+     "on": 5.5,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b001_n015",
+     "on": 6.0,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b001_n016",
+     "on": 6.5,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b001_n017",
+     "on": 7.0,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b001_n018",
+     "on": 7.5,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b001_n019",
+     "on": 4.0,
+     "duration": 0.4,
+     "pitch": 77,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b001_n020",
+     "on": 6.0,
+     "duration": 0.4,
+     "pitch": 76,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b002_n021",
+     "on": 8.0,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b002_n022",
+     "on": 8.5,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b002_n023",
+     "on": 9.0,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b002_n024",
+     "on": 9.5,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b002_n025",
+     "on": 10.0,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b002_n026",
+     "on": 10.5,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b002_n027",
+     "on": 11.0,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b002_n028",
+     "on": 11.5,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b002_n029",
+     "on": 8.0,
+     "duration": 0.4,
+     "pitch": 77,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b002_n030",
+     "on": 10.0,
+     "duration": 0.4,
+     "pitch": 76,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b003_n031",
+     "on": 12.0,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b003_n032",
+     "on": 12.5,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b003_n033",
+     "on": 13.0,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b003_n034",
+     "on": 13.5,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b003_n035",
+     "on": 14.0,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b003_n036",
+     "on": 14.5,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b003_n037",
+     "on": 15.0,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b003_n038",
+     "on": 15.5,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b003_n039",
+     "on": 12.0,
+     "duration": 0.4,
+     "pitch": 77,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b003_n040",
+     "on": 14.0,
+     "duration": 0.4,
+     "pitch": 76,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b004_n041",
+     "on": 16.0,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b004_n042",
+     "on": 16.5,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b004_n043",
+     "on": 17.0,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b004_n044",
+     "on": 17.5,
+     "duration": 0.2,
+     "pitch": 71,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b004_n045",
+     "on": 16.0,
+     "duration": 0.4,
+     "pitch": 77,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b005_n046",
+     "on": 20.0,
+     "duration": 2,
+     "pitch": 80,
+     "phrase": "main",
+     "articulation": "normal"
+    },
+    {
+     "id": "perc_b005_n047",
+     "on": 20.0,
+     "duration": 0.5,
+     "pitch": 77,
+     "phrase": "main",
+     "articulation": "normal"
+    }
+   ],
+   "performance": {
+    "notes": {
+     "perc_b004_n000": {
+      "velocity": 102,
+      "timing_ms": 0.92,
+      "gate": 1.0
+     },
+     "perc_b000_n001": {
+      "velocity": 62,
+      "timing_ms": -4.67,
+      "gate": 1.0
+     },
+     "perc_b000_n002": {
+      "velocity": 73,
+      "timing_ms": -5.97,
+      "gate": 1.0
+     },
+     "perc_b000_n003": {
+      "velocity": 59,
+      "timing_ms": -6.76,
+      "gate": 1.0
+     },
+     "perc_b000_n004": {
+      "velocity": 76,
+      "timing_ms": 2.32,
+      "gate": 1.0
+     },
+     "perc_b000_n005": {
+      "velocity": 59,
+      "timing_ms": -0.48,
+      "gate": 1.0
+     },
+     "perc_b000_n006": {
+      "velocity": 73,
+      "timing_ms": -0.13,
+      "gate": 1.0
+     },
+     "perc_b000_n007": {
+      "velocity": 54,
+      "timing_ms": -4.06,
+      "gate": 1.0
+     },
+     "perc_b000_n008": {
+      "velocity": 74,
+      "timing_ms": -2.11,
+      "gate": 1.0
+     },
+     "perc_b000_n009": {
+      "velocity": 97,
+      "timing_ms": -4.67,
+      "gate": 1.0
+     },
+     "perc_b000_n010": {
+      "velocity": 84,
+      "timing_ms": -0.48,
+      "gate": 1.0
+     },
+     "perc_b001_n011": {
+      "velocity": 56,
+      "timing_ms": 3.0,
+      "gate": 1.0
+     },
+     "perc_b001_n012": {
+      "velocity": 76,
+      "timing_ms": -0.34,
+      "gate": 1.0
+     },
+     "perc_b001_n013": {
+      "velocity": 56,
+      "timing_ms": -0.47,
+      "gate": 1.0
+     },
+     "perc_b001_n014": {
+      "velocity": 75,
+      "timing_ms": 0.88,
+      "gate": 1.0
+     },
+     "perc_b001_n015": {
+      "velocity": 57,
+      "timing_ms": -1.65,
+      "gate": 1.0
+     },
+     "perc_b001_n016": {
+      "velocity": 75,
+      "timing_ms": -0.71,
+      "gate": 1.0
+     },
+     "perc_b001_n017": {
+      "velocity": 57,
+      "timing_ms": 0.59,
+      "gate": 1.0
+     },
+     "perc_b001_n018": {
+      "velocity": 74,
+      "timing_ms": -1.71,
+      "gate": 1.0
+     },
+     "perc_b001_n019": {
+      "velocity": 87,
+      "timing_ms": 3.0,
+      "gate": 1.0
+     },
+     "perc_b001_n020": {
+      "velocity": 82,
+      "timing_ms": -1.65,
+      "gate": 1.0
+     },
+     "perc_b002_n021": {
+      "velocity": 57,
+      "timing_ms": -6.17,
+      "gate": 1.0
+     },
+     "perc_b002_n022": {
+      "velocity": 73,
+      "timing_ms": -3.8,
+      "gate": 1.0
+     },
+     "perc_b002_n023": {
+      "velocity": 57,
+      "timing_ms": -0.63,
+      "gate": 1.0
+     },
+     "perc_b002_n024": {
+      "velocity": 78,
+      "timing_ms": -1.36,
+      "gate": 1.0
+     },
+     "perc_b002_n025": {
+      "velocity": 58,
+      "timing_ms": -0.54,
+      "gate": 1.0
+     },
+     "perc_b002_n026": {
+      "velocity": 74,
+      "timing_ms": 4.09,
+      "gate": 1.0
+     },
+     "perc_b002_n027": {
+      "velocity": 55,
+      "timing_ms": 2.43,
+      "gate": 1.0
+     },
+     "perc_b002_n028": {
+      "velocity": 72,
+      "timing_ms": 2.84,
+      "gate": 1.0
+     },
+     "perc_b002_n029": {
+      "velocity": 89,
+      "timing_ms": -6.17,
+      "gate": 1.0
+     },
+     "perc_b002_n030": {
+      "velocity": 83,
+      "timing_ms": -0.54,
+      "gate": 1.0
+     },
+     "perc_b003_n031": {
+      "velocity": 56,
+      "timing_ms": 6.83,
+      "gate": 1.0
+     },
+     "perc_b003_n032": {
+      "velocity": 73,
+      "timing_ms": 2.82,
+      "gate": 1.0
+     },
+     "perc_b003_n033": {
+      "velocity": 56,
+      "timing_ms": 1.3,
+      "gate": 1.0
+     },
+     "perc_b003_n034": {
+      "velocity": 74,
+      "timing_ms": -0.71,
+      "gate": 1.0
+     },
+     "perc_b003_n035": {
+      "velocity": 56,
+      "timing_ms": 3.0,
+      "gate": 1.0
+     },
+     "perc_b003_n036": {
+      "velocity": 74,
+      "timing_ms": 0.03,
+      "gate": 1.0
+     },
+     "perc_b003_n037": {
+      "velocity": 56,
+      "timing_ms": 1.64,
+      "gate": 1.0
+     },
+     "perc_b003_n038": {
+      "velocity": 77,
+      "timing_ms": 2.94,
+      "gate": 1.0
+     },
+     "perc_b003_n039": {
+      "velocity": 87,
+      "timing_ms": 6.83,
+      "gate": 1.0
+     },
+     "perc_b003_n040": {
+      "velocity": 80,
+      "timing_ms": 3.0,
+      "gate": 1.0
+     },
+     "perc_b004_n041": {
+      "velocity": 57,
+      "timing_ms": 4.84,
+      "gate": 1.0
+     },
+     "perc_b004_n042": {
+      "velocity": 72,
+      "timing_ms": 6.46,
+      "gate": 1.0
+     },
+     "perc_b004_n043": {
+      "velocity": 55,
+      "timing_ms": 1.78,
+      "gate": 1.0
+     },
+     "perc_b004_n044": {
+      "velocity": 73,
+      "timing_ms": 3.44,
+      "gate": 1.0
+     },
+     "perc_b004_n045": {
+      "velocity": 90,
+      "timing_ms": 4.84,
+      "gate": 1.0
+     },
+     "perc_b005_n046": {
+      "velocity": 91,
+      "timing_ms": -2.42,
+      "gate": 1.0
+     },
+     "perc_b005_n047": {
+      "velocity": 91,
+      "timing_ms": -2.42,
+      "gate": 1.0
+     }
+    },
+    "cc": []
+   },
+   "mix": {
+    "level_dbfs": -21,
+    "level_mode": "peak",
+    "pan": 0.0,
+    "highpass": 30,
+    "lowpass": 16000,
+    "reverb_db": -18,
+    "delay_db": null,
+    "eq": [],
+    "automation": []
+   },
+   "soundfont": "vcsl_world",
+   "patch": {
+    "bank": 128,
+    "program": 25
+   }
+  }
+ ],
+ "harmony": [
+  {
+   "bar": 1,
+   "beat": 0,
+   "symbol": "G"
+  },
+  {
+   "bar": 2,
+   "beat": 0,
+   "symbol": "Em"
+  },
+  {
+   "bar": 3,
+   "beat": 0,
+   "symbol": "C"
+  },
+  {
+   "bar": 4,
+   "beat": 0,
+   "symbol": "D"
+  },
+  {
+   "bar": 5,
+   "beat": 0,
+   "symbol": "G"
+  },
+  {
+   "bar": 6,
+   "beat": 0,
+   "symbol": "G"
+  }
+ ],
+ "decisions": [],
+ "mix": {
+  "chain": "bus",
+  "rules": 2,
+  "target_lufs": -10
+ },
+ "association": {
+  "source": "draw",
+  "seed": 276358317,
+  "words": [
+   "footstool",
+   "earwig",
+   "clink",
+   "scarlet",
+   "fan",
+   "propeller",
+   "mitten",
+   "pothole",
+   "clank",
+   "hoodie",
+   "tassel",
+   "bedtime"
+  ],
+  "whole": "Bedtime is over: a kid in a scarlet hoodie, tassels on her mittens, wakes under a ceiling fan turning like a propeller, climbs the footstool while an earwig scurries off, clinks a spoon in her mug as the radiator clanks, and bikes off, bumping through a pothole.",
+  "gives": [
+   {
+    "level": "rhythm",
+    "what": "the propeller: the accompaniment rocks root-fifth-octave-fifth in steady eighths",
+    "where": "rocking, bars 1-4"
+   },
+   {
+    "level": "sounds",
+    "what": "the clink: a hand chime on each bar's first beat; the clank: a brake drum",
+    "where": "chimes; bar 5"
+   },
+   {
+    "level": "form",
+    "what": "the pothole: everything stops mid-bar, a low G and a clank, then the bright last chord",
+    "where": "bars 5-6"
+   },
+   {
+    "level": "harmony",
+    "what": "scarlet morning: G major pentatonic tune over I-vi-IV-V",
+    "where": "bars 1-4"
+   }
+  ]
+ },
+ "plan": {
+  "identity": "A kalimba tune over a rocking kalimba accompaniment, broken by one pothole and ended on chimes.",
+  "high_point": {
+   "section": "pothole",
+   "means": "after the sudden stop, a full G chord on chimes with a high G and a kalimba roll"
+  },
+  "sections": [
+   {
+    "section": "wake",
+    "sounds": [
+     "kalimba",
+     "rocking",
+     "chimes",
+     "perc"
+    ],
+    "leads": "kalimba"
+   },
+   {
+    "section": "pothole",
+    "sounds": [
+     "kalimba",
+     "rocking",
+     "chimes",
+     "perc"
+    ],
+    "leads": "kalimba"
+   }
+  ]
+ }
+}

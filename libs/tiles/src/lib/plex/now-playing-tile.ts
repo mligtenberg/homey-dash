@@ -1,7 +1,7 @@
 import { brokenImages } from '../core/loadable-art';
 import { Transport } from '../core/transport';
 import { ChangeDetectionStrategy, Component, computed, DestroyRef, effect, inject, signal } from '@angular/core';
-import { ANY_PLEX_PLAYER, PlexCommand, plexImageUrl } from '@homey-dash/api-client';
+import { PlexCommand } from '@homey-dash/api-client';
 import { LucideDynamicIcon } from '@lucide/angular';
 import { TileDetails } from '../core/tile-details';
 import { TILE_FACE_HOST, TileFace } from '../core/tile-view';
@@ -24,7 +24,7 @@ export const NOW_PLAYING_CYCLE_MS = 12_000;
   selector: 'hd-plex-now-playing-tile',
   imports: [TileDetails, LucideDynamicIcon, Transport, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { ...TILE_FACE_HOST, class: 'hd-tile hd-plex', '[class.has-art]': '!!session()' },
+  host: { ...TILE_FACE_HOST, class: 'hd-tile hd-plex', '[class.has-art]': '!!session()', '[class.hd-jellyfin]': "source.prefix === 'jellyfin'" },
   template: `
     @if (session(); as session) {
       @if (artUrl(session); as art) {
@@ -100,7 +100,7 @@ export const NOW_PLAYING_CYCLE_MS = 12_000;
           <p class="hd-details__label">{{ 'Nothing playing' | t }}</p>
         }
         @if (flash() === 'error') {
-          <p class="hd-plex-details__error" role="alert">{{ "The player didn't take it. Turn on Advertise as player in its Plex settings." | t }}</p>
+          <p class="hd-plex-details__error" role="alert">{{ source.refused | t }}</p>
         }
       </div>
     </hd-tile-details>
@@ -120,8 +120,8 @@ export class NowPlayingTile extends PlexTileView {
     const target = this.settings().target;
     const accountId = this.overview()?.accountId;
     const sessions = this.plex.sessions().filter((s) => s.accountId === accountId);
-    if (!target || target === ANY_PLEX_PLAYER) return sessions;
-    return sessions.filter((s) => `plex-player:${s.playerId}` === target);
+    if (!target || target === this.source.anyPlayer) return sessions;
+    return sessions.filter((s) => this.target('player', s.playerId) === target);
   });
 
   private readonly index = signal(0);
@@ -144,11 +144,11 @@ export class NowPlayingTile extends PlexTileView {
     const status = this.plex.status(this.settings().account);
     if (!this.settings().target) return { ...look, name: label || 'Now playing', detail: 'Pick a player', state: 'unset' };
     if (session) return { ...look, name: label || session.title, detail: session.subtitle ?? '', details: true, state: 'ok' };
-    const player = overview?.players.find((p) => `plex-player:${p.id}` === this.settings().target);
+    const player = overview?.players.find((p) => this.target('player', p.id) === this.settings().target);
     return {
       ...look,
-      name: label || player?.name || 'Plex',
-      detail: plexIdle(status, overview?.error),
+      name: label || player?.name || this.source.name,
+      detail: plexIdle(status, overview?.error, this.source.name),
       state: status === 'connected' || !status ? 'ok' : 'unavailable',
     };
   });
@@ -189,14 +189,14 @@ export class NowPlayingTile extends PlexTileView {
   protected artUrl(session: LivePlexSession) {
     const wide = isLandscape(this.size());
     const path = (wide ? session.art : null) ?? session.image ?? session.art;
-    return path ? plexImageUrl(session.accountId, path, wide ? 1280 : 720, 720) : null;
+    return path ? this.source.imageUrl(session.accountId, path, wide ? 1280 : 720, 720) : null;
   }
 
   protected posterUrl(session: LivePlexSession, path: string) {
-    return plexImageUrl(session.accountId, path, 200, 300);
+    return this.source.imageUrl(session.accountId, path, 200, 300);
   }
 
   protected control(session: LivePlexSession, command: PlexCommand) {
-    this.send(() => this.realtime.controlPlex(session.accountId, session.playerId, command), 'quiet');
+    this.send(() => this.source.control(session.accountId, session.playerId, command), 'quiet');
   }
 }

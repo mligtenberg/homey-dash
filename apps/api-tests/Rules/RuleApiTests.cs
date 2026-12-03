@@ -107,7 +107,7 @@ public sealed class RuleApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
 
         signals.Set([]);
         var without = await HoldsAsync();
-        signals.Set([new HomeyDash.Api.Timers.TimerView(Guid.NewGuid(), 60, 0, null, null, "beep")]);
+        signals.Set([new HomeyDash.Api.Timers.TimerView(Guid.NewGuid(), 60, 0, null, null, "belltower")]);
         var with = await HoldsAsync();
         signals.Set([]);
 

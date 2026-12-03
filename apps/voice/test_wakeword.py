@@ -53,7 +53,7 @@ def test_a_command_said_while_awake_counts_however_long_transcribing_takes(monke
     monkeypatch.setattr(app, "transcribe_audio", slow)
     t = np.arange(16000) / 16000
     speech = (np.sin(2 * np.pi * 220 * t) * 8000).astype(np.int16)
-    audio = np.concatenate([speech, np.zeros(16000 * 2, np.int16)])
+    audio = np.concatenate([speech, np.zeros(16000 * 4, np.int16)])  # past the 3 s kept after the wake word
     with TestClient(app.app).websocket_connect("/ws/listen?wake=hey%20jarvis") as ws:
         ws.send_text('{"type": "arm"}')
         for i in range(0, len(audio), 1280):

@@ -128,12 +128,12 @@ public class VoiceBridgeTests
         var created = await client.PostAsJsonAsync("/api/displays", new { name = "Kitchen", screenId = screen });
         var display = (await created.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("id").GetString();
         Assert.Equal(HttpStatusCode.BadRequest, (await client.PutAsJsonAsync($"/api/displays/{display}/timer-sound", new { sound = "kazoo" })).StatusCode);
-        Assert.Equal(HttpStatusCode.OK, (await client.PutAsJsonAsync($"/api/displays/{display}/timer-sound", new { sound = "bell" })).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await client.PutAsJsonAsync($"/api/displays/{display}/timer-sound", new { sound = "jig" })).StatusCode);
 
         await SpeakAsync(api, screen);
 
         var timers = await api.Services.CreateScope().ServiceProvider.GetRequiredService<HomeyDash.Api.Data.HomeyDashDbContext>().Timers.ToListAsync();
-        Assert.Equal("bell", Assert.Single(timers).Sound);
+        Assert.Equal("jig", Assert.Single(timers).Sound);
     }
 
     [Fact]

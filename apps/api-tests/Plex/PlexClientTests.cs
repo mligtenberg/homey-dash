@@ -353,7 +353,7 @@ public class PlexClientTests
     }
 
     [Fact]
-    public async Task Audio_IsTheTracksFirstPart_OrTheShowsTheme_AskedForTheRangeWanted()
+    public async Task Audio_IsTheTracksFirstPart_OrTheShowsTheme_AlsoForItsEpisodes_AskedForTheRangeWanted()
     {
         var plex = new ScriptedPlex(request => request.RequestUri!.AbsolutePath switch
         {
@@ -362,6 +362,8 @@ public class PlexClientTests
             "/library/metadata/8" => Json(new { MediaContainer = new { Metadata = new object[]
                 { new { ratingKey = "8", type = "show", theme = "/library/metadata/8/theme/1" } } } }),
             "/library/metadata/9" => Json(new { MediaContainer = new { Metadata = new object[] { new { ratingKey = "9", type = "show" } } } }),
+            "/library/metadata/10" => Json(new { MediaContainer = new { Metadata = new object[]
+                { new { ratingKey = "10", type = "episode", grandparentTheme = "/library/metadata/8/theme/1" } } } }),
             "/library/parts/70/1/file.mp3" => new HttpResponseMessage(HttpStatusCode.PartialContent) { Content = new ByteArrayContent([1, 2, 3]) },
             "/library/metadata/8/theme/1" => new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent([4, 5]) },
             _ => new HttpResponseMessage(HttpStatusCode.NotFound),
@@ -376,6 +378,8 @@ public class PlexClientTests
         await track.Content.CopyToAsync(bytes);
         Assert.Equal(new byte[] { 1, 2, 3 }, bytes.ToArray());
         Assert.Equal(200, theme!.Status);
+        // An episode plays its show's.
+        Assert.Equal(200, (await client.AudioAsync(Server, "10", true, null, CancellationToken.None))!.Status);
         Assert.Equal("bytes=0-", plex.Requests.Single(r => r.RequestUri!.AbsolutePath.EndsWith("file.mp3")).Headers.GetValues("Range").Single());
         // A show without a theme, a theme asked of a track, a track asked as a theme, and something the server doesn't have: nothing.
         Assert.Null(await client.AudioAsync(Server, "9", true, null, CancellationToken.None));

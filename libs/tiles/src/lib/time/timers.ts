@@ -1,13 +1,16 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { customSoundUrl, isCustomSound, Realtime, TimerView } from '@homey-dash/api-client';
 
-/** The sounds HomeyDash ships with. */
-export type BuiltinSound = 'beep' | 'bell' | 'chime' | 'kitchen' | 'pulse' | 'siren' | 'musicbox' | 'piano' | 'marimba' | 'flute' | 'harp' | 'ocarina' | 'fanfare' | 'fairy' | 'treasure' | 'village' | 'none';
+/** The sounds HomeyDash ships with: short pieces composed in tools/alarm-sounds, and silence. */
+export type BuiltinSound = 'belltower' | 'sunrise' | 'steelpan' | 'arcade' | 'nightdrive' | 'jig' | 'vibes' | 'kalimba' | 'house' | 'rondo' | 'none';
 
 /** What a timer plays while it rings: one of those, or a sound uploaded in Management (`custom:` and its id). */
 export type TimerSound = BuiltinSound | `custom:${string}`;
 
-export const TIMER_SOUNDS: readonly BuiltinSound[] = ['beep', 'bell', 'chime', 'kitchen', 'pulse', 'siren', 'musicbox', 'piano', 'marimba', 'flute', 'harp', 'ocarina', 'fanfare', 'fairy', 'treasure', 'village', 'none'];
+export const TIMER_SOUNDS: readonly BuiltinSound[] = ['belltower', 'sunrise', 'steelpan', 'arcade', 'nightdrive', 'jig', 'vibes', 'kalimba', 'house', 'rondo', 'none'];
+
+/** What a timer rings with until another sound is picked, and instead of one that is gone. Mirrored in apps/api/Timers/SharedTimer.cs. */
+export const DEFAULT_SOUND: BuiltinSound = 'belltower';
 
 /** A timer: running, it ends at `end` (ms since the epoch), so it survives a reload; paused, `paused` is what is left (ms). */
 export interface Timer {
@@ -34,10 +37,9 @@ export interface TimerDraft {
   sound: TimerSound;
 }
 
-/** How often (in seconds) a ringing timer plays its sound again: a bell rings on for a few seconds, a beep is over at once. */
+/** How often (in seconds) a ringing timer plays its sound again: each piece's length and a breath. */
 const SOUND_REPEAT: Record<BuiltinSound, number> = {
-  beep: 1, bell: 3, chime: 3, kitchen: 2, pulse: 2, siren: 2, musicbox: 6, piano: 6, marimba: 5, flute: 6, harp: 5,
-  ocarina: 11, fanfare: 6, fairy: 6, treasure: 5, village: 7, none: 1,
+  belltower: 17, sunrise: 17, steelpan: 16, arcade: 15, nightdrive: 17, jig: 16, vibes: 17, kalimba: 17, house: 17, rondo: 16, none: 1,
 };
 
 const KEY = 'hd-timers';
@@ -51,10 +53,10 @@ function read<T>(key: string, fallback: T): T {
   }
 }
 
-/** The sound last picked on this screen, kept in its browser; a beep until one is, or if it is no longer a sound. */
+/** The sound last picked on this screen, kept in its browser; the default until one is, or if it is no longer a sound. */
 function lastSound(): TimerSound {
-  const sound = read<TimerSound>(SOUND_KEY, 'beep');
-  return isSound(sound) ? sound : 'beep';
+  const sound = read<TimerSound>(SOUND_KEY, DEFAULT_SOUND);
+  return isSound(sound) ? sound : DEFAULT_SOUND;
 }
 
 /** Whether this is a sound a timer can ring with; an uploaded one counts, though it may since have gone. */
@@ -70,7 +72,7 @@ function write(key: string, value: unknown) {
   }
 }
 
-/** A timer as the backend or the cache gives it: nothing is null, an unknown sound beeps, and a timer from before ids were strings is dropped. */
+/** A timer as the backend or the cache gives it: nothing is null, an unknown sound rings with the default, and a timer from before ids were strings is dropped. */
 function normalize(t: Partial<TimerView>): Timer | undefined {
   if (typeof t.id !== 'string' || typeof t.end !== 'number' || typeof t.seconds !== 'number') return undefined;
   return {
@@ -79,7 +81,7 @@ function normalize(t: Partial<TimerView>): Timer | undefined {
     end: t.end,
     paused: t.paused ?? undefined,
     name: t.name ?? undefined,
-    sound: isSound(t.sound) ? t.sound : 'beep',
+    sound: isSound(t.sound) ? t.sound : DEFAULT_SOUND,
   };
 }
 
@@ -105,6 +107,8 @@ export class Timers {
   readonly timers = signal<Timer[]>(load());
   /** The time now (ms), ticking each second while any timer exists. */
   readonly now = signal(Date.now());
+  /** How far the server's clock is ahead of this screen's (ms). A timer's end is a server time, so a screen whose clock is off would show it too long or too short. */
+  private offset = 0;
   /** What the modal starts a new timer with; the sound is the one last picked. */
   readonly draft = signal<TimerDraft>({ hours: 0, minutes: 5, seconds: 0, name: '', sound: lastSound() });
 
@@ -126,14 +130,31 @@ export class Timers {
     for (const event of ['pointerdown', 'keydown']) window.addEventListener(event, () => this.unlock(), { capture: true, passive: true });
     // What was missed while the connection was down arrives with the list again.
     this.realtime.on('Timers', (timers) => this.replace(normalizeAll(timers)));
-    this.realtime.whenConnected(() => void this.realtime.timers().then((timers) => this.replace(normalizeAll(timers)), () => undefined));
+    this.realtime.whenConnected(() => void this.syncClock().then(() => this.realtime.timers()).then((timers) => this.replace(normalizeAll(timers)), () => undefined));
+  }
+
+  /** The time now by the server's clock (ms): what timers' ends are compared with. */
+  private clock() {
+    return Date.now() + this.offset;
+  }
+
+  /** Measures the server's clock against this screen's, halfway through the round trip; keeps the old offset when the server can't say. */
+  private async syncClock() {
+    try {
+      const sent = Date.now();
+      const server = await this.realtime.serverTime();
+      this.offset = server - (sent + Date.now()) / 2;
+      this.now.set(this.clock());
+    } catch {
+      // An older server has no clock to ask; timers then run on this screen's own.
+    }
   }
 
   add(seconds: number, name = '', sound: TimerSound = this.draft().sound) {
     if (seconds <= 0) return;
     this.unlock();
     void this.load(sound);
-    this.save({ id: crypto.randomUUID(), seconds, end: Date.now() + seconds * 1000, name: name.trim() || undefined, sound });
+    this.save({ id: crypto.randomUUID(), seconds, end: this.clock() + seconds * 1000, name: name.trim() || undefined, sound });
   }
 
   /** Starts a timer from what the modal is set to. */
@@ -197,7 +218,7 @@ export class Timers {
   private change(id: string, fn: (timer: Timer, now: number) => Timer) {
     const timer = this.timers().find((t) => t.id === id);
     if (!timer) return;
-    const now = Date.now();
+    const now = this.clock();
     this.now.set(now);
     this.save(fn(timer, now));
   }
@@ -218,7 +239,7 @@ export class Timers {
 
   /** Cuts off the sound of every timer that no longer rings, at once: stopped, restarted, paused or given more time. */
   private silence(timers: Timer[]) {
-    const now = Date.now();
+    const now = this.clock();
     const ringing = new Set(timers.filter((t) => t.paused === undefined && t.end <= now).map((t) => t.sound));
     for (const [sound, sources] of this.playing) {
       if (ringing.has(sound)) continue;
@@ -241,7 +262,7 @@ export class Timers {
 
   private sync() {
     if (this.timers().length && !this.tick) {
-      this.now.set(Date.now());
+      this.now.set(this.clock());
       this.tick = setInterval(() => this.onTick(), 1000);
     } else if (!this.timers().length && this.tick) {
       clearInterval(this.tick);
@@ -250,14 +271,14 @@ export class Timers {
   }
 
   private onTick() {
-    this.now.set(Date.now());
+    this.now.set(this.clock());
     const ringing = this.timers().filter((t) => t.paused === undefined && t.end <= this.now());
     if (!ringing.length) {
       this.rung = 0;
       return;
     }
     void this.audio?.resume().catch(() => undefined);
-    // A bell rings on for a few seconds, so it strikes less often than a beep.
+    // Each piece plays out before it starts again.
     for (const sound of new Set(ringing.map((t) => t.sound))) if (this.rung % this.repeat(sound) === 0) this.play(sound);
     this.rung++;
   }

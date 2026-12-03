@@ -2,6 +2,7 @@ export * from './lib/homey';
 export * from './lib/accounts';
 export * from './lib/photos';
 export * from './lib/plex';
+export * from './lib/jellyfin';
 export * from './lib/weather';
 export * from './lib/news';
 export * from './lib/traffic';

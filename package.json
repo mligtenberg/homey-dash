@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "license": "MIT",
   "scripts": {
-    "sounds": "node --experimental-strip-types tools/render-sounds.mts"
+    "sounds": "sh tools/alarm-sounds/render.sh"
   },
   "private": true,
   "dependencies": {
