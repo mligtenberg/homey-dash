@@ -1122,7 +1122,7 @@ a.hd-btn { text-decoration: none; }
 .hd-plex.has-art .hd-round-btn { color: #fff; }
 .hd-plex.is-feedback.has-art, .hd-plex.is-error.has-art { background: #111; }
 .hd-plex.is-error .hd-round-btns { outline: 2px solid var(--danger); }
-.hd-plex__progress { position: absolute; inset: auto 0 0 0; z-index: 2; --progress-height: .03; --progress-track: rgb(255 255 255 / .2); --progress-fill: var(--brand); --progress-radius: 0; }
+.hd-plex__progress { position: absolute; inset: auto 0 0 0; z-index: 2; --progress-height: .03; --progress-track: rgb(255 255 255 / .2); --progress-fill: var(--media-fill, var(--brand)); --progress-radius: 0; }
 .hd-plex__progress--inline { position: relative; inset: auto; margin-top: calc(var(--cell) * .04); --progress-track: var(--line); --progress-radius: var(--radius-pill); }
 .hd-plex__progress-fill { transition: width 1s linear; }
 .hd-plex-recent__grid { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--cols, 1), 1fr); gap: 2px; }
@@ -1146,19 +1146,30 @@ a.hd-btn { text-decoration: none; }
   background: rgb(0 0 0 / .6); color: #fff; font-size: max(var(--t-detail-min), calc(var(--cell) * var(--t-detail))); backdrop-filter: blur(6px);
 }
 /*
+ * Jellyfin's tiles (ADR-0017) are Plex's in Jellyfin's colours: its purple where Plex shows gold, with dark text on it as
+ * on Plex's gold, its purple-to-blue gradient for progress, and a deep violet ground for the full-screen views.
+ */
+.hd-jellyfin {
+  --media-accent: #b36ad0; --media-on-accent: #160d20;
+  --media-fill: linear-gradient(90deg, #aa5cc3, #00a4dc);
+  --media-glow: rgb(0 164 220 / .16); --media-pulse: rgb(170 92 195 / .4);
+  --media-bg-top: #241d35; --media-bg: #16121f; --media-bg-bottom: #0c0a12;
+  --media-panel: rgb(22 18 31 / .92);
+}
+/*
  * The recently added screen: Plex's own look, whatever the theme. Charcoal ground, white text, and the Plex gold
  * for the active tab, the "New" badge and when each was added.
  */
 .hd-details--screen:has(:is(.hd-plex-recent__pane, .hd-plex-recent__detail, .hd-plex-now__pane)) {
-  --ink: #fff; --ink-muted: rgb(255 255 255 / .62); --k-ink: #e5a00d; --on-kind: #1f2326; --danger: #ff8a98;
+  --ink: #fff; --ink-muted: rgb(255 255 255 / .62); --k-ink: var(--media-accent, #e5a00d); --on-kind: var(--media-on-accent, #1f2326); --danger: #ff8a98;
   background:
-    radial-gradient(120% 60% at 50% 0%, rgb(229 160 13 / .16), transparent 70%),
-    linear-gradient(#282a2d, #1f2326 40%, #14171a);
+    radial-gradient(120% 60% at 50% 0%, var(--media-glow, rgb(229 160 13 / .16)), transparent 70%),
+    linear-gradient(var(--media-bg-top, #282a2d), var(--media-bg, #1f2326) 40%, var(--media-bg-bottom, #14171a));
   color: #fff;
 }
 .hd-details--screen:has(:is(.hd-plex-recent__pane, .hd-plex-recent__detail, .hd-plex-now__pane)) .hd-round-btn { background: rgb(255 255 255 / .12); color: #fff; }
 .hd-details--screen:has(:is(.hd-plex-recent__pane, .hd-plex-recent__detail, .hd-plex-now__pane)) .hd-segmented button { background-color: rgb(255 255 255 / .1); color: #fff; }
-.hd-details--screen:has(:is(.hd-plex-recent__pane, .hd-plex-recent__detail, .hd-plex-now__pane)) .hd-segmented button[aria-pressed="true"] { background-color: #e5a00d; color: #1f2326; }
+.hd-details--screen:has(:is(.hd-plex-recent__pane, .hd-plex-recent__detail, .hd-plex-now__pane)) .hd-segmented button[aria-pressed="true"] { background-color: var(--media-accent, #e5a00d); color: var(--media-on-accent, #1f2326); }
 .hd-details--screen .hd-details__panel > :is(.hd-plex-recent__pane, .hd-plex-recent__detail, .hd-plex-now__pane) { flex: 1; min-height: 0; }
 .hd-plex-recent__pane {
   display: grid; align-content: start; gap: calc(var(--cell) * .2) calc(var(--cell) * .14);
@@ -1171,7 +1182,7 @@ a.hd-btn { text-decoration: none; }
   color: inherit; font: inherit; text-align: start; cursor: pointer; transition: transform .1s;
 }
 .hd-plex-recent__card:active { transform: scale(.97); }
-.hd-plex-recent__card:focus-visible, .hd-plex-recent__back:focus-visible { outline: 3px solid #e5a00d; outline-offset: 3px; border-radius: calc(var(--cell) * .06); }
+.hd-plex-recent__card:focus-visible, .hd-plex-recent__back:focus-visible { outline: 3px solid var(--media-accent, #e5a00d); outline-offset: 3px; border-radius: calc(var(--cell) * .06); }
 .hd-plex-recent__cover {
   position: relative; aspect-ratio: 2 / 3; display: grid; place-items: center; overflow: hidden;
   margin-bottom: calc(var(--cell) * .05); border-radius: calc(var(--cell) * .06); background: #2f3236;
@@ -1181,21 +1192,21 @@ a.hd-btn { text-decoration: none; }
 .hd-plex-recent__cover > svg { width: 35%; height: 35%; stroke: rgb(255 255 255 / .35); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
 .hd-plex-recent__badge {
   position: absolute; top: calc(var(--cell) * .06); left: calc(var(--cell) * .06);
-  padding: .2em .55em; border-radius: var(--radius-pill); background: #e5a00d; color: #1f2326;
+  padding: .2em .55em; border-radius: var(--radius-pill); background: var(--media-accent, #e5a00d); color: var(--media-on-accent, #1f2326);
   font: 800 max(var(--t-caption-min), calc(var(--cell) * var(--t-caption)))/1.2 var(--font-sans); letter-spacing: .04em; text-transform: uppercase;
 }
 /* Played: a gold tick on the cover's corner opposite "New", a pill in the facts, a tick before the length in a list. */
 .hd-plex-recent__seen {
   position: absolute; top: calc(var(--cell) * .06); right: calc(var(--cell) * .06); z-index: 1; display: grid; place-items: center;
-  width: calc(var(--cell) * .2); height: calc(var(--cell) * .2); border-radius: 50%; background: #e5a00d; color: #1f2326;
+  width: calc(var(--cell) * .2); height: calc(var(--cell) * .2); border-radius: 50%; background: var(--media-accent, #e5a00d); color: var(--media-on-accent, #1f2326);
   box-shadow: 0 1px calc(var(--cell) * .04) rgb(0 0 0 / .5);
 }
 .hd-plex-recent__seen svg { width: 62%; height: 62%; stroke: currentColor; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
-.hd-plex-recent__watched { display: inline-flex; align-items: center; gap: .35em; color: #e5a00d; font-weight: 800; }
-.hd-plex-recent__watched svg, .hd-plex-recent__row-time svg { width: 1.1em; height: 1.1em; stroke: #e5a00d; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.hd-plex-recent__watched { display: inline-flex; align-items: center; gap: .35em; color: var(--media-accent, #e5a00d); font-weight: 800; }
+.hd-plex-recent__watched svg, .hd-plex-recent__row-time svg { width: 1.1em; height: 1.1em; stroke: var(--media-accent, #e5a00d); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
 .hd-plex-recent__card-title { font: 700 max(var(--t-detail-min), calc(var(--cell) * var(--t-detail)))/1.2 var(--font-sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hd-plex-recent__card-sub { font-size: max(var(--t-caption-min), calc(var(--cell) * var(--t-caption))); color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
-.hd-plex-recent__card-added { font: 700 max(var(--t-caption-min), calc(var(--cell) * var(--t-caption)))/1.2 var(--font-sans); color: #e5a00d; }
+.hd-plex-recent__card-added { font: 700 max(var(--t-caption-min), calc(var(--cell) * var(--t-caption)))/1.2 var(--font-sans); color: var(--media-accent, #e5a00d); }
 /* One cover opened: its backdrop faint behind, the poster beside what Plex knows of it. */
 .hd-plex-recent__detail {
   position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, calc(var(--cell) * 1.5)) minmax(0, 1fr);
@@ -1213,11 +1224,11 @@ a.hd-btn { text-decoration: none; }
 /* clip, not hidden: a hidden overflow lets the grid row ignore the cover's height, and what is listed below would cover it. */
 .hd-plex-recent__cover--large { margin: calc(var(--cell) * .6) 0 0; border-radius: calc(var(--cell) * .08); overflow: clip; }
 .hd-plex-recent__facts { display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--cell) * .1); min-width: 0; padding-top: calc(var(--cell) * .6); }
-.hd-plex-recent__added { font: 800 max(var(--t-caption-min), calc(var(--cell) * var(--t-caption)))/1.2 var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: #e5a00d; }
+.hd-plex-recent__added { font: 800 max(var(--t-caption-min), calc(var(--cell) * var(--t-caption)))/1.2 var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--media-accent, #e5a00d); }
 .hd-plex-recent__headline { margin: 0; text-wrap: balance; font: 800 calc(var(--cell) * .26)/1.1 var(--font-sans); overflow-wrap: anywhere; }
 .hd-plex-recent__tagline { font-size: max(var(--t-name-min), calc(var(--cell) * var(--t-name))); color: var(--ink-muted); font-weight: 600; }
 .hd-plex-recent__meta { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--cell) * .08) calc(var(--cell) * .14); font: 600 max(var(--t-detail-min), calc(var(--cell) * var(--t-detail)))/1.2 var(--font-sans); }
-.hd-plex-recent__rating { display: inline-flex; align-items: center; gap: .3em; color: #e5a00d; font-weight: 800; }
+.hd-plex-recent__rating { display: inline-flex; align-items: center; gap: .3em; color: var(--media-accent, #e5a00d); font-weight: 800; }
 .hd-plex-recent__rating svg { width: 1.1em; height: 1.1em; fill: currentColor; stroke: currentColor; stroke-width: 1; stroke-linejoin: round; }
 .hd-plex-recent__certificate { padding: .1em .45em; border: 1.5px solid rgb(255 255 255 / .5); border-radius: .25em; font-size: .85em; }
 .hd-plex-recent__genres { display: flex; flex-wrap: wrap; gap: calc(var(--cell) * .06); }
@@ -1231,7 +1242,7 @@ a.hd-btn { text-decoration: none; }
 }
 /* What is under a show, season or album, below the facts: its seasons as covers, its episodes or tracks as rows. */
 .hd-plex-recent__children { grid-column: 1 / -1; justify-self: stretch; display: flex; flex-direction: column; gap: calc(var(--cell) * .12); padding-bottom: calc(var(--cell) * .1); }
-.hd-plex-recent__section { margin: 0; font: 800 max(var(--t-caption-min), calc(var(--cell) * var(--t-caption)))/1.2 var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: #e5a00d; }
+.hd-plex-recent__section { margin: 0; font: 800 max(var(--t-caption-min), calc(var(--cell) * var(--t-caption)))/1.2 var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--media-accent, #e5a00d); }
 /* The cast: round portraits in a row that scrolls sideways, name under each and the part in muted type. */
 .hd-plex-recent__people { display: flex; gap: calc(var(--cell) * .16); margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
 .hd-plex-recent__people li { flex: none; width: calc(var(--cell) * .8); text-align: center; min-width: 0; }
@@ -1245,7 +1256,7 @@ a.hd-btn { text-decoration: none; }
 /* A cast member is pressed to open their page; the button only wraps the portrait and the names. */
 .hd-plex-recent__person { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; cursor: pointer; border-radius: calc(var(--cell) * .06); }
 .hd-plex-recent__person:active { background: rgb(255 255 255 / .12); }
-.hd-plex-recent__person:focus-visible { outline: 3px solid #e5a00d; outline-offset: 2px; }
+.hd-plex-recent__person:focus-visible { outline: 3px solid var(--media-accent, #e5a00d); outline-offset: 2px; }
 /* The actor's own page: a large portrait where a cover would be. */
 .hd-plex-recent__face--large { width: calc(var(--cell) * 1.6); margin: 0; }
 .hd-plex-recent__seasons { display: grid; gap: calc(var(--cell) * .2) calc(var(--cell) * .14); grid-template-columns: repeat(auto-fill, minmax(calc(var(--cell) * 1.1), 1fr)); }
@@ -1257,7 +1268,7 @@ a.hd-btn { text-decoration: none; }
   color: inherit; font: 700 max(var(--t-name-min), calc(var(--cell) * var(--t-name)))/1.25 var(--font-sans); text-align: start; cursor: pointer; transition: background-color .1s;
 }
 .hd-plex-recent__row:active { background: rgb(255 255 255 / .12); }
-.hd-plex-recent__row:focus-visible { outline: 3px solid #e5a00d; outline-offset: -3px; }
+.hd-plex-recent__row:focus-visible { outline: 3px solid var(--media-accent, #e5a00d); outline-offset: -3px; }
 .hd-plex-recent__row-no, .hd-plex-recent__row-time { color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 .hd-plex-recent__row-time { display: inline-flex; align-items: center; gap: .5em; }
 .hd-plex-recent__row-no { text-align: end; }
@@ -1268,10 +1279,10 @@ a.hd-btn { text-decoration: none; }
   display: inline-flex; align-items: center; gap: .5em; min-height: 44px; padding: 0 calc(var(--cell) * .2); border: 0;
   border-radius: var(--radius-pill); font: 800 max(var(--t-name-min), calc(var(--cell) * var(--t-name)))/1 var(--font-sans); cursor: pointer; transition: transform .1s;
 }
-.hd-plex-recent__play { background: #e5a00d; color: #1f2326; }
-.hd-plex-recent__receiver { background: rgb(255 255 255 / .12); color: #fff; box-shadow: inset 0 0 0 2px #e5a00d; }
+.hd-plex-recent__play { background: var(--media-accent, #e5a00d); color: var(--media-on-accent, #1f2326); }
+.hd-plex-recent__receiver { background: rgb(255 255 255 / .12); color: #fff; box-shadow: inset 0 0 0 2px var(--media-accent, #e5a00d); }
 .hd-plex-recent__play:active, .hd-plex-recent__receiver:active { transform: scale(.96); }
-.hd-plex-recent__play:focus-visible, .hd-plex-recent__receiver:focus-visible { outline: 3px solid #e5a00d; outline-offset: 3px; }
+.hd-plex-recent__play:focus-visible, .hd-plex-recent__receiver:focus-visible { outline: 3px solid var(--media-accent, #e5a00d); outline-offset: 3px; }
 .hd-plex-recent__play svg, .hd-plex-recent__receiver svg { width: 1.3em; height: 1.3em; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
 .hd-plex-recent__receivers { display: flex; flex-wrap: wrap; gap: calc(var(--cell) * .08); }
 /* The receiver picker takes the place of the two buttons, so it is as tall as them rather than the generic cast control. */
@@ -1281,18 +1292,18 @@ a.hd-btn { text-decoration: none; }
 .hd-plex-recent__cast-error { flex-basis: 100%; font: 700 max(var(--t-detail-min), calc(var(--cell) * var(--t-detail)))/1.3 var(--font-sans); color: var(--danger); }
 .hd-plex-recent__casting {
   position: absolute; z-index: 2; top: calc(var(--cell) * .08); right: calc(var(--cell) * .08); display: grid; place-items: center;
-  width: calc(var(--cell) * .26); height: calc(var(--cell) * .26); border-radius: 50%; background: #e5a00d; color: #1f2326;
+  width: calc(var(--cell) * .26); height: calc(var(--cell) * .26); border-radius: 50%; background: var(--media-accent, #e5a00d); color: var(--media-on-accent, #1f2326);
   box-shadow: 0 0 0 calc(var(--cell) * .02) rgb(31 35 38 / .7), 0 calc(var(--cell) * .03) calc(var(--cell) * .08) rgb(0 0 0 / .5);
   animation: hd-plex-playing 2s ease-in-out infinite; pointer-events: none;
 }
 .hd-plex-recent__casting svg { width: 55%; height: 55%; fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
 .hd-plex-recent__casting.is-paused { animation: none; }
-@keyframes hd-plex-playing { 50% { box-shadow: 0 0 0 calc(var(--cell) * .07) rgb(229 160 13 / .35), 0 calc(var(--cell) * .03) calc(var(--cell) * .08) rgb(0 0 0 / .5); } }
+@keyframes hd-plex-playing { 50% { box-shadow: 0 0 0 calc(var(--cell) * .07) var(--media-pulse, rgb(229 160 13 / .35)), 0 calc(var(--cell) * .03) calc(var(--cell) * .08) rgb(0 0 0 / .5); } }
 @media (prefers-reduced-motion: reduce) { .hd-plex-recent__casting { animation: none; } }
 .hd-plex-recent__now {
   position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: flex-end; gap: calc(var(--cell) * .1);
   margin-bottom: calc(var(--cell) * .12); padding: calc(var(--cell) * .1) calc(var(--cell) * .16);
-  border-radius: var(--radius-lg); background: rgb(31 35 38 / .92); box-shadow: inset 0 0 0 2px #e5a00d; backdrop-filter: blur(8px);
+  border-radius: var(--radius-lg); background: var(--media-panel, rgb(31 35 38 / .92)); box-shadow: inset 0 0 0 2px var(--media-accent, #e5a00d); backdrop-filter: blur(8px);
 }
 /* A film or episode playing on this screen: over the whole dialog, the picture as large as fits with its title and Stop beneath. */
 .hd-plex-recent__player {
@@ -1307,7 +1318,7 @@ a.hd-btn { text-decoration: none; }
 .hd-plex-recent__player-bar strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hd-plex-recent__now-text { align-self: center; display: flex; flex: 1 1 10em; flex-direction: column; gap: .2em; min-width: 0; font: 700 max(var(--t-detail-min), calc(var(--cell) * var(--t-detail)))/1.2 var(--font-sans); color: var(--ink-muted); }
 .hd-plex-recent__now-text strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: max(var(--t-name-min), calc(var(--cell) * var(--t-name))); color: #fff; }
-.hd-plex-recent__now .hd-plex-recent__receiver { box-shadow: inset 0 0 0 2px #e5a00d; }
+.hd-plex-recent__now .hd-plex-recent__receiver { box-shadow: inset 0 0 0 2px var(--media-accent, #e5a00d); }
 .hd-plex-recent__bar { display: flex; align-items: center; gap: calc(var(--cell) * .1); margin-bottom: calc(var(--cell) * .12); }
 .hd-plex-recent__bar .hd-plex-recent__search { flex: 1; width: auto; min-width: 0; margin-bottom: 0; }
 .hd-plex-recent__profile { flex: none; white-space: nowrap; }
@@ -1327,30 +1338,30 @@ a.hd-btn { text-decoration: none; }
   border-radius: calc(var(--cell) * .08); background: none; color: inherit; font: inherit; text-align: start; cursor: pointer;
 }
 .hd-plex-recent__profile-option:active { background: rgb(255 255 255 / .12); }
-.hd-plex-recent__profile-option[aria-pressed="true"] { background: #e5a00d; color: #1f2326; }
+.hd-plex-recent__profile-option[aria-pressed="true"] { background: var(--media-accent, #e5a00d); color: var(--media-on-accent, #1f2326); }
 .hd-plex-recent__profile-option:disabled { opacity: .5; cursor: default; }
-.hd-plex-recent__profile-option:focus-visible { outline: 3px solid #e5a00d; outline-offset: 2px; }
+.hd-plex-recent__profile-option:focus-visible { outline: 3px solid var(--media-accent, #e5a00d); outline-offset: 2px; }
 .hd-plex-recent__profiles svg { width: 1em; height: 1em; flex: none; }
 .hd-plex-recent__pin { display: flex; gap: calc(var(--cell) * .08); padding-top: calc(var(--cell) * .04); }
 .hd-plex-recent__pin input {
   flex: 1; min-width: 0; min-height: 44px; padding: 0 calc(var(--cell) * .16); border: 0; border-radius: var(--radius-pill);
   background: rgb(255 255 255 / .12); color: #fff; font: 700 calc(var(--cell) * .12)/1 var(--font-sans); box-shadow: inset 0 0 0 2px rgb(255 255 255 / .18);
 }
-.hd-plex-recent__pin input:focus-visible { outline: 3px solid #e5a00d; outline-offset: 2px; }
+.hd-plex-recent__pin input:focus-visible { outline: 3px solid var(--media-accent, #e5a00d); outline-offset: 2px; }
 .hd-plex-recent__search {
   width: 100%; min-height: 44px; margin-bottom: calc(var(--cell) * .12); padding: 0 calc(var(--cell) * .18); border: 0;
   border-radius: var(--radius-pill); background: rgb(255 255 255 / .12); color: #fff; font: 700 calc(var(--cell) * .12)/1 var(--font-sans);
   box-shadow: inset 0 0 0 2px rgb(255 255 255 / .18);
 }
 .hd-plex-recent__search::placeholder { color: var(--ink-muted); }
-.hd-plex-recent__search:focus-visible { outline: 3px solid #e5a00d; outline-offset: 2px; }
+.hd-plex-recent__search:focus-visible { outline: 3px solid var(--media-accent, #e5a00d); outline-offset: 2px; }
 .hd-plex-recent__track { display: flex; flex: 1 1 12em; flex-direction: column; gap: .2em; min-width: 0; font: 700 max(var(--t-caption-min), calc(var(--cell) * var(--t-caption)))/1.2 var(--font-sans); color: var(--ink-muted); }
 .hd-plex-recent__track select {
   box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 .8em; border: 0; border-radius: var(--radius-pill); background: rgb(255 255 255 / .12); color: #fff;
   font: 700 max(var(--t-detail-min), calc(var(--cell) * var(--t-detail)))/1 var(--font-sans); box-shadow: inset 0 0 0 2px rgb(255 255 255 / .18);
 }
-.hd-plex-recent__track select option { color: #1f2326; }
-.hd-plex-recent__track select:focus-visible { outline: 3px solid #e5a00d; outline-offset: 2px; }
+.hd-plex-recent__track select option { color: var(--media-on-accent, #1f2326); }
+.hd-plex-recent__track select:focus-visible { outline: 3px solid var(--media-accent, #e5a00d); outline-offset: 2px; }
 .hd-plex-recent__receiver:disabled { opacity: .5; cursor: default; }
 .hd-plex-recent__empty { grid-column: 1 / -1; }
 /* Now playing, full screen: a card per session with its poster, progress and a large transport. */
@@ -1377,10 +1388,10 @@ a.hd-btn { text-decoration: none; }
 .hd-plex-now__sub { font-size: max(var(--t-sub-min), calc(var(--cell) * var(--t-sub))); color: rgb(255 255 255 / .85); font-weight: 600; }
 .hd-plex-now__who { font-size: max(var(--t-name-min), calc(var(--cell) * var(--t-name))); font-weight: 700; color: var(--ink-muted); margin-bottom: calc(var(--cell) * .1); }
 .hd-plex-now__info .hd-plex__time { font-size: max(var(--t-name-min), calc(var(--cell) * var(--t-name))); }
-.hd-plex-now__info .hd-plex__progress--inline { --progress-height: .05; --progress-track: rgb(255 255 255 / .16); --progress-fill: #e5a00d; }
+.hd-plex-now__info .hd-plex__progress--inline { --progress-height: .05; --progress-track: rgb(255 255 255 / .16); --progress-fill: var(--media-fill, var(--media-accent, #e5a00d)); }
 .hd-plex-now__controls { display: flex; align-items: center; gap: calc(var(--cell) * .2); margin-top: calc(var(--cell) * .1); }
 .hd-plex-now__controls .hd-round-btn { width: calc(var(--cell) * .56); height: calc(var(--cell) * .56); }
-.hd-plex-now__controls .hd-plex-now__play { width: calc(var(--cell) * .76); height: calc(var(--cell) * .76); background: #e5a00d; color: #1f2326; }
+.hd-plex-now__controls .hd-plex-now__play { width: calc(var(--cell) * .76); height: calc(var(--cell) * .76); background: var(--media-accent, #e5a00d); color: var(--media-on-accent, #1f2326); }
 .hd-plex-details__error { margin: 0; color: var(--danger); font-weight: 700; font-size: max(var(--t-detail-min), calc(var(--cell) * var(--t-detail))); }
 @media (prefers-reduced-motion: reduce) {
   .hd-plex__progress-fill { transition: none; }

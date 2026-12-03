@@ -20,7 +20,7 @@ import { PLEX_BROWSER_TEMPLATE, RecentlyAddedTile } from './recently-added-tile'
   selector: 'hd-plex-library-tile',
   imports: [TileDetails, LucideDynamicIcon, AirPlayReceivers, PlexAirPlayControls, PlexProfilePicker, Segmented, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { ...TILE_FACE_HOST, class: 'hd-tile hd-plex-recent', '[class.has-art]': 'shown().length > 0' },
+  host: { ...TILE_FACE_HOST, class: 'hd-tile hd-plex-recent', '[class.has-art]': 'shown().length > 0', '[class.hd-jellyfin]': "source.prefix === 'jellyfin'" },
   template: PLEX_BROWSER_TEMPLATE,
 })
 export class LibraryTile extends RecentlyAddedTile {

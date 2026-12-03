@@ -619,6 +619,25 @@ describe('Plex tiles', () => {
         expect(paused).toHaveBeenCalledTimes(1);
       });
 
+      it("plays the show's theme from a recently added episode, and a film's own, but none for an album", async () => {
+        const { played } = speakers();
+        const { press } = await openFound({ ...item(12, '1970-01-01T00:00:00Z'), kind: 'episode', title: 'System' });
+        await press('.hd-plex-recent__card');
+        expect(played()).toEqual(['?account=1&item=12&theme=true']);
+
+        await press('.hd-plex-recent__back');
+        played().length = 0;
+        const film = await openFound({ ...item(13, '1970-01-01T00:00:00Z'), kind: 'movie', title: 'Heat' });
+        await film.press('.hd-plex-recent__card');
+        expect(played()).toEqual(['?account=1&item=13&theme=true']);
+
+        await film.press('.hd-plex-recent__back');
+        played().length = 0;
+        const album = await openFound({ ...item(14, '1970-01-01T00:00:00Z'), kind: 'album', title: 'Blue' });
+        await album.press('.hd-plex-recent__card');
+        expect(played()).toEqual([]);
+      });
+
       it("stops a show's theme once an episode actually plays, and does not start it over in the same show", async () => {
         const { played, paused } = speakers();
         realtime.plexChildrenList = [child('91', 'season', 'Season 1', 1)];

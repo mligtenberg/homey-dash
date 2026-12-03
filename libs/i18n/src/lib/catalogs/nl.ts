@@ -824,7 +824,6 @@ export const NL: Record<string, string> = {
   'Connect an account': 'Een account koppelen',
   'Settings': 'Instellingen',
   'Settings pages': 'Instellingenpagina’s',
-  'Homey, Immich, Plex, TomTom, AirPlay': 'Homey, Immich, Plex, TomTom, AirPlay',
   'For Management': 'Voor Beheer',
   'Change the language of Management': 'De taal van Beheer wijzigen',
   'The accounts HomeyDash talks to, the speech model, and the language Management speaks.': 'De accounts waarmee HomeyDash praat, het spraakmodel en de taal van Beheer.',
@@ -1094,4 +1093,36 @@ export const NL: Record<string, string> = {
   'Backspace': 'Backspace',
   'Escape': 'Esc',
   'Rain by Buienradar': 'Regen door Buienradar',
+  // Jellyfin (ADR-0017)
+  'Jellyfin': 'Jellyfin',
+  'Fake Jellyfin': 'Nep-Jellyfin',
+  'HomeyDash runs against a fake Jellyfin with sample films, series and music, set in its configuration.':
+    'HomeyDash draait tegen een nep-Jellyfin met voorbeeldfilms, -series en -muziek, ingesteld in de configuratie.',
+  'Jellyfin tiles show what plays and what is new on a Jellyfin server. Add an account for each server. Displays get everything through HomeyDash, so only HomeyDash needs to reach Jellyfin.':
+    'Jellyfin-tegels tonen wat er speelt en wat er nieuw is op een Jellyfin-server. Voeg voor elke server een account toe. Schermen krijgen alles via HomeyDash, dus alleen HomeyDash hoeft Jellyfin te bereiken.',
+  'Its Jellyfin tiles show Jellyfin as not set up until you give them another account.':
+    'De Jellyfin-tegels tonen Jellyfin als niet ingesteld totdat je ze een ander account geeft.',
+  'Add another Jellyfin account': 'Nog een Jellyfin-account toevoegen',
+  'Set up Jellyfin': 'Jellyfin instellen',
+  'Such as Home or Media server': 'Bijvoorbeeld Thuis of Mediaserver',
+  'Make one in Jellyfin under Dashboard → API Keys. HomeyDash uses the server as its first administrator.':
+    'Maak er een in Jellyfin onder Dashboard → API-sleutels. HomeyDash gebruikt de server als de eerste beheerder.',
+  'Checking with Jellyfin…': 'Controleren bij Jellyfin…',
+  'Jellyfin account': 'Jellyfin-account',
+  'Jellyfin library': 'Jellyfin-bibliotheek',
+  'Library not found in Jellyfin': 'Bibliotheek niet gevonden in Jellyfin',
+  'Jellyfin is not set up': 'Jellyfin is niet ingesteld',
+  'Jellyfin is not set up.': 'Jellyfin is niet ingesteld.',
+  'Cannot reach Jellyfin': 'Jellyfin is niet bereikbaar',
+  'HomeyDash can’t reach Jellyfin right now.': 'HomeyDash kan Jellyfin nu niet bereiken.',
+  'Could not search Jellyfin.': 'Zoeken in Jellyfin mislukt.',
+  "The player didn't take it. Use a Jellyfin app that takes remote control.":
+    'De speler nam het niet aan. Gebruik een Jellyfin-app die bediening op afstand toestaat.',
+  'What plays on a Jellyfin player, with controls': 'Wat er op een Jellyfin-speler speelt, met bediening',
+  'Films and episodes added to Jellyfin lately': 'Films en afleveringen die onlangs aan Jellyfin zijn toegevoegd',
+  'Browse and play a Jellyfin library': 'Een Jellyfin-bibliotheek doorbladeren en afspelen',
+  'Jellyfin now playing tile': 'Jellyfin-nu-aan-het-spelen-tegel',
+  'Jellyfin recently added tile': 'Jellyfin-recent-toegevoegd-tegel',
+  'Jellyfin library tile': 'Jellyfin-bibliotheektegel',
+  'Homey, Immich, Plex, Jellyfin, TomTom, AirPlay': 'Homey, Immich, Plex, Jellyfin, TomTom, AirPlay',
 };

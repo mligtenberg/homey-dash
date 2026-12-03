@@ -85,7 +85,7 @@ Something Homey controls or reads, such as a light, sensor, or thermostat. Never
 _Avoid_: Accessory, thing, appliance
 
 **Account**:
-A sign-in HomeyDash holds for the home, so it can reach a service on everyone's behalf: Homey, Immich, Plex or TomTom. Set up in Management; displays never hold one. A home can have several accounts of each, such as one Homey per house, one per person's Immich or one per Plex server, each with a name that tells them apart. A Homey or Plex tile points into one account: the one it names, or the oldest.
+A sign-in HomeyDash holds for the home, so it can reach a service on everyone's behalf: Homey, Immich, Plex, Jellyfin or TomTom. Set up in Management; displays never hold one. A home can have several accounts of each, such as one Homey per house, one per person's Immich or one per Plex server, each with a name that tells them apart. A Homey or Plex tile points into one account: the one it names, or the oldest.
 _Avoid_: Connection, integration, credential
 
 ### Layout
@@ -174,11 +174,11 @@ The rules a **Photo set** draws its photos from Immich by: people who should be 
 _Avoid_: Filter, smart album, query
 
 **Now playing tile**:
-A Plex tile that shows what plays on one Plex player, or any, over its artwork, with buttons to skip back, play or pause, and skip on.
+A Plex or Jellyfin tile that shows what plays on one player, or any, over its artwork, with buttons to skip back, play or pause, and skip on.
 _Avoid_: Media tile, player tile
 
 **Recently added tile**:
-A Plex tile that shows the newest posters of one Plex library, or every library.
+A Plex or Jellyfin tile that shows the newest posters of one library, or every library.
 _Avoid_: New media tile
 
 **Weather tile**:

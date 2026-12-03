@@ -4,6 +4,7 @@ export * from './lib/tile-data';
 export * from './lib/tile-host';
 export * from './lib/core/core-tiles';
 export * from './lib/plex/plex-tiles';
+export * from './lib/jellyfin/jellyfin-tiles';
 export * from './lib/weather/weather-tiles';
 export * from './lib/news/news-tiles';
 export * from './lib/traffic/traffic-tiles';

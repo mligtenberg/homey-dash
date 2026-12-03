@@ -24,12 +24,13 @@ export class PlexLocalPlayer {
 
   /**
    * `accountId` is the Plex account the tracks stream from, `report` tells Plex, and `beforeStart` runs before a track
-   * starts, such as to stop a show's theme.
+   * starts, such as to stop a show's theme. `audioUrl` is where a track streams from: Plex's, or Jellyfin's.
    */
   constructor(
     private readonly accountId: () => number,
     private readonly report: TrackReport,
     private readonly beforeStart: () => void,
+    private readonly audioUrl: (accountId: number, itemId: string) => string = plexAudioUrl,
   ) {}
 
   /** What the track is part of: the artist, the album and its place in it; for a lone track, what the server says of it. */
@@ -55,7 +56,7 @@ export class PlexLocalPlayer {
       else this.start({ ...play, index: play.index + 1 });
     };
     audio.onerror = fail;
-    audio.src = plexAudioUrl(this.accountId(), track.id);
+    audio.src = this.audioUrl(this.accountId(), track.id);
     this.play.set(play);
     this.report(track, 'playing', 0);
     audio.play()?.catch(fail);

@@ -329,7 +329,8 @@ public sealed partial class PlexClient(IHttpClientFactory httpFactory, TimeProvi
         var json = await ServerAsync(server, HttpMethod.Get, $"/library/metadata/{Uri.EscapeDataString(itemId)}", ct);
         if (Metadata(json).FirstOrDefault() is not { ValueKind: JsonValueKind.Object } m) return null;
         string? path;
-        if (theme) path = Str(m, "theme");
+        // A season or an episode plays its show's theme.
+        if (theme) path = Str(m, "theme") ?? Str(m, "parentTheme") ?? Str(m, "grandparentTheme");
         else
             path = Str(m, "type") == "track" && m.TryGetProperty("Media", out var media) && media.ValueKind == JsonValueKind.Array && media.GetArrayLength() > 0
                 && media[0].TryGetProperty("Part", out var parts) && parts.ValueKind == JsonValueKind.Array && parts.GetArrayLength() > 0

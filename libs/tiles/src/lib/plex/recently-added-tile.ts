@@ -6,7 +6,7 @@ import { PlexLocalPlayer } from './plex-local-player';
 import { PlexProfilePicker } from './plex-profile-picker';
 import { PlexTileView } from './plex-tile-view';
 import { afterNextRender, ChangeDetectionStrategy, Component, computed, DestroyRef, effect, ElementRef, inject, Injector, signal, untracked, viewChild } from '@angular/core';
-import { AirPlayDevice, ALL_PLEX_LIBRARIES, PlexActor, PlexItem, PlexLibrary, PlexPerson, plexAudioUrl, plexImageUrl, plexVideoUrl } from '@homey-dash/api-client';
+import { AirPlayDevice, PlexActor, PlexItem, PlexLibrary, PlexPerson } from '@homey-dash/api-client';
 import { cells } from '@homey-dash/layout';
 import { LucideAirplay, LucideCheck, LucideChevronLeft, LucideClapperboard, LucideLibrary, LucideLock, LucidePause, LucidePlay, LucideSquare, LucideTv, LucideStar, LucideVolume2 } from '@homey-dash/design-system';
 import { LucideDynamicIcon } from '@lucide/angular';
@@ -26,6 +26,8 @@ const VIDEO_REPORT_EVERY = 10_000;
 /** How many items of a library are asked for at a time, and how close to the end of the list that asks for the next ones (px). */
 const PAGE = 60;
 const NEAR_END = 600;
+/** What a theme plays for when it is the cover opened: a film's own, or its show's. */
+const THEMED = new Set(['movie', 'show', 'season', 'episode']);
 
 /** What a library listing has of one library so far: the pages that came, and how many there are in all. */
 interface Pages {
@@ -266,10 +268,12 @@ export const PLEX_BROWSER_TEMPLATE = `    @if (shown().length) {
                 @let c = castFor(item);
                 @switch (c.step) {
                   @case ('idle') {
-                    <button type="button" class="hd-plex-recent__play" (click)="findReceivers(item)">
-                      <svg [lucideIcon]="airPlayIcon" />{{ item.kind === 'album' ? 'Play album on AirPlay' : 'Play on AirPlay' }}
-                    </button>
-                    <button type="button" class="hd-plex-recent__receiver" (click)="playHere(item)">
+                    @if (source.airPlay) {
+                      <button type="button" class="hd-plex-recent__play" (click)="findReceivers(item)">
+                        <svg [lucideIcon]="airPlayIcon" />{{ item.kind === 'album' ? 'Play album on AirPlay' : 'Play on AirPlay' }}
+                      </button>
+                    }
+                    <button type="button" [class]="source.airPlay ? 'hd-plex-recent__receiver' : 'hd-plex-recent__play'" (click)="playHere(item)">
                       <svg [lucideIcon]="item.kind === 'movie' || item.kind === 'episode' ? tvIcon : speakerIcon" />{{ item.kind === 'album' ? 'Play album here' : 'Play here' }}
                     </button>
                   }
@@ -378,7 +382,9 @@ export const PLEX_BROWSER_TEMPLATE = `    @if (shown().length) {
             [value]="query()"
             (input)="onSearch($any($event.target).value)"
           />
-          <hd-plex-profile-picker [accountId]="accountId()" [current]="overview()?.profile" [active]="!!details()?.isOpen()" (switched)="onProfileSwitched()" />
+          @if (source.profiles) {
+            <hd-plex-profile-picker [accountId]="accountId()" [current]="overview()?.profile" [active]="!!details()?.isOpen()" (switched)="onProfileSwitched()" />
+          }
         </div>
         <div #pane class="hd-plex-recent__pane" (scroll)="onPaneScroll($any($event.target))">
           @for (item of listed(); track item.id) {
@@ -426,7 +432,7 @@ export const PLEX_BROWSER_TEMPLATE = `    @if (shown().length) {
   selector: 'hd-plex-recent-tile',
   imports: [TileDetails, LucideDynamicIcon, AirPlayReceivers, PlexAirPlayControls, PlexProfilePicker, Segmented, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { ...TILE_FACE_HOST, class: 'hd-tile hd-plex-recent', '[class.has-art]': 'shown().length > 0' },
+  host: { ...TILE_FACE_HOST, class: 'hd-tile hd-plex-recent', '[class.has-art]': 'shown().length > 0', '[class.hd-jellyfin]': "source.prefix === 'jellyfin'" },
   template: PLEX_BROWSER_TEMPLATE,
 })
 export class RecentlyAddedTile extends PlexTileView {
@@ -448,14 +454,14 @@ export class RecentlyAddedTile extends PlexTileView {
 
   private readonly library = computed(() => {
     const target = this.settings().target;
-    return this.overview()?.libraries.find((l) => `plex-library:${l.id}` === target);
+    return this.overview()?.libraries.find((l) => this.target('library', l.id) === target);
   });
 
   /** The target's newest items, merged across libraries for `plex-library:all`. */
   protected readonly items = computed<PlexItem[]>(() => {
     const target = this.settings().target;
     const libraries = this.overview()?.libraries ?? [];
-    if (target === ALL_PLEX_LIBRARIES)
+    if (target === this.source.allLibraries)
       return libraries.flatMap((l) => this.newestOf(l)).sort((a, b) => b.addedAt.localeCompare(a.addedAt));
     const library = this.library();
     return library ? this.newestOf(library) : [];
@@ -464,7 +470,7 @@ export class RecentlyAddedTile extends PlexTileView {
   /** The detail view's tabs: everything, then each library the target holds. Shown when there is more than one library. */
   protected readonly tabs = computed(() => {
     const libraries = this.overview()?.libraries ?? [];
-    if (this.settings().target !== ALL_PLEX_LIBRARIES) return [];
+    if (this.settings().target !== this.source.allLibraries) return [];
     const withItems = libraries.filter((l) => this.newestOf(l).length);
     const tabs = withItems.map((l) => ({ id: l.id, label: l.title }));
     // A library listing is of one library at a time; the newest of all of them are one list.
@@ -494,7 +500,8 @@ export class RecentlyAddedTile extends PlexTileView {
   protected readonly personView = signal<PersonView | null>(null);
 
   /** What plays on AirPlay now for this account, wherever it was started: its controls stay on show. */
-  protected readonly casting = computed(() => this.airPlay.playing().filter((p) => p.source !== 'nos' && p.accountId === this.accountId()));
+  protected readonly casting = computed(() =>
+    this.source.airPlay ? this.airPlay.playing().filter((p) => p.source !== 'nos' && p.accountId === this.accountId()) : []);
   protected readonly allPaused = computed(() => this.casting().every((p) => p.paused));
   /** Receivers whose stream is being started over with another track. */
 
@@ -510,6 +517,7 @@ export class RecentlyAddedTile extends PlexTileView {
     () => this.accountId(),
     (track, state, timeMs) => this.report(track, state, timeMs),
     () => this.stopTheme(),
+    (accountId, itemId) => this.source.audioUrl(accountId, itemId),
   );
   private theme?: HTMLAudioElement;
   private themeOf?: string;
@@ -532,7 +540,7 @@ export class RecentlyAddedTile extends PlexTileView {
 
   /** The library a listing shows: the tab's, or the tile's own. */
   protected readonly shownLibrary = computed(() =>
-    this.settings().target === ALL_PLEX_LIBRARIES ? this.activeTab() : (this.library()?.id ?? ''));
+    this.settings().target === this.source.allLibraries ? this.activeTab() : (this.library()?.id ?? ''));
 
   private pageOf(id: string): Pages | undefined {
     return this.pages()[id];
@@ -541,7 +549,7 @@ export class RecentlyAddedTile extends PlexTileView {
   /** How many films, series or albums the tile's libraries hold. */
   private readonly totalCount = computed(() => {
     const libraries = this.overview()?.libraries ?? [];
-    return this.settings().target === ALL_PLEX_LIBRARIES
+    return this.settings().target === this.source.allLibraries
       ? libraries.reduce((sum, l) => sum + (l.count ?? 0), 0)
       : (this.library()?.count ?? 0);
   });
@@ -574,7 +582,7 @@ export class RecentlyAddedTile extends PlexTileView {
     const have = current?.items ?? [];
     this.pages.update((all) => ({ ...all, [id]: { items: have, total: current?.total ?? 0, loading: true } }));
     try {
-      const page = await this.realtime.plexLibraryItems(this.accountId(), id, have.length, PAGE);
+      const page = await this.source.libraryItems(this.accountId(), id, have.length, PAGE);
       this.pages.update((all) => ({ ...all, [id]: { items: [...have, ...page.items], total: page.total, loading: false } }));
     } catch (error) {
       this.pages.update((all) => ({ ...all, [id]: { items: have, total: current?.total ?? 0, loading: false, error: reason(error, 'Could not load the library.') } }));
@@ -594,10 +602,12 @@ export class RecentlyAddedTile extends PlexTileView {
       const id = this.shownLibrary();
       if (this.browse && this.details()?.isOpen()) untracked(() => (this.pageOf(id) ? undefined : void this.loadPage(id)));
     });
-    // A show's theme plays from opening the show and goes on through its seasons and episodes; it stops when the show is left.
+    // A film's theme plays from opening it; a show's from opening the show, or one of its seasons or episodes (as recently added
+    // lists them), and goes on through what is under it. It stops when that is left. The server finds the show's theme from a
+    // season or an episode; something without a theme stays silent.
     effect(() => {
       const root = this.trail()[0];
-      untracked(() => this.playTheme(root?.kind === 'show' ? root : null));
+      untracked(() => this.playTheme(root && THEMED.has(root.kind) ? root : null));
     });
     // Once something actually plays on an Apple TV the theme gives way; it does not come back for the same show.
     effect(() => {
@@ -631,20 +641,21 @@ export class RecentlyAddedTile extends PlexTileView {
     const { target, label } = this.settings();
     const overview = this.overview();
     const status = this.plex.status(this.settings().account);
-    const name = label || (target === ALL_PLEX_LIBRARIES ? (this.browse ? t('Plex library') : t('Recently added')) : (this.library()?.title ?? t('Plex library')));
+    const libraryName = this.source.name === 'Plex' ? t('Plex library') : t('Jellyfin library');
+    const name = label || (target === this.source.allLibraries ? (this.browse ? libraryName : t('Recently added')) : (this.library()?.title ?? libraryName));
     if (!target) return { ...look, name, detail: t('Pick a library'), state: 'unset' };
     if (!overview?.loaded) {
       return status && status !== 'connected'
-        ? { ...look, name, detail: plexIdle(status, overview?.error), state: 'unavailable' }
+        ? { ...look, name, detail: plexIdle(status, overview?.error, this.source.name), state: 'unavailable' }
         : { ...look, name, detail: '…', state: 'loading' };
     }
-    if (target !== ALL_PLEX_LIBRARIES && !this.library()) return { ...look, name, detail: 'Library not found in Plex', state: 'missing' };
+    if (target !== this.source.allLibraries && !this.library()) return { ...look, name, detail: this.source.name === 'Plex' ? 'Library not found in Plex' : 'Library not found in Jellyfin', state: 'missing' };
     if (!this.items().length) return { ...look, name, detail: 'Nothing added yet', state: 'ok' };
     return { ...look, name, detail: '', details: true, state: 'ok' };
   });
 
   protected posterUrl(path: string) {
-    return plexImageUrl(this.accountId(), path, 400, 600);
+    return this.source.imageUrl(this.accountId(), path, 400, 600);
   }
 
   /** When it was added; nothing when the server didn't say (a search result without a date). */
@@ -658,7 +669,7 @@ export class RecentlyAddedTile extends PlexTileView {
   }
 
   protected faceUrl(path: string) {
-    return plexImageUrl(this.accountId(), path, 200, 200);
+    return this.source.imageUrl(this.accountId(), path, 200, 200);
   }
 
   /** What a face shows when Plex has no picture of the person. */
@@ -667,7 +678,7 @@ export class RecentlyAddedTile extends PlexTileView {
   }
 
   protected artUrl(path: string) {
-    return plexImageUrl(this.accountId(), path, 1280, 720);
+    return this.source.imageUrl(this.accountId(), path, 1280, 720);
   }
 
   /** The subtitle, unless it only repeats the year the facts already show. */
@@ -752,7 +763,7 @@ export class RecentlyAddedTile extends PlexTileView {
   protected async openPerson(actor: PlexActor) {
     this.personView.set({ actor });
     try {
-      const person = await this.realtime.plexPerson(this.accountId(), actor);
+      const person = await this.source.person(this.accountId(), actor);
       this.personView.update((v) => (v?.actor === actor ? { actor, person } : v));
     } catch (error) {
       this.personView.update((v) => (v?.actor === actor ? { actor, error: reason(error, 'Could not load them.') } : v));
@@ -772,7 +783,7 @@ export class RecentlyAddedTile extends PlexTileView {
   private async loadCast(item: PlexItem) {
     if (this.casts()[item.id] || !['movie', 'show', 'episode'].includes(item.kind)) return;
     try {
-      const people = await this.realtime.plexCast(this.accountId(), item.id);
+      const people = await this.source.cast(this.accountId(), item.id);
       this.casts.update((all) => ({ ...all, [item.id]: people }));
     } catch {
       // The names from the list stay.
@@ -784,7 +795,7 @@ export class RecentlyAddedTile extends PlexTileView {
     if (!this.hasChildren(item) || this.under()[item.id]?.items) return;
     this.under.update((all) => ({ ...all, [item.id]: {} }));
     try {
-      const items = await this.realtime.plexChildren(this.accountId(), item.id);
+      const items = await this.source.children(this.accountId(), item.id);
       this.under.update((all) => ({ ...all, [item.id]: { items } }));
     } catch (error) {
       this.under.update((all) => ({ ...all, [item.id]: { error: reason(error, 'Could not load what is in it.') } }));
@@ -823,16 +834,16 @@ export class RecentlyAddedTile extends PlexTileView {
     }
   }
 
-  private playTheme(show: PlexItem | null) {
-    // Still in the same show: it goes on, not from the start.
-    if (show && show.id === this.themeOf) return;
+  private playTheme(cover: PlexItem | null) {
+    // Still in the same film or show: it goes on, not from the start.
+    if (cover && cover.id === this.themeOf) return;
     this.stopTheme();
     // Nothing talks over music that already plays.
-    if (!show || this.player.play() || this.casting().length) return;
-    this.themeOf = show.id;
-    this.theme = new Audio(plexAudioUrl(this.accountId(), show.id, true));
+    if (!cover || this.player.play() || this.casting().length) return;
+    this.themeOf = cover.id;
+    this.theme = new Audio(this.source.audioUrl(this.accountId(), cover.id, true));
     this.theme.volume = 0.6;
-    // A show without a theme, or a browser that wants a press first, is silent.
+    // Something without a theme, or a browser that wants a press first, is silent.
     this.theme.play()?.catch(() => undefined);
   }
 
@@ -849,7 +860,7 @@ export class RecentlyAddedTile extends PlexTileView {
   }
 
   protected videoUrl(item: PlexItem) {
-    return plexVideoUrl(this.accountId(), item.id);
+    return this.source.videoUrl(this.accountId(), item.id);
   }
 
   /** Plays a film or episode in this screen's own picture, over the dialog. */
@@ -879,7 +890,7 @@ export class RecentlyAddedTile extends PlexTileView {
 
   /** Tells Plex where this screen's own player is, which is how it keeps what was watched. A failed report is no reason to stop. */
   private report(item: PlexItem, state: 'playing' | 'paused' | 'stopped', timeMs: number) {
-    this.realtime.plexProgress(this.accountId(), item.id, state, Math.round(timeMs), item.durationMs ?? 0).catch(() => undefined);
+    this.source.progress(this.accountId(), item.id, state, Math.round(timeMs), item.durationMs ?? 0).catch(() => undefined);
   }
 
   protected onVideo(item: PlexItem, state: 'playing' | 'paused', seconds: number) {
@@ -955,14 +966,14 @@ export class RecentlyAddedTile extends PlexTileView {
     const target = this.settings().target;
     const tab = this.activeTab();
     const library =
-      target === ALL_PLEX_LIBRARIES ? (tab !== 'all' && this.tabs().some((t) => t.id === tab) ? tab : null) : (this.library()?.id ?? null);
+      target === this.source.allLibraries ? (tab !== 'all' && this.tabs().some((t) => t.id === tab) ? tab : null) : (this.library()?.id ?? null);
     try {
-      const found = await this.realtime.searchPlex(this.accountId(), query, library);
+      const found = await this.source.search(this.accountId(), query, library);
       if (this.query().trim() === query) this.results.set(found);
     } catch (error) {
       if (this.query().trim() !== query) return;
       this.results.set([]);
-      this.searchError.set(reason(error, 'Could not search Plex.'));
+      this.searchError.set(reason(error, this.source.name === 'Plex' ? 'Could not search Plex.' : 'Could not search Jellyfin.'));
     } finally {
       if (this.query().trim() === query) this.searching.set(false);
     }

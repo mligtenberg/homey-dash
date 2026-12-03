@@ -113,6 +113,48 @@ export class FakeRealtime implements Partial<Realtime> {
     return this.plexSnapshot;
   }
 
+  jellyfinSnapshot: PlexSnapshot = {
+    accounts: [{ accountId: 1, accountName: 'Jellyfin', status: 'connected', error: null, loaded: true, libraries: [], players: [] }],
+    sessions: [],
+  };
+
+  async jellyfin() {
+    return this.jellyfinSnapshot;
+  }
+
+  controlJellyfin(accountId: number, playerId: string, command: PlexCommand) {
+    return this.command('controlJellyfin', accountId, playerId, command);
+  }
+
+  async searchJellyfin(accountId: number, query: string, libraryId: string | null) {
+    this.commands.push(['searchJellyfin', accountId, query, libraryId]);
+    return this.plexSearchResults;
+  }
+
+  async jellyfinLibraryItems(accountId: number, libraryId: string, start: number, size: number) {
+    this.commands.push(['jellyfinLibraryItems', accountId, libraryId, start, size]);
+    return { items: this.plexLibraryList.slice(start, start + size), total: this.plexLibraryList.length };
+  }
+
+  async jellyfinChildren(accountId: number, itemId: string) {
+    this.commands.push(['jellyfinChildren', accountId, itemId]);
+    return this.plexChildrenList;
+  }
+
+  async jellyfinCast(accountId: number, itemId: string) {
+    this.commands.push(['jellyfinCast', accountId, itemId]);
+    return this.plexCastList;
+  }
+
+  async jellyfinPerson(accountId: number, actor: PlexActor) {
+    this.commands.push(['jellyfinPerson', accountId, actor.name]);
+    return this.plexPersonResult;
+  }
+
+  async jellyfinProgress(accountId: number, itemId: string, state: 'playing' | 'paused' | 'stopped', timeMs: number, durationMs: number) {
+    this.commands.push(['jellyfinProgress', accountId, itemId, state, timeMs, durationMs]);
+  }
+
   /** What the server's clock says; tests move it away from the screen's to see timers corrected. */
   serverClockOffset = 0;
 

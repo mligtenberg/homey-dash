@@ -67,6 +67,16 @@ found and pairs one that asks for a PIN; pairings are kept in `airplay-credentia
 `AirPlay:Fake=true` runs against two made-up Apple TVs.
 
 
+## Jellyfin
+
+Jellyfin tiles work like the Plex ones, in Jellyfin's purple and blue. In Jellyfin's dashboard, make an API key under
+**API Keys**; then in Management → Accounts, add Jellyfin with the server's address and that key. HomeyDash acts as the
+server's first administrator. Jellyfin tiles have no AirPlay or profile choice (see
+[ADR-0017](docs/adr/0017-jellyfin-tiles-share-the-plex-tiles.md)).
+
+`Jellyfin:Fake=true` runs against a fake Jellyfin with the same films, series and music as the fake Plex
+(`npx nx serve api -c simulator` sets it).
+
 ## Weather
 
 The weather tile shows the weather where your Homey is, with the coming hours and days, and in the Netherlands and Belgium

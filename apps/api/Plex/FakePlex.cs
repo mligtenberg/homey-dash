@@ -218,11 +218,12 @@ public sealed class FakePlex(TimeProvider time) : IPlex
     public async Task<PlexItem?> ItemAsync(PlexConnection server, string itemId, CancellationToken ct) =>
         (await CatalogAsync(ct)).Select(c => c.Item).FirstOrDefault(i => i.Id == itemId);
 
-    // A tone a few seconds long, higher for each item, so a screen has something to play: for a track, and for the theme of a show.
+    // A tone a few seconds long, higher for each item, so a screen has something to play: for a track, and for the theme of a film
+    // or a show (or of a season or episode, as the real server gives their show's).
     public async Task<PlexAudio?> AudioAsync(PlexConnection server, string itemId, bool theme, string? range, CancellationToken ct)
     {
-        var kind = theme ? "show" : "track";
-        if ((await CatalogAsync(ct)).Select(c => c.Item).FirstOrDefault(i => i.Id == itemId) is not { } item || item.Kind != kind) return null;
+        if ((await CatalogAsync(ct)).Select(c => c.Item).FirstOrDefault(i => i.Id == itemId) is not { } item
+            || !(theme ? item.Kind is "movie" or "show" or "season" or "episode" : item.Kind == "track")) return null;
         const int rate = 8000, seconds = 3;
         var frequency = 220 + int.Parse(item.Id) % 12 * 40;
         var samples = Enumerable.Range(0, rate * seconds)
