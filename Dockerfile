@@ -40,7 +40,7 @@ RUN rm -r /rootfs/app/frontends/admin/backgrounds /rootfs/app/frontends/display/
 
 # --- Runtime: chiseled (distroless, non-root) --------------------------------
 # The -extra variant carries tzdata (and ICU); plain chiseled has no /usr/share/zoneinfo, so Europe/Amsterdam is missing.
-FROM mcr.microsoft.com/dotnet/aspnet:11.0-noble-chiseled-extra AS final
+FROM mcr.microsoft.com/dotnet/aspnet:11.0-resolute-chiseled-extra AS final
 COPY --from=rootfs /rootfs /
 WORKDIR /app
 
