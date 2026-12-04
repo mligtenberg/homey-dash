@@ -99,7 +99,7 @@ export const PLEX_BROWSER_TEMPLATE = `    @if (shown().length) {
     } @else {
       <svg class="hd-icon" [lucideIcon]="icon" />
       <div>
-        <div class="hd-tile__name">{{ face().name | t }}</div>
+        <div class="hd-tile__name" data-no-translate>{{ face().name }}</div>
         <div class="hd-tile__detail">{{ face().detail | t }}</div>
       </div>
     }
@@ -472,7 +472,7 @@ export class RecentlyAddedTile extends PlexTileView {
     const libraries = this.overview()?.libraries ?? [];
     if (this.settings().target !== this.source.allLibraries) return [];
     const withItems = libraries.filter((l) => this.newestOf(l).length);
-    const tabs = withItems.map((l) => ({ id: l.id, label: l.title }));
+    const tabs = withItems.map((l) => ({ id: l.id, label: l.title, named: true }));
     // A library listing is of one library at a time; the newest of all of them are one list.
     return this.browse ? tabs : [{ id: 'all', label: 'All' }, ...tabs];
   });

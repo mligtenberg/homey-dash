@@ -12,12 +12,13 @@ import { TranslatePipe } from '@homey-dash/i18n';
   imports: [TranslatePipe],
   template: `
     @for (option of options(); track option.id) {
-      <button type="button" [attr.aria-pressed]="value() === option.id" [disabled]="disabled()" (click)="picked.emit(option.id)">{{ option.label | t }}</button>
+      <button type="button" [attr.aria-pressed]="value() === option.id" [disabled]="disabled()" [attr.data-no-translate]="option.named ? '' : null" (click)="picked.emit(option.id)">{{ option.named ? option.label : (option.label | t) }}</button>
     }
   `,
 })
 export class Segmented<T> {
-  readonly options = input.required<readonly { id: T; label: string }[]>();
+  /** `named` marks a label that is a name of the household's or a server's own, such as a library, left untranslated. */
+  readonly options = input.required<readonly { id: T; label: string; named?: boolean }[]>();
   readonly value = input.required<T>();
   /** What the group is called, for assistive technology. */
   readonly label = input.required<string>();
