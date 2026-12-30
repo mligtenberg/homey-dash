@@ -1,5 +1,6 @@
 import { LucideIconInput } from '@lucide/angular';
-import { KindHue } from '@homey-dash/tiles';
+import { LucideWorkflow } from '@homey-dash/design-system';
+import { HomeyData, KindHue } from '@homey-dash/tiles';
 import { byName, findNode, matchesWords, searchWords } from './tree-utils';
 
 /** Something a tile can target, in the group (zone or flow folder) Homey keeps it in. */
@@ -44,6 +45,22 @@ export function buildTree(groupList: Iterable<TargetGroup>, options: Iterable<Ta
   }
   for (const option of options) ((option.groupId && nodes.get(option.groupId)) || root).options.push(option);
   return prune(root) ?? root;
+}
+
+/** A Homey's flows, in its flow folders: what a flow tile or a voice trigger picks from. */
+export function flowTree(homey: HomeyData | undefined): TargetNode {
+  if (!homey) return buildTree([], []);
+  return buildTree(
+    homey.flowFolders.values(),
+    [...homey.flows.values()].map((f) => ({
+      id: f.id,
+      label: f.name,
+      type: [f.advanced ? 'Advanced flow' : 'Flow', f.enabled ? '' : 'disabled'].filter(Boolean).join(' · '),
+      icon: LucideWorkflow,
+      hue: 'flow' as const,
+      groupId: f.folderId,
+    })),
+  );
 }
 
 /**

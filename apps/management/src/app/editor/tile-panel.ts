@@ -21,8 +21,8 @@ import { PhotoSetField } from './photo-set-field';
 import { PlexTargetField } from './plex-target-field';
 import { SizePicker } from './size-picker';
 import { TargetPicker } from './target-picker';
-import { allOptions, buildTree, TargetNode } from './target-tree';
-import { LucideChartLine, LucideSparkles, LucideWorkflow, ReorderButtons, moved, removedAt } from '@homey-dash/design-system';
+import { allOptions, buildTree, flowTree, TargetNode } from './target-tree';
+import { LucideChartLine, LucideSparkles, ReorderButtons, moved, removedAt } from '@homey-dash/design-system';
 import { TranslatePipe } from '@homey-dash/i18n';
 
 /**
@@ -191,17 +191,7 @@ export class TilePanel {
             })),
         );
       case 'flow':
-        return buildTree(
-          homey.flowFolders.values(),
-          [...homey.flows.values()].map((f) => ({
-            id: f.id,
-            label: f.name,
-            type: [f.advanced ? 'Advanced flow' : 'Flow', f.enabled ? '' : 'disabled'].filter(Boolean).join(' · '),
-            icon: LucideWorkflow,
-            hue: 'flow' as const,
-            groupId: f.folderId,
-          })),
-        );
+        return flowTree(homey);
       case 'mood':
         return buildTree(
           zones,
