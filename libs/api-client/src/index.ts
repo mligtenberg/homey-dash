@@ -14,3 +14,4 @@ export * from './lib/timers';
 export * from './lib/sounds';
 export * from './lib/realtime';
 export * from './lib/problems';
+export * from './lib/voice-triggers';

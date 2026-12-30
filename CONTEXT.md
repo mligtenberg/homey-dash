@@ -157,6 +157,10 @@ A tile that starts one Homey flow when pressed.
 **Mood tile**:
 A tile that activates one Homey mood when pressed.
 
+**Voice trigger**:
+One or more sentences, set in **Management**, that start one Homey flow when said to a display. A language model in the voice service decides which sentence was meant, so one said a little differently ("ik ben thuisgekomen" for "ik ben thuis") still starts it, but not one that denies it ("ik ben niet thuis"). The built-in voice commands (lights, warmer or colder, timers) come first; a sentence is only matched to a trigger when none of them is recognised. A sentence belongs to one trigger only.
+_Avoid_: Voice command, shortcut, phrase
+
 **Photo tile**:
 A tile that shows the photos of one photo set, one at a time in shuffled order, fading to the next at a chosen interval.
 _Avoid_: Photo frame, slideshow tile, gallery tile

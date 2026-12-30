@@ -122,6 +122,7 @@ class Matcher:
     def __init__(self, catalog: dict):
         self.devices = catalog["devices"]
         self.zones = catalog["zones"]
+        self.triggers = catalog.get("triggers", [])  # voice triggers for flows, see flows.py
 
     # -- action -----------------------------------------------------------------------------
     def intent(self, text: str) -> tuple[str | None, object, str | None]:

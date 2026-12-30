@@ -41,6 +41,7 @@ builder.Services.AddNews(builder.Configuration);
 builder.Services.AddRules();
 builder.Services.AddSingleton<TargetCatalog>();
 builder.Services.AddSingleton<HomeyDash.Api.Voice.VoiceLog>();
+builder.Services.AddSingleton<HomeyDash.Api.Voice.VoiceCatalogNudge>();
 builder.Services.AddRealtime();
 builder.Services.AddMcpServer()
     .WithHttpTransport(options => options.Stateless = true)
@@ -143,6 +144,7 @@ api.MapPresetBackgrounds();
 api.MapDisplays();
 api.MapRules();
 api.MapVoice();
+api.MapVoiceTriggers();
 api.MapSounds();
 app.MapHub<RealtimeHub>(RealtimeHub.Path);
 app.MapMcp(ManagementTools.Path);

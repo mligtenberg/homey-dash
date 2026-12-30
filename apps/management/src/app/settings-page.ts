@@ -4,7 +4,7 @@ import { TranslatePipe } from '@homey-dash/i18n';
 import { PageHeader } from './page-header';
 import { PageTab, PageTabs } from './page-tabs';
 
-/** Settings: the accounts HomeyDash talks to, the speech model that hears spoken commands, and the language Management speaks, one tab each. */
+/** Settings: the accounts HomeyDash talks to, the speech model that hears spoken commands, the sentences that start flows, and the language Management speaks, one tab each. */
 @Component({
   selector: 'hd-settings-page',
   imports: [PageHeader, PageTabs, RouterOutlet, TranslatePipe],
@@ -27,6 +27,7 @@ export class SettingsPage {
     { path: 'accounts', label: 'Accounts', hint: 'Homey, Immich, Plex, Jellyfin, TomTom, AirPlay' },
     { path: 'sounds', label: 'Sounds', hint: 'Your own timer sounds' },
     { path: 'speech', label: 'Speech recognition', hint: 'The model, and what was heard' },
+    { path: 'voice-triggers', label: 'Voice triggers', hint: 'Sentences that start a flow' },
     { path: 'language', label: 'Language', hint: 'For Management' },
   ];
 }

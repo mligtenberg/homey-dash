@@ -7,6 +7,7 @@ using HomeyDash.Api.Photos;
 using HomeyDash.Api.Plex;
 using HomeyDash.Api.Timers;
 using HomeyDash.Api.Traffic;
+using HomeyDash.Api.Voice;
 using Microsoft.EntityFrameworkCore;
 
 namespace HomeyDash.Api.Data;
@@ -24,6 +25,7 @@ public class HomeyDashDbContext(DbContextOptions<HomeyDashDbContext> options) : 
     public DbSet<PhotoSet> PhotoSets => Set<PhotoSet>();
     public DbSet<SharedTimer> Timers => Set<SharedTimer>();
     public DbSet<CustomSound> CustomSounds => Set<CustomSound>();
+    public DbSet<VoiceTrigger> VoiceTriggers => Set<VoiceTrigger>();
 
     protected override void OnModelCreating(ModelBuilder model)
     {
@@ -91,6 +93,16 @@ public class HomeyDashDbContext(DbContextOptions<HomeyDashDbContext> options) : 
 
         model.Entity<SharedTimer>(timer => timer.Property(t => t.Name).HasMaxLength(SharedTimer.MaxNameLength));
         model.Entity<CustomSound>(sound => sound.Property(s => s.Name).HasMaxLength(CustomSound.MaxNameLength));
+        model.Entity<VoiceTrigger>(trigger =>
+        {
+            trigger.Property(t => t.FlowId).HasMaxLength(200);
+            // Replaced as a whole when Management saves the trigger.
+            trigger.Property(t => t.Phrases).HasConversion(
+                phrases => JsonSerializer.Serialize(phrases, Dashboard.Json),
+                json => string.IsNullOrEmpty(json) ? new List<string>() : JsonSerializer.Deserialize<List<string>>(json, Dashboard.Json)!,
+                new Microsoft.EntityFrameworkCore.ChangeTracking.ValueComparer<List<string>>(
+                    (a, b) => ReferenceEquals(a, b), phrases => phrases.Count, phrases => phrases));
+        });
 
         model.Entity<PhotoSet>(set =>
         {

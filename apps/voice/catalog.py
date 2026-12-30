@@ -2,8 +2,9 @@
 
 The API's /api/homey/devices already knows every device's room (zoneName), class (light, thermostat, ...) and
 capabilities, so there is no second list to keep in step. The result has the shape the matcher wants:
-    {"zones": [...], "devices": [{"id", "name", "zone", "kind", "caps"}]}
-Only lights and thermostats are kept: those are the only things voice exposes.
+    {"zones": [...], "devices": [{"id", "name", "zone", "kind", "caps"}], "triggers": [{"id", "name", "phrases"}]}
+Only lights and thermostats are kept: those are the only things voice exposes. The triggers are the sentences set in
+Management that start a flow (/api/voice/triggers, see flows.py).
 """
 from __future__ import annotations
 
@@ -41,6 +42,19 @@ class CatalogSource:
         self._catalog: dict | None = None
         self._at = 0.0
 
+    def invalidate(self) -> None:
+        """Ask HomeyDash again on the next command: it says so when the voice triggers changed."""
+        self._at = 0.0
+
+    def _triggers(self) -> list[dict]:
+        """The voice triggers; the ones known before when HomeyDash can't say (an older one has none)."""
+        try:
+            with urllib.request.urlopen(f"{self.api_url}/api/voice/triggers", timeout=5) as r:
+                return [{"id": t["id"], "name": t.get("flowName"), "phrases": t["phrases"]} for t in json.load(r)]
+        except Exception as e:
+            log.warning("voice triggers from %s failed: %s", self.api_url, e)
+            return (self._catalog or {}).get("triggers", [])
+
     def get(self) -> dict:
         """Current catalog; refreshed from the API at most every `ttl` seconds, the last good one kept if it fails.
         There is no stand-in: commands go to real devices, so without HomeyDash there is nothing to match against."""
@@ -48,8 +62,11 @@ class CatalogSource:
             self._at = time.time()  # also after a failure, so a down API is not retried on every request
             try:
                 with urllib.request.urlopen(f"{self.api_url}/api/homey/devices", timeout=5) as r:
-                    self._catalog = from_devices(json.load(r))
-                log.info("catalog from %s: %d rooms, %d devices", self.api_url, len(self._catalog["zones"]), len(self._catalog["devices"]))
+                    catalog = from_devices(json.load(r))
+                catalog["triggers"] = self._triggers()
+                self._catalog = catalog
+                log.info("catalog from %s: %d rooms, %d devices, %d voice triggers", self.api_url, len(catalog["zones"]),
+                         len(catalog["devices"]), len(catalog["triggers"]))
             except Exception as e:
                 log.warning("catalog from %s failed: %s", self.api_url, e)
         if self._catalog is None:

@@ -1125,4 +1125,18 @@ export const NL: Record<string, string> = {
   'Jellyfin recently added tile': 'Jellyfin-recent-toegevoegd-tegel',
   'Jellyfin library tile': 'Jellyfin-bibliotheektegel',
   'Homey, Immich, Plex, Jellyfin, TomTom, AirPlay': 'Homey, Immich, Plex, Jellyfin, TomTom, AirPlay',
+  'Voice triggers': 'Spraaktriggers',
+  'Sentences that start a flow': 'Zinnen die een flow starten',
+  'Say one of these sentences to a screen and its flow starts. A language model works out which sentence was meant, so "ik ben thuisgekomen" still starts the flow for "ik ben thuis". The commands for lights, warmth and timers come first.':
+    'Zeg een van deze zinnen tegen een scherm en de flow start. Een taalmodel bepaalt welke zin bedoeld is, dus "ik ben thuisgekomen" start ook de flow van "ik ben thuis". De commando\'s voor lichten, warmte en timers gaan voor.',
+  'Sentences, one per line': 'Zinnen, één per regel',
+  'New voice trigger': 'Nieuwe spraaktrigger',
+  'Could not save that voice trigger.': 'Die spraaktrigger kon niet worden opgeslagen.',
+  'Could not add that voice trigger.': 'Die spraaktrigger kon niet worden toegevoegd.',
+  'Could not delete that voice trigger.': 'Die spraaktrigger kon niet worden verwijderd.',
+  'Delete this voice trigger? Its flow stays in Homey.': 'Deze spraaktrigger verwijderen? De flow blijft in Homey.',
+  'Pick a flow.': 'Kies een flow.',
+  'Add a sentence to say.': 'Voeg een zin toe om te zeggen.',
+  'That is enough voice triggers.': 'Dat zijn genoeg spraaktriggers.',
+  'Flow started': 'Flow gestart',
 };

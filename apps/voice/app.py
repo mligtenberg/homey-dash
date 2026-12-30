@@ -80,11 +80,14 @@ def prompt(wake_words: str = WAKE) -> str:
     its own way. No number in it may sound like the start of another: with "vijftig procent" in here, "een timer van
     vijf seconden" came out as "voor vijftig seconden"."""
     try:
-        zones = source.get()["zones"]
+        catalog = source.get()
     except CatalogUnavailable:
-        zones = []
+        catalog = {"zones": []}
+    zones = catalog["zones"]
+    phrases = [p for t in catalog.get("triggers", []) for p in t["phrases"]]  # the voice triggers, as they are said
     return (wake_words.split(",")[0].strip().title() + ", zet de lichten aan. Commando's voor het huis: "
             + ", ".join(sorted(set(zones)))
+            + "".join(f". {p[:1].upper()}{p[1:]}" for p in phrases)
             + ". Zet de lichten in de woonkamer aan. Doe het licht uit. Dim de lichten naar dertig procent."
               " Maak het warmer. Het licht is te koud."
               " Zet een timer voor vijf seconden. Zet een timer voor tien minuten. Stop de timer.")
@@ -198,6 +201,12 @@ def get_catalog():
         return source.get()
     except CatalogUnavailable:
         raise HTTPException(503, "HomeyDash is not reachable")
+
+
+@app.post("/api/catalog/refresh", status_code=204)
+def refresh_catalog():
+    """HomeyDash says the voice triggers changed: look again before the next command rather than within a minute."""
+    source.invalidate()
 
 
 @app.post("/api/text")

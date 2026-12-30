@@ -14,6 +14,7 @@ import os
 import re
 import time
 
+import flows
 import timer
 
 from dutch import canon
@@ -161,7 +162,8 @@ def plausible(action: str, tokens: list[str]) -> bool:
 def _run_model(model, matcher: Matcher, text: str, zone: str | None) -> Result:
     t = time.time()
     try:
-        call = model.extract(canon(text))
+        with flows.lock:
+            call = model.extract(canon(text))
         if call is None:
             return Result(False, text, "model deed geen functieaanroep")
         action, value = _to_intent(*call, norm(text).split())
@@ -182,11 +184,14 @@ ENGINES = {
 
 
 def run(engine: str, matcher: Matcher, text: str, zone: str | None = None) -> tuple[Result, str]:
-    """Returns (result, engine actually used). The room is always filled in, also when the command failed."""
+    """Returns (result, engine actually used). The room is always filled in, also when the command failed.
+    The built-in commands come first: only a sentence in which none of them is recognised can start a flow."""
     if (t := timer.parse(text)) is not None:  # a timer is not about any room or device, so no engine is asked
         seconds, name, reason = t
         return Result(reason is None, text, reason, action="timer", value={"seconds": seconds, "name": name}), "rules"
     r, used = _run(engine, matcher, text, zone)
+    if r.action is None and (f := flows.match(text, matcher.triggers)) is not None:
+        return f, "needle"
     r.zones = r.zones or matcher.rooms(text) or ([matcher.zone(zone)] if zone else [])
     return r, used
 

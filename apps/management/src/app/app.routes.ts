@@ -49,6 +49,7 @@ export const appRoutes: Route[] = [
           { path: 'accounts', loadComponent: () => import('./accounts-page').then((m) => m.AccountsPage) },
           { path: 'sounds', loadComponent: () => import('./sounds-panel').then((m) => m.SoundsPanel) },
           { path: 'speech', loadComponent: () => import('./speech-panel').then((m) => m.SpeechPanel) },
+          { path: 'voice-triggers', loadComponent: () => import('./voice-triggers-panel').then((m) => m.VoiceTriggersPanel) },
           { path: 'language', loadComponent: () => import('./language-page').then((m) => m.LanguagePage) },
         ],
       },

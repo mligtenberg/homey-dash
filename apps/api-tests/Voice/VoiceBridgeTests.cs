@@ -55,7 +55,7 @@ public sealed class VoiceApiFactory(string voiceAddress) : ApiFactory
 
 public class VoiceBridgeTests
 {
-    private static async Task<List<JsonElement>> SpeakAsync(VoiceApiFactory api, Guid screen)
+    internal static async Task<List<JsonElement>> SpeakAsync(VoiceApiFactory api, Guid screen)
     {
         using var socket = await api.Server.CreateWebSocketClient().ConnectAsync(new Uri($"ws://localhost/api/voice/listen?screen={screen}"), default);
         await socket.SendAsync(Encoding.UTF8.GetBytes("""{"type":"arm"}"""), WebSocketMessageType.Text, true, default);

@@ -186,7 +186,8 @@ export async function openMicrophone(onBlock: (samples: Float32Array) => void, f
 export interface VoiceResult {
   ok: boolean;
   action: string | null;
-  value: number | { seconds: number; name: string | null } | null;
+  /** A dim level, a timer, or the voice trigger that started a flow (its flow's name, once HomeyDash started it). */
+  value: number | { seconds: number; name: string | null } | { trigger: string; name: string | null; phrase: string } | null;
   zones: string[];
   reason: string | null;
   command_text?: string;
@@ -228,7 +229,12 @@ export function nextPhase(phase: VoicePhase, event: VoiceEvent): VoicePhase {
 
 /** The timer a result asks for, when it asks for one. */
 export function timerOf(result: VoiceResult): { seconds: number; name: string | null } | null {
-  return result.action === 'timer' && typeof result.value === 'object' && result.value ? result.value : null;
+  return result.action === 'timer' && typeof result.value === 'object' && result.value && 'seconds' in result.value ? result.value : null;
+}
+
+/** The name of the flow a voice trigger started, when Homey has one. */
+function flowOf(result: VoiceResult): string | null {
+  return result.action === 'flow' && typeof result.value === 'object' && result.value && 'trigger' in result.value ? result.value.name : null;
 }
 
 /** The short sentence for what was understood, in the screen's language. */
@@ -242,6 +248,7 @@ export function understood(result: VoiceResult): string {
     case 'lights_cooler': return t('Lights cooler');
     case 'warmer': return t('Warmer');
     case 'colder': return t('Colder');
+    case 'flow': return flowOf(result) ?? t('Flow started');
     default: return t("That didn't work");
   }
 }

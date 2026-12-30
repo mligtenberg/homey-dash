@@ -9,7 +9,8 @@ using Microsoft.AspNetCore.SignalR;
 namespace HomeyDash.Api.Voice;
 
 /// <summary>
-/// Carries out what the voice service made of a command: the changes in Homey, or the timer. The service only hears
+/// Carries out what the voice service made of a command: the changes in Homey, the timer, or the flow of a
+/// <see cref="VoiceTrigger"/>. The service only hears
 /// and understands; nothing happens in the home until this runs. It answers the result with how it went. A timer
 /// rings with <paramref name="timerSound"/>, the one set on the display it was asked for.
 /// </summary>
@@ -25,7 +26,9 @@ public sealed class VoiceExecutor(Homeys homeys, HomeyDashDbContext db, Realtime
         steps ??= [];
         try
         {
-            if (result["action"]?.GetValue<string>() == "timer") await SetTimerAsync(result["value"], steps, ct);
+            var action = result["action"]?.GetValue<string>();
+            if (action == "timer") await SetTimerAsync(result["value"], steps, ct);
+            else if (action == "flow") return await StartFlowAsync(result, steps, ct);
             else if (Commands(result) is { Count: > 0 } commands) return await ChangeAsync(result, commands, steps, ct);
         }
         catch (Exception e) when (e is HomeyNotFoundException or HomeyUnavailableException or ArgumentException or HttpRequestException or HubException)
@@ -43,6 +46,28 @@ public sealed class VoiceExecutor(Homeys homeys, HomeyDashDbContext db, Realtime
         await TimerEndpoints.SaveAsync(db, new TimerView(Guid.NewGuid(), seconds, end, null, name, timerSound ?? TimerView.DefaultSound), ct);
         await notifier.TimersChangedAsync(db, ct);
         steps.Add(new VoiceStep(null, name, "timer", seconds, true));
+    }
+
+    // The service names the trigger, not the flow: only a flow someone set up a trigger for can be started by voice.
+    private async Task<JsonNode> StartFlowAsync(JsonNode result, List<VoiceStep> steps, CancellationToken ct)
+    {
+        var value = result["value"] as JsonObject;
+        if (!Guid.TryParse(value?["trigger"]?.GetValue<string>(), out var id) || await db.VoiceTriggers.FindAsync([id], ct) is not { } trigger)
+            return Refused(result, "That voice trigger is gone", null);
+        var homey = homeys.Require(trigger.AccountId);
+        var name = homey.State.FindFlow(trigger.FlowId)?.Name;
+        value!["name"] = name;
+        try
+        {
+            await homey.TriggerFlowAsync(trigger.FlowId, ct);
+        }
+        catch (Exception e) when (e is HomeyNotFoundException or HomeyUnavailableException or HttpRequestException)
+        {
+            steps.Add(new VoiceStep(trigger.FlowId, name, "flow", value["phrase"]?.GetValue<string>(), false, e.Message));
+            return Refused(result, "Homey did not do it", e.Message);
+        }
+        steps.Add(new VoiceStep(trigger.FlowId, name, "flow", value["phrase"]?.GetValue<string>(), true));
+        return result;
     }
 
     private async Task<JsonNode> ChangeAsync(JsonNode result, List<VoiceCommand> commands, List<VoiceStep> steps, CancellationToken ct)
