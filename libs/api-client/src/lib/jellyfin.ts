@@ -27,9 +27,9 @@ export function jellyfinAudioUrl(accountId: number, itemId: string, theme = fals
   return `/api/jellyfin/audio?account=${accountId}&item=${encodeURIComponent(itemId)}${theme ? '&theme=true' : ''}`;
 }
 
-/** A movie or episode as an mp4 a browser plays, made by a Jellyfin account's server through HomeyDash. */
+/** The playlist of a movie or episode as an HLS stream, made by a Jellyfin account's server through HomeyDash. */
 export function jellyfinVideoUrl(accountId: number, itemId: string) {
-  return `/api/jellyfin/video?account=${accountId}&item=${encodeURIComponent(itemId)}`;
+  return `/api/jellyfin/video/${accountId}/${encodeURIComponent(itemId)}/master.m3u8`;
 }
 
 /** A Jellyfin account: a server's address and an API key, used as the server's first administrator. The key never leaves HomeyDash. */

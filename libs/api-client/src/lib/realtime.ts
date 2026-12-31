@@ -316,6 +316,16 @@ export class Realtime {
     return this.hub.invoke<void>('PlayAlbumOnAirPlay', accountId, albumId, trackId, deviceId);
   }
 
+  /** As `playOnAirPlay`, for a Jellyfin account. */
+  playJellyfinOnAirPlay(accountId: number, itemId: string, deviceId: string) {
+    return this.hub.invoke<void>('PlayJellyfinOnAirPlay', accountId, itemId, deviceId);
+  }
+
+  /** As `playAlbumOnAirPlay`, for a Jellyfin account. */
+  playJellyfinAlbumOnAirPlay(accountId: number, albumId: string, trackId: string | null, deviceId: string) {
+    return this.hub.invoke<void>('PlayJellyfinAlbumOnAirPlay', accountId, albumId, trackId, deviceId);
+  }
+
   /** Plays a video (`kind` video, `id` its NOS id) or a livestream that is on (`live`) of NOS on an AirPlay receiver; fails with the reason. */
   playNewsOnAirPlay(kind: 'video' | 'live', id: string, deviceId: string) {
     return this.hub.invoke<void>('PlayNewsOnAirPlay', kind, id, deviceId);

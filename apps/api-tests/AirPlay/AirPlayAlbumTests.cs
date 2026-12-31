@@ -68,6 +68,34 @@ public sealed class AirPlayAlbumTests(ClockApiFactory factory) : IClassFixture<C
     }
 
     [Fact]
+    public async Task AJellyfinSeason_PlaysOn_FromTheJellyfinServer_AndTellsJellyfinWhatWasWatched()
+    {
+        var hub = await ConnectAsync();
+        var fake = factory.Services.GetRequiredService<FakeAirPlay>();
+        var now = factory.Services.GetRequiredService<AirPlayNow>();
+        var jellyfin = (HomeyDash.Api.Jellyfin.FakeJellyfin)factory.Services.GetRequiredService<HomeyDash.Api.Jellyfin.IJellyfin>();
+        var episodes = (await hub.InvokeAsync<JsonElement>("JellyfinChildren", 1, "510")).EnumerateArray().Select(e => e.GetProperty("id").GetString()!).ToList();
+
+        await hub.InvokeAsync("PlayJellyfinAlbumOnAirPlay", 1, "510", episodes[0], FakeAirPlay.LivingRoomTv);
+
+        Assert.StartsWith($"http://fake-jellyfin:8096/Videos/{episodes[0]}/master.m3u8?", fake.Playing[FakeAirPlay.LivingRoomTv]);
+        Assert.Contains("ApiKey=fake-key", fake.Playing[FakeAirPlay.LivingRoomTv]);
+        var playing = now.Find(FakeAirPlay.LivingRoomTv)!;
+        Assert.Equal("jellyfin", playing.Source);
+        // Its tracks are not to choose from.
+        await Assert.ThrowsAsync<HubException>(() => hub.InvokeAsync("ChangeAirPlayTracks", FakeAirPlay.LivingRoomTv, "1", null));
+
+        factory.Clock.Advance(TimeSpan.FromMilliseconds(playing.DurationMs));
+        fake.EndOnReceiver(FakeAirPlay.LivingRoomTv);
+        await Eventually(() => fake.Playing.TryGetValue(FakeAirPlay.LivingRoomTv, out var url) && url.Contains($"/Videos/{episodes[1]}/"));
+        Assert.Contains((episodes[0], "stopped", playing.DurationMs), jellyfin.Reports);
+
+        await hub.InvokeAsync("PlayJellyfinOnAirPlay", 1, "101", FakeAirPlay.LivingRoomTv);
+        Assert.Null(now.Queue(FakeAirPlay.LivingRoomTv));
+        await hub.InvokeAsync("StopAirPlay", FakeAirPlay.LivingRoomTv);
+    }
+
+    [Fact]
     public async Task ASeason_PlaysEpisodeAfterEpisode_FromTheOneChosen_AndEndsAfterTheLast()
     {
         var hub = await ConnectAsync();

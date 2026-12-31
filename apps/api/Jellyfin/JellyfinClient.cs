@@ -158,10 +158,10 @@ public sealed class JellyfinClient(IHttpClientFactory httpFactory, TimeProvider 
         return await StreamAsync(server, $"/Audio/{Uri.EscapeDataString(id)}/stream?static=true", range, "audio/mpeg", ct);
     }
 
-    public Task<PlexAudio?> VideoAsync(JellyfinConnection server, string itemId, CancellationToken ct) =>
-        // Made by the server as an mp4 a browser plays: H.264 and stereo AAC.
-        StreamAsync(server, $"/Videos/{Uri.EscapeDataString(itemId)}/stream.mp4?mediaSourceId={Uri.EscapeDataString(itemId)}"
-            + "&videoCodec=h264&audioCodec=aac&maxAudioChannels=2&deviceId=homeydash", null, "video/mp4", ct);
+    public Task<PlexAudio?> HlsAsync(JellyfinConnection server, string itemId, string file, string query, CancellationToken ct) =>
+        // The key goes in the header, so the playlists don't repeat it to a screen.
+        StreamAsync(server, file == JellyfinStream.Playlist ? JellyfinStream.PlaylistPath(itemId) : $"/Videos/{Uri.EscapeDataString(itemId)}/{file}{query}",
+            null, file.EndsWith(".m3u8") ? "application/vnd.apple.mpegurl" : file.EndsWith(".ts") ? "video/mp2t" : "video/mp4", ct);
 
     public async Task ReportAsync(JellyfinConnection server, string itemId, string state, long timeMs, long durationMs, CancellationToken ct)
     {

@@ -311,6 +311,14 @@ export class FakeRealtime implements Partial<Realtime> {
     return this.command('playAlbumOnAirPlay', accountId, albumId, trackId, deviceId);
   }
 
+  playJellyfinOnAirPlay(accountId: number, itemId: string, deviceId: string) {
+    return this.command('playJellyfinOnAirPlay', accountId, itemId, deviceId);
+  }
+
+  playJellyfinAlbumOnAirPlay(accountId: number, albumId: string, trackId: string | null, deviceId: string) {
+    return this.command('playJellyfinAlbumOnAirPlay', accountId, albumId, trackId, deviceId);
+  }
+
   playNewsOnAirPlay(kind: 'video' | 'live', id: string, deviceId: string) {
     return this.command('playNewsOnAirPlay', kind, id, deviceId);
   }

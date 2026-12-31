@@ -71,7 +71,8 @@ found and pairs one that asks for a PIN; pairings are kept in `airplay-credentia
 
 Jellyfin tiles work like the Plex ones, in Jellyfin's purple and blue. In Jellyfin's dashboard, make an API key under
 **API Keys**; then in Management → Accounts, add Jellyfin with the server's address and that key. HomeyDash acts as the
-server's first administrator. Jellyfin tiles have no AirPlay or profile choice (see
+server's first administrator. Covers play on an Apple TV too, as long as it can reach that address;
+there is no profile choice (see
 [ADR-0017](docs/adr/0017-jellyfin-tiles-share-the-plex-tiles.md)).
 
 `Jellyfin:Fake=true` runs against a fake Jellyfin with the same films, series and music as the fake Plex

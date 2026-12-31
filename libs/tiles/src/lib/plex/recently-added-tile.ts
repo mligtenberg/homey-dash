@@ -1,4 +1,5 @@
 import { AirPlayReceivers } from '../core/airplay-cast';
+import { VideoSource } from '../core/hls';
 import { Segmented } from '../core/segmented';
 import { reason } from './hub-reason';
 import { PlexAirPlayControls } from './plex-airplay-controls';
@@ -113,7 +114,7 @@ export const PLEX_BROWSER_TEMPLATE = `    @if (shown().length) {
         <div class="hd-plex-recent__player" role="dialog" [attr.aria-label]="v.title">
           <video
             class="hd-plex-recent__video"
-            [src]="videoUrl(v)"
+            [hdVideoSrc]="videoUrl(v)"
             autoplay
             controls
             playsinline
@@ -122,6 +123,7 @@ export const PLEX_BROWSER_TEMPLATE = `    @if (shown().length) {
             (timeupdate)="onVideoTime(v, $any($event.target).currentTime)"
             (ended)="videoEnded(v)"
             (error)="videoFailed(v)"
+            (streamFailed)="videoFailed(v)"
           ></video>
           <div class="hd-plex-recent__player-bar">
             <strong>{{ v.title }}</strong>
@@ -268,12 +270,10 @@ export const PLEX_BROWSER_TEMPLATE = `    @if (shown().length) {
                 @let c = castFor(item);
                 @switch (c.step) {
                   @case ('idle') {
-                    @if (source.airPlay) {
-                      <button type="button" class="hd-plex-recent__play" (click)="findReceivers(item)">
-                        <svg [lucideIcon]="airPlayIcon" />{{ item.kind === 'album' ? 'Play album on AirPlay' : 'Play on AirPlay' }}
-                      </button>
-                    }
-                    <button type="button" [class]="source.airPlay ? 'hd-plex-recent__receiver' : 'hd-plex-recent__play'" (click)="playHere(item)">
+                    <button type="button" class="hd-plex-recent__play" (click)="findReceivers(item)">
+                      <svg [lucideIcon]="airPlayIcon" />{{ item.kind === 'album' ? 'Play album on AirPlay' : 'Play on AirPlay' }}
+                    </button>
+                    <button type="button" class="hd-plex-recent__receiver" (click)="playHere(item)">
                       <svg [lucideIcon]="item.kind === 'movie' || item.kind === 'episode' ? tvIcon : speakerIcon" />{{ item.kind === 'album' ? 'Play album here' : 'Play here' }}
                     </button>
                   }
@@ -430,7 +430,7 @@ export const PLEX_BROWSER_TEMPLATE = `    @if (shown().length) {
  */
 @Component({
   selector: 'hd-plex-recent-tile',
-  imports: [TileDetails, LucideDynamicIcon, AirPlayReceivers, PlexAirPlayControls, PlexProfilePicker, Segmented, TranslatePipe],
+  imports: [TileDetails, LucideDynamicIcon, AirPlayReceivers, PlexAirPlayControls, PlexProfilePicker, Segmented, TranslatePipe, VideoSource],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { ...TILE_FACE_HOST, class: 'hd-tile hd-plex-recent', '[class.has-art]': 'shown().length > 0', '[class.hd-jellyfin]': "source.prefix === 'jellyfin'" },
   template: PLEX_BROWSER_TEMPLATE,
@@ -501,7 +501,7 @@ export class RecentlyAddedTile extends PlexTileView {
 
   /** What plays on AirPlay now for this account, wherever it was started: its controls stay on show. */
   protected readonly casting = computed(() =>
-    this.source.airPlay ? this.airPlay.playing().filter((p) => p.source !== 'nos' && p.accountId === this.accountId()) : []);
+    this.airPlay.playing().filter((p) => (p.source ?? 'plex') === this.source.prefix && p.accountId === this.accountId()));
   protected readonly allPaused = computed(() => this.casting().every((p) => p.paused));
   /** Receivers whose stream is being started over with another track. */
 
@@ -825,8 +825,8 @@ export class RecentlyAddedTile extends PlexTileView {
       const trail = this.trail();
       const parent = item.kind === 'track' || item.kind === 'episode' ? trail[trail.length - 2] : undefined;
       if ((item.kind === 'track' && parent?.kind === 'album') || (item.kind === 'episode' && parent?.kind === 'season'))
-        await this.realtime.playAlbumOnAirPlay(account, parent.id, item.id, device.id);
-      else await this.realtime.playOnAirPlay(account, item.id, device.id);
+        await this.source.playAlbumOnAirPlay(account, parent.id, item.id, device.id);
+      else await this.source.playOnAirPlay(account, item.id, device.id);
       // From here the playing shows from AirPlayData, on this screen and every other.
       this.cast.set(IDLE);
     } catch (error) {

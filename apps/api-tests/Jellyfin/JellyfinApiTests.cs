@@ -107,6 +107,32 @@ public sealed class JellyfinApiTests(ApiFactory factory) : IClassFixture<ApiFact
         Assert.Equal(HttpStatusCode.NotFound, elsewhere.StatusCode);
     }
 
+    // Safari and iPads play HLS, and not an mp4 that can't be asked for in ranges.
+    [Fact]
+    public async Task AFilm_IsAnHlsStream_WhosePlaylistsNameFilesThatAreThere()
+    {
+        var url = "/api/jellyfin/video/1/101/master.m3u8";
+        HttpResponseMessage part;
+        while (true)
+        {
+            part = await _client.GetAsync(url);
+            Assert.Equal(HttpStatusCode.OK, part.StatusCode);
+            if (part.Content.Headers.ContentType!.MediaType != "application/vnd.apple.mpegurl") break;
+            var next = (await part.Content.ReadAsStringAsync()).Split('\n').First(l => l.Length > 0 && !l.StartsWith('#'));
+            url = new Uri(new Uri(_client.BaseAddress!, url), next).PathAndQuery;
+        }
+
+        Assert.Equal("/api/jellyfin/video/1/101/hls1/main/0.ts", url);
+        Assert.Equal("video/mp2t", part.Content.Headers.ContentType!.MediaType);
+    }
+
+    [Theory]
+    [InlineData("1/101/stream.mp4")]
+    [InlineData("1/101/hls1/main/..%2F..%2F..%2FSystem%2FInfo")]
+    [InlineData("1/999999/master.m3u8")]
+    public async Task AStream_OnlyServesItsOwnFiles(string path) =>
+        Assert.Equal(HttpStatusCode.NotFound, (await _client.GetAsync("/api/jellyfin/video/" + path)).StatusCode);
+
     [Fact]
     public async Task JellyfinTargets_AreKnown_WhileTheirLibraryAndAccountAre()
     {

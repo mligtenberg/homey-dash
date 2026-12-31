@@ -150,6 +150,25 @@ public class JellyfinClientTests
         Assert.Contains("\"played\":true", jellyfin.Bodies[1]);
     }
 
+    [Fact]
+    public async Task AStream_IsAskedForWithABitrate_AndNeverHasTheKeyInItsAddress()
+    {
+        var jellyfin = new ScriptedJellyfin(_ => new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("#EXTM3U") });
+        var client = Client(jellyfin);
+
+        await client.HlsAsync(Server, "dune", JellyfinStream.Playlist, "?videoCodec=other", CancellationToken.None);
+        await client.HlsAsync(Server, "dune", "hls1/main/0.ts", "?playSessionId=s", CancellationToken.None);
+
+        var (playlist, segment) = (jellyfin.Requests[0], jellyfin.Requests[1]);
+        Assert.Equal("/Videos/dune/master.m3u8", playlist.RequestUri!.AbsolutePath);
+        // Without a bitrate Jellyfin makes a picture of 416 by 234.
+        Assert.Contains("videoBitRate=12000000", playlist.RequestUri.Query);
+        Assert.Contains("videoCodec=h264", playlist.RequestUri.Query);
+        Assert.Equal("/Videos/dune/hls1/main/0.ts?playSessionId=s", segment.RequestUri!.PathAndQuery);
+        Assert.All(jellyfin.Requests, r => Assert.DoesNotContain("api-key", r.RequestUri!.Query));
+        Assert.All(jellyfin.Requests, r => Assert.Contains("Token=\"api-key\"", r.Headers.GetValues("Authorization").Single()));
+    }
+
     [Theory]
     [InlineData("192.168.1.20:8096", "http://192.168.1.20:8096")]
     [InlineData("https://media.example.com/jellyfin/", "https://media.example.com/jellyfin")]

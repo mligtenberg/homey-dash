@@ -31,6 +31,7 @@ public static partial class JellyfinEndpoints
             services.AddHttpClient(JellyfinClient.HttpClientName);
             services.AddSingleton<IJellyfin, JellyfinClient>();
         }
+        services.AddSingleton<JellyfinTimeline>();
         services.AddSingleton<JellyfinWatcher>();
         services.AddHostedService(s => s.GetRequiredService<JellyfinWatcher>());
         return services;
@@ -126,17 +127,19 @@ public static partial class JellyfinEndpoints
             }
         });
 
-        // A movie or episode as a video a screen plays, made by the account's server.
-        api.MapGet("/jellyfin/video", async (string? item, int? account, JellyfinAccounts accounts, IJellyfin jellyfin, HttpContext http,
-            CancellationToken ct) =>
+        // A movie or episode as the HLS stream a screen plays, made by the account's server: master.m3u8, and the playlist and segments it
+        // names. They are named relative to it, so they come through here too, and the screen never has the server's address or key.
+        api.MapGet("/jellyfin/video/{account:int}/{item}/{**file}", async (int account, string item, string file, JellyfinAccounts accounts,
+            IJellyfin jellyfin, HttpContext http, CancellationToken ct) =>
         {
-            if (item is null || !ItemId().IsMatch(item)) return Results.NotFound();
-            if (accounts.For(account) is not { } found) return NotSetUp();
+            if (!ItemId().IsMatch(item) || !JellyfinStream.IsFile(file)) return Results.NotFound();
+            if (accounts.Find(account) is not { } found) return NotSetUp();
             try
             {
-                if (await jellyfin.VideoAsync(found.Connection, item, ct) is not { } video) return Results.NotFound();
-                await WriteAsync(http, video, ct);
-                return Results.Empty;
+                if (await jellyfin.HlsAsync(found.Connection, item, file, http.Request.QueryString.Value ?? "", ct) is not { } part) return Results.NotFound();
+                // A playlist is of one stream the server is making, so it is never kept.
+                http.Response.Headers.CacheControl = "no-store";
+                return Results.Stream(part.Content, part.ContentType);
             }
             catch (JellyfinException e)
             {

@@ -23,6 +23,7 @@ public static class AirPlayEndpoints
         services.AddSingleton(options);
         services.AddSingleton<AirPlayNow>();
         services.AddSingleton<PlexPlayback>();
+        services.AddSingleton<JellyfinPlayback>();
         // The stream check also fetches from Plex, whichever client is in use.
         services.AddHttpClient();
         if (options.Fake)

@@ -11,6 +11,7 @@ import { NowPlayingTile } from './now-playing-tile';
 import { PLEX_TILES } from './plex-tiles';
 import { LivePlexSession, PlexData, plexPosition, plexTime } from './plex-data';
 import { LibraryTile } from './library-tile';
+import { JELLYFIN_SOURCE } from './media-source';
 import { addedOn, RecentlyAddedTile, runtime } from './recently-added-tile';
 
 const session = (change: Partial<PlexSession> = {}): PlexSession => ({
@@ -997,6 +998,54 @@ describe('Plex tiles', () => {
         await render(LibraryTile, 'plex-library:1', 'wide');
 
         expect(realtime.commands.some((c) => c[0] === 'plexLibraryItems')).toBe(false);
+      });
+    });
+
+    describe('from Jellyfin', () => {
+      const open = async () => {
+        prepare();
+        realtime.jellyfinSnapshot = { accounts: [overview()], sessions: [] };
+        TestBed.overrideComponent(RecentlyAddedTile, { add: { providers: [JELLYFIN_SOURCE] } });
+        const tile = await render(RecentlyAddedTile, 'jellyfin-library:all');
+        const press = presser(tile);
+        tile.click();
+        await settle();
+        await press('.hd-plex-recent__card');
+        return { tile, press };
+      };
+
+      it('plays a cover on an Apple TV, and shows only what plays from Jellyfin, without tracks to choose', async () => {
+        const { tile, press } = await open();
+        await press('.hd-plex-recent__play', 'Play on AirPlay');
+        await press('.hd-cast__receiver', 'Living room TV');
+        expect(realtime.commands).toContainEqual(['playJellyfinOnAirPlay', 1, '3', 'tv']);
+
+        // Plex's account 1 is another account than Jellyfin's.
+        realtime.push('AirPlayNow', [playback()]);
+        await settle();
+        expect(tile.querySelector('.hd-plex-recent__now')).toBeNull();
+        realtime.push('AirPlayNow', [playback({ source: 'jellyfin' })]);
+        await settle();
+        expect(tile.querySelector('.hd-plex-recent__now')?.textContent).toContain('Living room TV');
+        expect(realtime.commands.some((c) => c[0] === 'plexTracks')).toBe(false);
+        expect(tile.querySelector('.hd-plex-recent__now select')).toBeNull();
+      });
+
+      it('plays here as an HLS stream', async () => {
+        // The test browser has no MSE, so its own player gets the playlist, as on an iPhone.
+        vi.spyOn(HTMLMediaElement.prototype, 'canPlayType').mockReturnValue('maybe');
+        const { tile, press } = await open();
+        await press('.hd-plex-recent__receiver', 'Play here');
+        await vi.waitFor(() =>
+          expect(tile.querySelector('video.hd-plex-recent__video')?.getAttribute('src')).toBe('/api/jellyfin/video/1/3/master.m3u8'));
+      });
+
+      it('says so when this screen cannot play the stream', async () => {
+        vi.spyOn(HTMLMediaElement.prototype, 'canPlayType').mockReturnValue('');
+        const { tile, press } = await open();
+        await press('.hd-plex-recent__receiver', 'Play here');
+        await vi.waitFor(() => expect(tile.querySelector('.hd-plex-recent__cast-error')?.textContent).toContain('Could not play Movie 3.'));
+        expect(tile.querySelector('.hd-plex-recent__player')).toBeNull();
       });
     });
 

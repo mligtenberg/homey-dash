@@ -44,9 +44,11 @@ public sealed class RealtimeHub(
     JellyfinWatcher jellyfinWatcher,
     IJellyfin jellyfin,
     JellyfinAccounts jellyfinAccounts,
+    JellyfinTimeline jellyfinTimeline,
     IAirPlay airPlay,
     AirPlayNow nowPlaying,
     PlexPlayback playback,
+    JellyfinPlayback jellyfinPlayback,
     NosPlayback nosPlayback,
     AirPlayOptions airPlayOptions,
     RuleEngine rules,
@@ -244,15 +246,7 @@ public sealed class RealtimeHub(
     public async Task JellyfinProgress(int accountId, string itemId, string state, long timeMs, long durationMs)
     {
         if (state is not ("playing" or "paused" or "stopped")) throw new HubException("That is not a progress Jellyfin knows.");
-        if (jellyfinAccounts.Find(accountId) is not { } account) return;
-        try
-        {
-            await jellyfin.ReportAsync(account.Connection, itemId, state, Math.Max(0, timeMs), Math.Max(0, durationMs), Context.ConnectionAborted);
-        }
-        catch (JellyfinException)
-        {
-            // Playing goes on.
-        }
+        await jellyfinTimeline.ReportAsync(accountId, itemId, state, timeMs, durationMs, Context.ConnectionAborted);
     }
 
     private async Task<T> AskJellyfinAsync<T>(int accountId, Func<JellyfinConnection, CancellationToken, Task<T>> ask)
@@ -291,6 +285,13 @@ public sealed class RealtimeHub(
     public Task PlayAlbumOnAirPlay(int accountId, string albumId, string? trackId, string deviceId) =>
         playback.PlayAsync(accountId, albumId, deviceId, trackId, null, Context.ConnectionAborted);
 
+    // As PlayOnAirPlay and PlayAlbumOnAirPlay, for a Jellyfin account.
+    public Task PlayJellyfinOnAirPlay(int accountId, string itemId, string deviceId) =>
+        jellyfinPlayback.PlayAsync(accountId, itemId, deviceId, null, null, Context.ConnectionAborted);
+
+    public Task PlayJellyfinAlbumOnAirPlay(int accountId, string albumId, string? trackId, string deviceId) =>
+        jellyfinPlayback.PlayAsync(accountId, albumId, deviceId, trackId, null, Context.ConnectionAborted);
+
     // Plays a video (kind video, id its NOS id) or a livestream that is on (kind live) of NOS on an AirPlay receiver.
     public Task PlayNewsOnAirPlay(string kind, string id, string deviceId) =>
         nosPlayback.PlayAsync(kind, id, deviceId, Context.ConnectionAborted);
@@ -303,6 +304,7 @@ public sealed class RealtimeHub(
     public Task ChangeAirPlayTracks(string deviceId, string? audioStreamId, string? subtitleStreamId)
     {
         var playing = nowPlaying.Find(deviceId) ?? throw new HubException("Nothing is playing on that Apple TV.");
+        if (playing.Source != "plex") throw new HubException("Only what plays from Plex has tracks to choose from.");
         return playback.PlayAsync(playing.AccountId, playing.ItemId, deviceId, null,
             new PlexStreamChoice(audioStreamId, subtitleStreamId, nowPlaying.PositionSeconds(playing)), Context.ConnectionAborted);
     }

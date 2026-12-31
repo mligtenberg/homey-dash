@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, effect, ElementRef, inject, input, output, signal, untracked, viewChild } from '@angular/core';
 import type Hls from 'hls.js';
-import { t } from '@homey-dash/i18n';
+import { attachHls } from '../core/hls';
 
 /** How often a playing stream says it is in use (ms): the screen's detail view closes by itself when nobody touches it. */
 const ACTIVE_EVERY = 5_000;
@@ -51,20 +51,8 @@ export class NewsPlayer {
     this.hls?.destroy();
     this.hls = undefined;
     this.error.set('');
-    // hls.js first: it only picks what the screen can decode. Where it cannot run (iPhone's Safari has no MSE) the screen's own player does.
-    const { default: HlsPlayer } = await import('hls.js');
-    if (HlsPlayer.isSupported()) {
-      const hls = new HlsPlayer();
-      hls.on(HlsPlayer.Events.ERROR, (_, data) => data.fatal && this.error.set(t('The stream cannot be played.')));
-      hls.loadSource(url);
-      hls.attachMedia(video);
-      this.hls = hls;
-    } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-      video.src = url;
-    } else {
-      this.error.set(t('This screen cannot play the stream.'));
-      return;
-    }
+    this.hls = await attachHls(video, url, (message) => this.error.set(message));
+    if (this.error()) return;
     video.play().catch(() => {
       // Blocked until someone presses play; the controls are there.
     });

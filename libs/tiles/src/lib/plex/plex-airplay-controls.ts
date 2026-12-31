@@ -6,7 +6,7 @@ import { reason } from './hub-reason';
 import { TranslatePipe } from '@homey-dash/i18n';
 
 /**
- * What plays on an Apple TV, in the Plex dialog: what it is, and buttons to pause or resume it, stop it and, when the
+ * What plays on an Apple TV, in the Plex or Jellyfin dialog: what it is, and buttons to pause or resume it, stop it and, when the
  * item has more than one, choose its audio and subtitles. The host is the `hd-plex-recent__now` row.
  */
 @Component({
@@ -69,7 +69,7 @@ export class PlexAirPlayControls {
   private readonly loaded = signal<{ key: string; tracks: PlexTracks } | null>(null);
   private loading = '';
 
-  private readonly key = computed(() => `${this.playing().accountId}:${this.playing().itemId}`);
+  private readonly key = computed(() => `${this.playing().source ?? 'plex'}:${this.playing().accountId}:${this.playing().itemId}`);
   protected readonly tracks = computed(() => (this.loaded()?.key === this.key() ? this.loaded()!.tracks : undefined));
   /** The audio track in use: the choice made, else the one Plex plays by default. */
   protected readonly audio = computed(() => {
@@ -80,8 +80,9 @@ export class PlexAirPlayControls {
   constructor() {
     // Each thing that plays gets its tracks, to choose between.
     effect(() => {
-      const { accountId, itemId } = this.playing();
-      untracked(() => void this.loadTracks(accountId, itemId, this.key()));
+      const { accountId, itemId, source } = this.playing();
+      // Only Plex has them to choose from.
+      if ((source ?? 'plex') === 'plex') untracked(() => void this.loadTracks(accountId, itemId, this.key()));
     });
   }
 

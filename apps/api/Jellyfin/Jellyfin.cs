@@ -85,8 +85,9 @@ public interface IJellyfin
     // A track's file, or a show's theme song (theme); range is the request's Range header. Null when there is none.
     Task<PlexAudio?> AudioAsync(JellyfinConnection server, string itemId, bool theme, string? range, CancellationToken ct);
 
-    // A movie or episode as an mp4 the server makes for a browser to play. Null when there is no such item.
-    Task<PlexAudio?> VideoAsync(JellyfinConnection server, string itemId, CancellationToken ct);
+    // One file of a movie's or episode's HLS stream (JellyfinStream): its playlist, which starts a stream, or what that names, with the
+    // query it names it with. Null when there is no such item or file.
+    Task<PlexAudio?> HlsAsync(JellyfinConnection server, string itemId, string file, string query, CancellationToken ct);
 
     // Where this screen's own player is in an item, kept as the user's resume point; a stop near the end marks it watched.
     Task ReportAsync(JellyfinConnection server, string itemId, string state, long timeMs, long durationMs, CancellationToken ct);

@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using HomeyDash.Api.Jellyfin;
 using HomeyDash.Api.Plex;
 using HomeyDash.Api.Realtime;
 using Microsoft.AspNetCore.SignalR;
@@ -18,7 +19,7 @@ public sealed record AirPlayPlayback(
     public string? Detail { get; init; }
     // How long it runs; 0 when the server doesn't say.
     public long DurationMs { get; init; }
-    // Where it comes from: `plex` (AccountId and ItemId say which item) or `nos` (a video or livestream, no account).
+    // Where it comes from: `plex` or `jellyfin` (AccountId and ItemId say which item), or `nos` (a video or livestream, no account).
     public string Source { get; init; } = "plex";
 }
 
@@ -43,12 +44,14 @@ public sealed class AirPlayNow : IDisposable
     private readonly IHubContext<RealtimeHub> _hub;
     private readonly IAirPlay _airPlay;
     private readonly PlexTimeline _timeline;
+    private readonly JellyfinTimeline _jellyfin;
     private readonly TimeProvider _time;
     private readonly ILogger<AirPlayNow> _log;
 
-    public AirPlayNow(IHubContext<RealtimeHub> hub, IAirPlay airPlay, PlexTimeline timeline, TimeProvider time, ILogger<AirPlayNow> log)
+    public AirPlayNow(IHubContext<RealtimeHub> hub, IAirPlay airPlay, PlexTimeline timeline, JellyfinTimeline jellyfin, TimeProvider time, ILogger<AirPlayNow> log)
     {
         _timeline = timeline;
+        _jellyfin = jellyfin;
         _hub = hub;
         _airPlay = airPlay;
         _time = time;
@@ -69,16 +72,25 @@ public sealed class AirPlayNow : IDisposable
         else _queues[deviceId] = queue;
     }
 
-    // Goes on with what follows when a receiver finished what it played; says whether it did. Set by whoever can start things.
-    public Func<string, Task<bool>>? Advance { get; set; }
+    // Goes on with what follows when a receiver finished what it played; says whether it did. By what a playback's
+    // Source says, set by whoever can start things from there.
+    public ConcurrentDictionary<string, Func<string, Task<bool>>> Advance { get; } = new();
 
     // Where it is now, in whole seconds from the start.
     public int PositionSeconds(AirPlayPlayback playback) =>
         (int)(Math.Max(0, playback.OffsetMs + (playback.Paused ? 0 : (_time.GetUtcNow() - playback.At).TotalMilliseconds)) / 1000);
 
-    // The receiver isn't a Plex client, so what it plays is reported to the server here, as watched on the account that started it.
-    private Task ReportAsync(AirPlayPlayback playback, string state, long? timeMs = null) =>
-        playback.Source != "plex" ? Task.CompletedTask : _timeline.ReportAsync(playback.AccountId, playback.ItemId, state, timeMs ?? PositionSeconds(playback) * 1000L, playback.DurationMs);
+    // The receiver isn't a client of the media server, so what it plays is reported to the server here, as watched on the account that started it.
+    private Task ReportAsync(AirPlayPlayback playback, string state, long? timeMs = null)
+    {
+        var at = timeMs ?? PositionSeconds(playback) * 1000L;
+        return playback.Source switch
+        {
+            "plex" => _timeline.ReportAsync(playback.AccountId, playback.ItemId, state, at, playback.DurationMs),
+            JellyfinPlayback.Source => _jellyfin.ReportAsync(playback.AccountId, playback.ItemId, state, at, playback.DurationMs),
+            _ => Task.CompletedTask,
+        };
+    }
 
     public async Task StartedAsync(AirPlayPlayback playback)
     {
@@ -115,7 +127,7 @@ public sealed class AirPlayNow : IDisposable
 
     private async Task EndedAsync(string deviceId)
     {
-        if (_playing.GetValueOrDefault(deviceId) is { } playing && Advance is { } advance && Finished(playing))
+        if (_playing.GetValueOrDefault(deviceId) is { } playing && Advance.TryGetValue(playing.Source, out var advance) && Finished(playing))
         {
             // A finished track is watched whatever the count says; the next one replaces it.
             await ReportAsync(playing, "stopped", playing.DurationMs);
