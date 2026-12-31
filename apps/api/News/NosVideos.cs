@@ -74,17 +74,20 @@ public sealed class NosVideos(IHttpClientFactory httpFactory, IMemoryCache cache
         return Cached("video:" + id, TimeSpan.FromMinutes(30), async () =>
         {
             var page = await PageAsync($"{Home}/video/{id}", ct);
-            var source = page.TryGetProperty("data", out var data) && data.TryGetProperty("video", out var video) && video.TryGetProperty("source", out var s) ? s : default;
-            return Str(source, "url") is { } url && Playable(url) ? url : throw new NewsException("NOS has no stream for that video.");
+            return VideoStream(page) ?? throw new NewsException("NOS has no stream for that video.");
         });
     }
 
     // Only NOS's stream resolver is ever handed to a screen.
     public static bool Playable(string? url) => Uri.TryCreate(url, UriKind.Absolute, out var uri) && uri.Scheme == Uri.UriSchemeHttps && uri.Host == "resolver.streaming.api.nos.nl";
 
-    // The HLS stream among a livestream's formats.
+    // The HLS stream of a video page's data: its video's asset has formats, as a livestream does.
+    internal static string? VideoStream(JsonElement page) =>
+        page.TryGetProperty("video", out var video) && video.ValueKind == JsonValueKind.Object && video.TryGetProperty("asset", out var asset) ? Stream(asset) : null;
+
+    // The HLS stream among the formats of a livestream or a video's asset.
     private static string? Stream(JsonElement stream) =>
-        stream.TryGetProperty("formats", out var formats) && formats.ValueKind == JsonValueKind.Array
+        stream.ValueKind == JsonValueKind.Object && stream.TryGetProperty("formats", out var formats) && formats.ValueKind == JsonValueKind.Array
             ? formats.EnumerateArray().Where(f => Str(f, "mimetype") == "application/vnd.apple.mpegurl").Select(f => Str(f, "url")).FirstOrDefault(Playable)
             : null;
 

@@ -82,6 +82,15 @@ public sealed class ArticleParseTests
     [InlineData("https://example.com/a.m3u8", false)]
     public void OnlyNosStreamsAreHandedOut(string url, bool expected) => Assert.Equal(expected, NosVideos.Playable(url));
 
+    [Theory]
+    [InlineData("""{"video":{"asset":{"formats":[{"mimetype":"application/dash+xml","url":"https://resolver.streaming.api.nos.nl/stream?profile=dash"},{"mimetype":"application/vnd.apple.mpegurl","url":"https://resolver.streaming.api.nos.nl/stream?profile=hls"}]}}}""", "https://resolver.streaming.api.nos.nl/stream?profile=hls")]
+    [InlineData("""{"video":{"asset":{"formats":[{"mimetype":"application/vnd.apple.mpegurl","url":"https://example.com/a.m3u8"}]}}}""", null)]
+    [InlineData("""{"video":{"asset":null}}""", null)]
+    [InlineData("""{"video":null}""", null)]
+    [InlineData("{}", null)]
+    public void AVideosStream_IsTheHlsOneOfItsAsset(string page, string? expected) =>
+        Assert.Equal(expected, NosVideos.VideoStream(JsonDocument.Parse(page).RootElement));
+
     [Fact]
     public void APageWithoutTheStory_IsRefused() =>
         Assert.Throws<NewsException>(() => NosArticles.Parse("<html><body>Nothing</body></html>"));
