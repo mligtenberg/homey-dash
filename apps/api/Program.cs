@@ -6,6 +6,7 @@ using HomeyDash.Api.AirPlay;
 using HomeyDash.Api.Dashboards;
 using HomeyDash.Api.Data;
 using HomeyDash.Api.Displays;
+using HomeyDash.Api.Espresense;
 using HomeyDash.Api.Homey;
 using HomeyDash.Api.Mcp;
 using HomeyDash.Api.Photos;
@@ -37,6 +38,7 @@ builder.Services.AddJellyfin(builder.Configuration);
 builder.Services.AddAirPlay(builder.Configuration);
 builder.Services.AddWeather(builder.Configuration);
 builder.Services.AddTraffic(builder.Configuration);
+builder.Services.AddEspresense(builder.Configuration);
 builder.Services.AddNews(builder.Configuration);
 builder.Services.AddRules();
 builder.Services.AddSingleton<TargetCatalog>();
@@ -71,6 +73,7 @@ using (var scope = app.Services.CreateScope())
     scope.ServiceProvider.LoadPlex();
     scope.ServiceProvider.LoadJellyfin();
     scope.ServiceProvider.LoadTraffic();
+    scope.ServiceProvider.LoadEspresense();
     scope.ServiceProvider.GetRequiredService<TimerSignals>()
         .Set(await TimerEndpoints.ListAsync(scope.ServiceProvider.GetRequiredService<HomeyDashDbContext>(), CancellationToken.None));
     await scope.ServiceProvider.GetRequiredService<DisplayDirectory>()
@@ -137,6 +140,7 @@ api.MapJellyfin();
 api.MapAirPlay();
 api.MapWeather();
 api.MapTraffic();
+api.MapEspresense();
 api.MapNews();
 api.MapDashboards();
 api.MapBackgrounds();

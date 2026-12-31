@@ -57,6 +57,9 @@ obj/
 *.db-shm
 *.db-wal
 
+# How the household's own house looks (ADR-0018), kept beside the database
+house.json
+
 __screenshots__/
 vitest.config.*.timestamp*
 .vitest

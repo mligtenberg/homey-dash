@@ -6,6 +6,7 @@ export * from './lib/jellyfin';
 export * from './lib/weather';
 export * from './lib/news';
 export * from './lib/traffic';
+export * from './lib/espresense';
 export * from './lib/airplay';
 export * from './lib/dashboards';
 export * from './lib/displays';

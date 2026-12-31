@@ -9,6 +9,7 @@ import {
   VOICE_TILES,
   WEATHER_TILES,
   TRAFFIC_TILES,
+  FIND_TILES,
   NEWS_TILES,
   ENERGY_TILES,
   SONOS_TILES,
@@ -23,7 +24,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideHttpClient(),
-    provideTileModules(CORE_TILES, PLEX_TILES, JELLYFIN_TILES, WEATHER_TILES, TRAFFIC_TILES, NEWS_TILES, TIME_TILES, VOICE_TILES, ENERGY_TILES, SONOS_TILES, LOGIC_TILES),
+    provideTileModules(CORE_TILES, PLEX_TILES, JELLYFIN_TILES, WEATHER_TILES, TRAFFIC_TILES, FIND_TILES, NEWS_TILES, TIME_TILES, VOICE_TILES, ENERGY_TILES, SONOS_TILES, LOGIC_TILES),
     { provide: TileData, useExisting: RealtimeTileData },
     { provide: RuleAnswers, useExisting: RealtimeRuleAnswers },
   ],

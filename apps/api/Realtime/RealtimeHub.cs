@@ -3,6 +3,7 @@ using System.Text.Json;
 using HomeyDash.Api.AirPlay;
 using HomeyDash.Api.Data;
 using HomeyDash.Api.Displays;
+using HomeyDash.Api.Espresense;
 using HomeyDash.Api.Homey;
 using HomeyDash.Api.Jellyfin;
 using HomeyDash.Api.Photos;
@@ -57,6 +58,7 @@ public sealed class RealtimeHub(
     WeatherWatcher weather,
     TrafficWatcher traffic,
     NewsWatcher news,
+    EspresenseWatcher espresense,
     TimeProvider time) : Hub
 {
     public const string Path = "/api/realtime";
@@ -97,6 +99,9 @@ public sealed class RealtimeHub(
 
     // The traffic of every route in use (ADR-0015). Changes that follow arrive as Traffic.
     public IReadOnlyList<RouteTraffic> Traffic() => traffic.All;
+
+    // Every ESPresense account's house and where its devices are (ADR-0018). Changes that follow arrive as Espresense.
+    public IReadOnlyList<EspresenseHouse> Espresense() => espresense.All;
 
     // The latest stories of every news source in use (ADR-0016). Changes that follow arrive as News.
     public IReadOnlyList<NewsFeed> News() => news.All;

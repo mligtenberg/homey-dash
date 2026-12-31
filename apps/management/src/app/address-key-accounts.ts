@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, input, output, signal, viewChild } from '@angular/core';
 import { fieldErrors } from '@homey-dash/api-client';
 import { Observable } from 'rxjs';
 import { TranslatePipe } from '@homey-dash/i18n';
@@ -96,7 +96,7 @@ export function addressKeyAccounts<T extends AddressKeyAccount, I extends Addres
   host: { style: 'display: contents' },
   imports: [TranslatePipe],
   template: `
-    <form class="form" (submit)="submit($event, name.value, address.value, apiKey.value)">
+    <form class="form" (submit)="submit($event, name.value, address.value)">
       <div class="hd-field">
         <label class="hd-field__label" [for]="idPrefix() + '-name'">{{ 'Name' | t }}</label>
         <input
@@ -129,22 +129,24 @@ export function addressKeyAccounts<T extends AddressKeyAccount, I extends Addres
           <span [id]="idPrefix() + '-address-error'" class="hd-error hd-small">{{ error }}</span>
         }
       </div>
-      <div class="hd-field">
-        <label class="hd-field__label" [for]="idPrefix() + '-key'">{{ keyLabel() }}</label>
-        <input
-          #apiKey
-          [id]="idPrefix() + '-key'"
-          class="hd-input"
-          type="password"
-          autocomplete="off"
-          [placeholder]="account() ? 'Leave empty to keep the current key' : ''"
-          [attr.aria-invalid]="!!errors()['apiKey']"
-          [attr.aria-describedby]="idPrefix() + '-key-hint'"
-        />
-        <span [id]="idPrefix() + '-key-hint'" [class]="errors()['apiKey'] ? 'hd-error hd-small' : 'hd-hint'">
-          {{ errors()['apiKey'] ?? keyHint() }}
-        </span>
-      </div>
+      @if (withKey()) {
+        <div class="hd-field">
+          <label class="hd-field__label" [for]="idPrefix() + '-key'">{{ keyLabel() }}</label>
+          <input
+            #apiKey
+            [id]="idPrefix() + '-key'"
+            class="hd-input"
+            type="password"
+            autocomplete="off"
+            [placeholder]="account() ? 'Leave empty to keep the current key' : ''"
+            [attr.aria-invalid]="!!errors()['apiKey']"
+            [attr.aria-describedby]="idPrefix() + '-key-hint'"
+          />
+          <span [id]="idPrefix() + '-key-hint'" [class]="errors()['apiKey'] ? 'hd-error hd-small' : 'hd-hint'">
+            {{ errors()['apiKey'] ?? keyHint() }}
+          </span>
+        </div>
+      }
       <div class="hd-actions">
         <button class="hd-btn hd-btn--primary" type="submit" [disabled]="saving()">
           {{ saving() && checkingLabel() ? checkingLabel() : account() ? 'Save' : addLabel() }}
@@ -164,6 +166,8 @@ export class AddressKeyForm {
   readonly account = input.required<AddressKeyAccount | null>();
   readonly namePlaceholder = input('');
   readonly addressPlaceholder = input('');
+  /** False for a service without a key, such as ESPresense Companion; `apiKey` is then empty. */
+  readonly withKey = input(true);
   readonly keyLabel = input('API key');
   readonly keyHint = input('');
   /** The button that adds an account, such as "Add Homey". */
@@ -175,8 +179,10 @@ export class AddressKeyForm {
   readonly saved = output<AddressKeyValues>();
   readonly cancelled = output<void>();
 
-  protected submit(event: Event, name: string, address: string, apiKey: string) {
+  private readonly apiKey = viewChild<ElementRef<HTMLInputElement>>('apiKey');
+
+  protected submit(event: Event, name: string, address: string) {
     event.preventDefault();
-    this.saved.emit({ name, address, apiKey });
+    this.saved.emit({ name, address, apiKey: this.apiKey()?.nativeElement.value ?? '' });
   }
 }

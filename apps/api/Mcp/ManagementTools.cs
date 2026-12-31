@@ -30,7 +30,7 @@ public sealed class ManagementTools(
     // Arguments and results read and write dashboards as the API does. The SDK needs a resolver set explicitly.
     public static JsonSerializerOptions Json { get; } = new(Dashboard.Json) { TypeInfoResolver = new DefaultJsonTypeInfoResolver() };
 
-    // Mirrors CORE_TILES in libs/tiles/src/lib/core/core-tiles.ts, PLEX_TILES in libs/tiles/src/lib/plex/plex-tiles.ts, JELLYFIN_TILES in libs/tiles/src/lib/jellyfin/jellyfin-tiles.ts, WEATHER_TILES in libs/tiles/src/lib/weather/weather-tiles.ts, TRAFFIC_TILES in libs/tiles/src/lib/traffic/traffic-tiles.ts, TIME_TILES in libs/tiles/src/lib/time/time-tiles.ts, SONOS_TILES in libs/tiles/src/lib/sonos/sonos-tiles.ts and
+    // Mirrors CORE_TILES in libs/tiles/src/lib/core/core-tiles.ts, PLEX_TILES in libs/tiles/src/lib/plex/plex-tiles.ts, JELLYFIN_TILES in libs/tiles/src/lib/jellyfin/jellyfin-tiles.ts, WEATHER_TILES in libs/tiles/src/lib/weather/weather-tiles.ts, TRAFFIC_TILES in libs/tiles/src/lib/traffic/traffic-tiles.ts, FIND_TILES in libs/tiles/src/lib/find/find-tiles.ts, TIME_TILES in libs/tiles/src/lib/time/time-tiles.ts, SONOS_TILES in libs/tiles/src/lib/sonos/sonos-tiles.ts and
     // LOGIC_TILES in libs/tiles/src/lib/logic/logic-tile.ts; the API only looks inside a logic tile's rules (ADR-0003, ADR-0010).
     private const string TileKinds = """
         Tile kinds, with the sizes each supports and the target type its settings.target takes:
@@ -67,6 +67,11 @@ public sealed class ManagementTools(
           settings.target is null. Optional settings.source is nos (default),
           nos-politiek, nos-binnenland, nos-buitenland, nos-economie, nos-koningshuis, nos-cultuur, nos-opmerkelijk,
           nos-sport or nos-tech.
+        - "find-devices" (small, wide, full, large, full-large): which room each phone, tag or beacon is in, from ESPresense; a
+          press opens a map of the house with every device on it. It points at nothing in Homey: settings.target is null.
+          Optional settings.devices is the list of { "id", "name"? } to show in order, by ESPresense's own ids (picked in
+          Management); without it, every device that has a name in ESPresense. settings.account picks the ESPresense account (the
+          oldest without it). Needs an ESPresense account set up in Management.
         - "clock" (small, wide, full, large, full-large): the time, with the date from wide up; settings.target is null.
           Optional settings.style is digital (default) or analog, settings.hours 12 or 24 (absent: the display's language),
           settings.seconds true to show seconds, settings.showDate false to hide the date.
