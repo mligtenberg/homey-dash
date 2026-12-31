@@ -600,6 +600,41 @@ describe('App', () => {
       expect(cameras(root).map((o) => o.textContent?.trim())).toEqual(['Automatic', 'FaceTime HD Camera', 'iPhone Camera']);
     });
 
+    it('goes full screen from the Screen tab, and follows the browser leaving it', async () => {
+      let element: Element | null = null;
+      const change = (to: Element | null) => {
+        element = to;
+        document.dispatchEvent(new Event('fullscreenchange'));
+      };
+      const request = vi.fn(async () => change(document.documentElement));
+      Object.defineProperty(document, 'fullscreenEnabled', { configurable: true, value: true });
+      Object.defineProperty(document, 'fullscreenElement', { configurable: true, get: () => element });
+      document.documentElement.requestFullscreen = request;
+      try {
+        const root = await start(published(1));
+        for (let i = 0; i < SETTINGS_TAPS; i++) corner(root);
+        await vi.advanceTimersByTimeAsync(0);
+        await stable();
+        root.querySelector<HTMLButtonElement>('hd-screen-settings .hd-segmented button:nth-child(3)')?.click();
+        await stable();
+        const full = root.querySelector<HTMLButtonElement>('#screen-full');
+        expect(full?.getAttribute('aria-checked')).toBe('false');
+
+        full?.click();
+        await stable();
+        expect(request).toHaveBeenCalledOnce();
+        expect(full?.getAttribute('aria-checked')).toBe('true');
+
+        change(null);
+        await stable();
+        expect(full?.getAttribute('aria-checked')).toBe('false');
+      } finally {
+        Reflect.deleteProperty(document, 'fullscreenEnabled');
+        Reflect.deleteProperty(document, 'fullscreenElement');
+        Reflect.deleteProperty(document.documentElement, 'requestFullscreen');
+      }
+    });
+
     it('measures again at once with the camera picked there', async () => {
       const root = await start(published(1));
       await stable();

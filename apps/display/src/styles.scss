@@ -4,6 +4,11 @@ body {
   height: 100%;
 }
 
+// A wall screen never zooms: touches scroll, but neither pinch nor double tap. Safari ignores the viewport's limit.
+html {
+  touch-action: pan-x pan-y;
+}
+
 .hd-display {
   height: 100dvh;
   // A wall screen is touched, not read: no text selection, grey tap flash or pull-to-refresh bounce.
