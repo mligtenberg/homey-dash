@@ -109,6 +109,14 @@ import {
   TriangleAlert,
   CloudUpload,
   Gauge,
+  Bike,
+  Headphones,
+  Laptop,
+  MapPinHouse,
+  Smartphone,
+  Tablet,
+  Tag,
+  Watch,
 } from 'lucide';
 
 // Icons as plain data, not as @lucide/angular's icon components: those each carry their own copy of the template,
@@ -262,3 +270,11 @@ export const LucideArrowRight = /* @__PURE__ */ icon('arrow-right', ArrowRight);
 export const LucideTriangleAlert = /* @__PURE__ */ icon('triangle-alert', TriangleAlert);
 export const LucideCloudUpload = /* @__PURE__ */ icon('cloud-upload', CloudUpload);
 export const LucideGauge = /* @__PURE__ */ icon('gauge', Gauge);
+export const LucideBike = /* @__PURE__ */ icon('bike', Bike);
+export const LucideHeadphones = /* @__PURE__ */ icon('headphones', Headphones);
+export const LucideLaptop = /* @__PURE__ */ icon('laptop', Laptop);
+export const LucideMapPinHouse = /* @__PURE__ */ icon('map-pin-house', MapPinHouse);
+export const LucideSmartphone = /* @__PURE__ */ icon('smartphone', Smartphone);
+export const LucideTablet = /* @__PURE__ */ icon('tablet', Tablet);
+export const LucideTag = /* @__PURE__ */ icon('tag', Tag);
+export const LucideWatch = /* @__PURE__ */ icon('watch', Watch);

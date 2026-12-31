@@ -84,6 +84,34 @@ the rain of the next two hours. There is nothing to set up: HomeyDash reads the 
 the geolocation scope), or a tile can be given a town of its own under Place in the editor. It asks [Open-Meteo](https://open-meteo.com) for the forecast and
 [Buienradar](https://www.buienradar.nl) for the rain (see [ADR-0013](docs/adr/0013-weather-from-open-meteo-and-buienradar.md)).
 `Weather:Fake=true` runs against a made-up forecast (`npx nx serve api -c simulator` sets it).
+
+## Finding devices with ESPresense
+
+The Find devices tile shows which room phones, tags and beacons are in, from your
+[ESPresense Companion](https://github.com/ESPresense/ESPresense-companion), and opens a 3D model of the house with every device on
+it. Set Companion's address under Management → Accounts (see [ADR-0018](docs/adr/0018-finding-devices-with-espresense.md)).
+
+Without more, the model is furnished by the names of the rooms. To make it look like your house, put a `house.json` beside the
+database (`/data` in Docker, `apps/api` in development; git ignores it). Places are `[x, y]` in metres in Companion's own
+coordinates, floors are named by Companion's ids, and everything may be left out:
+
+```jsonc
+{
+  "turn": 20, // the side seen first, in degrees: 0 from the bottom of the map, 180 from the top
+  "floors": [{
+    "id": "ground",
+    "openings": [{ "kind": "door", "from": [1, 0], "to": [2, 0] }], // door, french, window or passage
+    "stairs": [{ "points": [[7, 5], [7, 8]], "width": 0.9 }], // from the foot to the top, winding at corners
+    "furniture": [{ "piece": "sofa", "at": [4, 1], "faces": 0, "size": [2.4, 0.9] }], // faces: 0 up the map, 90 right
+    "areas": [{ "kind": "garden", "points": [[0, -4], [8, -4], [8, -0.1], [0, -0.1]] }] // path, garage, garden or terrace
+  }]
+}
+```
+
+Pieces are sofa, tv, coffee, dining, bookcase, plant, counter, cabinet, fridge, bed, nightstand, wardrobe, desk, bath, shower, sink,
+toilet, washer, bench, shelves, boxes, lounger, bush, tree and car. A change shows when the map is opened again; a mistake is
+pointed out in the log. `Espresense:Fake=true` runs against a made-up house.
+
 ## Energy
 
 The energy tile shows Homey's own energy report: the grid power now (import or export), solar production, the home's

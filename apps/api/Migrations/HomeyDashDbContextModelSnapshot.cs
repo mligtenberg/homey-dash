@@ -15,7 +15,7 @@ partial class HomeyDashDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261215203022_AddVoiceTriggers";
+    public override string LastMigrationId => "20261230225801_AddEspresenseAccounts";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -164,6 +164,26 @@ partial class HomeyDashDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("DashboardId");
 
                 b.ToTable("DisplayDashboards");
+            });
+
+        modelBuilder.Entity("HomeyDash.Api.Espresense.EspresenseAccount", b =>
+            {
+                b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER");
+
+                b.Property<string>("Address")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("TEXT");
+
+                b.HasKey("Id");
+
+                b.ToTable("EspresenseAccounts");
             });
 
         modelBuilder.Entity("HomeyDash.Api.Jellyfin.JellyfinAccount", b =>

@@ -6,6 +6,7 @@ import {
   CapabilityValue,
   DeviceApp,
   DisplayInfo,
+  EspresenseHouse,
   Forecast,
   NewsFeed,
   RouteTraffic,
@@ -193,6 +194,13 @@ export class FakeRealtime implements Partial<Realtime> {
 
   async traffic() {
     return this.trafficList;
+  }
+
+  /** What `espresense()` answers: every ESPresense account's house. */
+  espresenseList: EspresenseHouse[] = [];
+
+  async espresense() {
+    return this.espresenseList;
   }
 
   /** What `news()` answers: the stories of every source in use. */

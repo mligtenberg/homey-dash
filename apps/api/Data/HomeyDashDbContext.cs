@@ -2,6 +2,7 @@ using System.Text.Json;
 using HomeyDash.Api.Accounts;
 using HomeyDash.Api.Dashboards;
 using HomeyDash.Api.Displays;
+using HomeyDash.Api.Espresense;
 using HomeyDash.Api.Jellyfin;
 using HomeyDash.Api.Photos;
 using HomeyDash.Api.Plex;
@@ -22,6 +23,7 @@ public class HomeyDashDbContext(DbContextOptions<HomeyDashDbContext> options) : 
     public DbSet<PlexAccount> PlexAccounts => Set<PlexAccount>();
     public DbSet<JellyfinAccount> JellyfinAccounts => Set<JellyfinAccount>();
     public DbSet<TomTomAccount> TomTomAccounts => Set<TomTomAccount>();
+    public DbSet<EspresenseAccount> EspresenseAccounts => Set<EspresenseAccount>();
     public DbSet<PhotoSet> PhotoSets => Set<PhotoSet>();
     public DbSet<SharedTimer> Timers => Set<SharedTimer>();
     public DbSet<CustomSound> CustomSounds => Set<CustomSound>();
@@ -80,6 +82,7 @@ public class HomeyDashDbContext(DbContextOptions<HomeyDashDbContext> options) : 
                     (a, b) => ReferenceEquals(a, b), partners => partners.Count, partners => partners));
         });
         model.Entity<TomTomAccount>(account => account.Property(a => a.Name).HasMaxLength(AccountEndpoints.MaxNameLength));
+        model.Entity<EspresenseAccount>(account => account.Property(a => a.Name).HasMaxLength(AccountEndpoints.MaxNameLength));
         model.Entity<PlexAccount>(account =>
         {
             account.Property(a => a.Name).HasMaxLength(AccountEndpoints.MaxNameLength);

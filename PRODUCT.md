@@ -29,7 +29,7 @@ Tiles are far richer than Homey's own app or generic dashboards: full Plex contr
 
 - Domain language is defined in CONTEXT.md and must be used in all UI copy (Dashboard, Display, Tile, Section, Publish, Draft, Photo set, Account; never page, kiosk, card, deploy).
 - Stack: Angular apps (apps/display, apps/management), .NET API (apps/api), Nx workspace, shared libs (design-system, layout, tiles, api-client). Tile kinds are code modules (ADR 0003).
-- Integrations: Homey, Immich, Plex, AirPlay, Open-Meteo/Buienradar, TomTom. Fake modes exist for development.
+- Integrations: Homey, Immich, Plex, AirPlay, Open-Meteo/Buienradar, TomTom, ESPresense. Fake modes exist for development.
 - Decisions live in docs/adr; component rules in docs/design-system.
 
 ## Brand Commitments

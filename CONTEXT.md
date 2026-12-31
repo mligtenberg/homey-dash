@@ -85,7 +85,7 @@ Something Homey controls or reads, such as a light, sensor, or thermostat. Never
 _Avoid_: Accessory, thing, appliance
 
 **Account**:
-A sign-in HomeyDash holds for the home, so it can reach a service on everyone's behalf: Homey, Immich, Plex, Jellyfin or TomTom. Set up in Management; displays never hold one. A home can have several accounts of each, such as one Homey per house, one per person's Immich or one per Plex server, each with a name that tells them apart. A Homey or Plex tile points into one account: the one it names, or the oldest.
+A sign-in HomeyDash holds for the home, so it can reach a service on everyone's behalf: Homey, Immich, Plex, Jellyfin, TomTom or ESPresense. Set up in Management; displays never hold one. A home can have several accounts of each, such as one Homey per house, one per person's Immich or one per Plex server, each with a name that tells them apart. A Homey or Plex tile points into one account: the one it names, or the oldest.
 _Avoid_: Connection, integration, credential
 
 ### Layout
@@ -195,6 +195,23 @@ _Avoid_: Commute tile, route card, travel-time widget
 
 **TomTom account**:
 An **Account** holding the API key of a TomTom developer account, under a name; set up in **Management**, checked with TomTom, and never shown again or sent to a display. A **Traffic tile** or traffic **Lock screen widget** names one, or uses the oldest. Removing it leaves them without traffic until they are given another.
+
+**Find devices tile**:
+A tile that shows which room each **Tracked device** is in, from ESPresense (ADR-0018), and opens the **House map**. It shows the ones chosen in **Management**, each under a name of the tile's own if it has one, or else every one ESPresense has a name for. It points at nothing in **Homey**, so it is never **Missing**.
+_Avoid_: Presence tile, tracker card, locator
+
+**Tracked device**:
+A phone, tag or beacon that ESPresense's receivers hear and place in the home. Not a **Device**, which is Homey's. One too few receivers hear is only known to be near a room; one out of sight keeps the place it was last in, for as long as HomeyDash runs.
+_Avoid_: Beacon (one sort of them), asset, person
+
+**House map**:
+The 3D model of the home behind a **Find devices tile**: every floor with its rooms, as drawn in ESPresense Companion, and every **Tracked device** where it is.
+_Avoid_: Floor plan editor, blueprint, radar
+
+**House file**:
+What the household wrote down about how its home looks on the **House map**, beyond the rooms ESPresense Companion knows: doors and windows, stairs, furniture and what is around it. A file of theirs beside the database, never part of HomeyDash itself.
+_Avoid_: House model, plan
+
 **Clock tile**:
 A tile that shows the time, digital or as an analog dial, with the date where its size has room. It points at nothing and uses the display's own clock.
 _Avoid_: Time tile

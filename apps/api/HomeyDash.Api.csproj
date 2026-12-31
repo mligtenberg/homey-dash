@@ -33,6 +33,11 @@
     <ProjectReference Include="../../libs/airplay/HomeyDash.AirPlay.csproj" />
   </ItemGroup>
 
+  <!-- The household's own house file beside the development database (ADR-0018) never ships. -->
+  <ItemGroup>
+    <Content Remove="house.json" />
+  </ItemGroup>
+
   <!-- The built-in backgrounds, rendered for displays (see PresetBackgrounds). -->
   <ItemGroup>
     <Content Include="../../libs/design-system/backgrounds/*/*.svg" LinkBase="backgrounds" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />

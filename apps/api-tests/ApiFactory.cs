@@ -23,6 +23,8 @@ public class ApiFactory : WebApplicationFactory<Program>
 
     protected virtual bool FakeTraffic => true;
 
+    protected virtual bool FakeEspresense => true;
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseSetting("ConnectionStrings:HomeyDash", $"Data Source={_dbPath};Pooling=False");
@@ -35,8 +37,8 @@ public class ApiFactory : WebApplicationFactory<Program>
         builder.UseSetting("Weather:Fake", "true");
         // Nor TomTom.
         builder.UseSetting("Traffic:Fake", FakeTraffic ? "true" : "false");
-        // Nor NOS.
-        builder.UseSetting("News:Fake", "true");
+        // Nor an ESPresense Companion.
+        builder.UseSetting("Espresense:Fake", FakeEspresense ? "true" : "false");
         // Nor NOS.
         builder.UseSetting("News:Fake", "true");
         // Without the fake, AirPlay is off: tests don't look for receivers on the network.

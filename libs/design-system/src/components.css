@@ -1956,3 +1956,109 @@ a.hd-btn { text-decoration: none; }
   animation-timeline: scroll(self block);
   animation-range: 0 var(--fade), calc(100% - var(--fade)) 100%;
 }
+
+/* Find devices tile (ADR-0018): each device with its room; a press opens the map of the house. */
+.hd-find__titles { min-width: 0; }
+.hd-find.has-rows { display: grid; gap: calc(var(--cell) * .08) calc(var(--cell) * .16); grid-template: "icon rows" auto "titles rows" 1fr / minmax(0, .8fr) minmax(0, 1.2fr); }
+.hd-find.has-rows > .hd-icon { grid-area: icon; }
+.hd-find.has-rows > .hd-find__titles { grid-area: titles; align-self: end; }
+.hd-find.has-rows[data-size="large"] { grid-template: "icon titles" auto "rows rows" 1fr / auto minmax(0, 1fr); }
+.hd-find.has-rows[data-size="large"] > .hd-find__titles { align-self: center; }
+.hd-find__rows { grid-area: rows; align-self: center; min-width: 0; margin: 0; padding: 0; list-style: none; display: grid; gap: calc(var(--cell) * .07) calc(var(--cell) * .2); }
+.hd-find[data-size="full-large"] .hd-find__rows { gap: calc(var(--cell) * .1); }
+.hd-find[data-size="full"] .hd-find__rows { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.hd-find__row { display: flex; justify-content: space-between; align-items: baseline; gap: calc(var(--cell) * .1); min-width: 0; }
+.hd-find[data-size="wide"] .hd-find__row, .hd-find[data-size="full"] .hd-find__row { flex-direction: column; align-items: stretch; gap: 0; }
+.hd-find__name, .hd-find__place { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hd-find__name { font-size: max(var(--t-name-min), calc(var(--cell) * var(--t-name))); font-weight: 700; line-height: 1.2; }
+.hd-find__place { font-size: max(var(--t-detail-min), calc(var(--cell) * var(--t-detail))); font-weight: 600; line-height: 1.25; color: var(--ink-muted); }
+.hd-find__row .hd-find__place { flex: none; }
+.hd-find__row.is-gone .hd-find__name { color: var(--ink-muted); }
+
+.hd-details--screen:has(.hd-find__pane) { --cell: clamp(90px, min(20vmin, 22dvh), 170px); background: var(--ground); }
+.hd-details--screen .hd-details__panel > .hd-find__pane { flex: 1; min-height: 0; }
+.hd-find__pane { display: grid; grid-template-columns: minmax(0, 1fr) clamp(200px, 26%, 340px); gap: calc(var(--cell) * .2); }
+.hd-find__list { margin: 0; padding: 3px; list-style: none; display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+.hd-find__item {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 14px; border: 0;
+  border-radius: calc(var(--cell) * .12); background: var(--tile-surface); color: var(--ink); font: inherit; text-align: start; cursor: pointer;
+}
+.hd-find__item svg { flex: none; width: 22px; height: 22px; color: var(--k-ink); }
+.hd-find__item-text { display: flex; flex-direction: column; min-width: 0; }
+.hd-find__item.is-gone :is(svg, .hd-find__name) { color: var(--ink-muted); }
+.hd-find__item[aria-pressed="true"] { background: var(--k-fill); }
+.hd-find__item[aria-pressed="true"] .hd-find__place { color: var(--ink); }
+.hd-find__item:active, .hd-house__device:active { transform: scale(var(--press-scale)); }
+.hd-find__item:focus-visible, .hd-house__device:focus-visible { outline: 3px solid var(--k-ink); outline-offset: 2px; }
+
+/* The map of the house: rooms drawn on their walls, so the gap between two rooms is the wall. */
+.hd-house { display: flex; justify-content: center; align-items: flex-start; gap: 28px; min-width: 0; min-height: 0; padding: 0 8px 8px; overflow: hidden; }
+.hd-house.is-stacked { flex-direction: column-reverse; justify-content: flex-end; align-items: center; }
+.hd-house__floor { flex: none; }
+.hd-house__floor-name { height: 30px; margin: 0; font-size: 15px; line-height: 22px; font-weight: 700; color: var(--ink-muted); }
+.hd-house__plan { position: relative; }
+.hd-house__rooms, .hd-house__lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hd-house__wall { fill: var(--wall); stroke: var(--wall); stroke-width: .16; stroke-linejoin: miter; }
+.hd-house { --wall: color-mix(in oklab, var(--ink) 34%, var(--ground)); }
+.hd-house__room { fill: var(--tile-surface); stroke: var(--wall); stroke-width: .05; transition: fill .2s; }
+.hd-house__room.is-picked { fill: color-mix(in oklab, var(--k-fill) 60%, var(--tile-surface)); }
+.hd-house__room-name { position: absolute; translate: -50% -50%; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-muted); white-space: nowrap; pointer-events: none; }
+.hd-house__lines { pointer-events: none; }
+.hd-house__lines line { stroke: var(--k-ink); stroke-width: 1.5; opacity: .55; }
+.hd-house__dot, .hd-house__near { position: absolute; translate: -50% -50%; border-radius: 50%; box-sizing: border-box; pointer-events: none; transition: left .6s ease-out, top .6s ease-out; }
+.hd-house__dot { width: 14px; height: 14px; background: var(--k-ink); border: 2px solid var(--tile-surface); }
+.hd-house__dot.is-picked { width: 22px; height: 22px; border-width: 3px; }
+.hd-house__dot.is-gone { background: var(--tile-surface); border-color: var(--ink-muted); }
+.hd-house__near { border: 1.5px dashed color-mix(in oklab, var(--k-ink) 65%, transparent); background: color-mix(in oklab, var(--k-ink) 8%, transparent); }
+.hd-house__device {
+  position: absolute; box-sizing: border-box; height: 36px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 12px 0 9px;
+  border: 0; border-radius: var(--radius-pill); background: var(--k-fill); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  transition: left .6s ease-out, top .6s ease-out, opacity .2s;
+}
+.hd-house__device span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hd-house__device svg { flex: none; width: 17px; height: 17px; }
+.hd-house__device.is-picked { background: var(--k-ink); color: var(--on-kind); z-index: 1; }
+.hd-house__device.is-gone { background: var(--tile-surface); color: var(--ink-muted); box-shadow: inset 0 0 0 1.5px var(--ink-muted); }
+.hd-house.has-picked :is(.hd-house__device, .hd-house__dot, .hd-house__near, .hd-house__lines line):not(.is-picked) { opacity: .35; }
+.hd-house__empty { align-self: center; max-width: 32em; text-align: center; font-weight: 600; color: var(--ink-muted); text-wrap: balance; }
+
+/* The house as a 3D model; its names and the devices' are elements above the canvas, which WebGL draws. */
+.hd-model { --floor-boards: #e3c39c; --floor-herringbone: #cf9f6b; --floor-tiles: #dcebef; --floor-stone: #d3cbbf; --floor-checkered: #ece6da; --floor-carpet: #c9c3d6; --floor-concrete: #c3c6c9; --floor-deck: #b48a63; --floor-grass: #a9cc80; --floor-paving: #cfc8c0; --model-wall: #fff;  --model-slab: color-mix(in oklab, var(--ink) 30%, var(--ground)); --model-picked: color-mix(in oklab, var(--k-ink) 45%, var(--k-fill)); display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 0; }
+:root[data-theme="dark"] .hd-model { --model-wall: #6b7390; --floor-boards: #6a5342; --floor-herringbone: #6d4a30; --floor-tiles: #4d646e; --floor-stone: #5c5750; --floor-checkered: #66625c; --floor-carpet: #524d66; --floor-concrete: #4b4f56; --floor-deck: #55402f; --floor-grass: #40592f; --floor-paving: #54524f; --model-slab: #0f1117; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hd-model { --model-wall: #6b7390; --floor-boards: #6a5342; --floor-herringbone: #6d4a30; --floor-tiles: #4d646e; --floor-stone: #5c5750; --floor-checkered: #66625c; --floor-carpet: #524d66; --floor-concrete: #4b4f56; --floor-deck: #55402f; --floor-grass: #40592f; --floor-paving: #54524f; --model-slab: #0f1117; } }
+.hd-model > .hd-house { flex: 1; }
+.hd-model__stage { position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: calc(var(--cell) * .12); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.hd-model__stage:focus-visible { outline: 3px solid var(--k-ink); outline-offset: -3px; }
+.is-turning > .hd-model__stage { cursor: grabbing; }
+.hd-model__canvas, .hd-model__lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hd-model__lines { pointer-events: none; }
+.hd-model__lines line { stroke: var(--k-ink); stroke-width: 1.5; opacity: .55; }
+.hd-model__lines .is-stick { stroke-width: 2; opacity: .8; }
+.hd-model__lines .is-stick.is-picked { stroke: #23962a; stroke-width: 3; opacity: 1; }
+/* A device's diamond, bright on one side and in the shade on the other. A picked one hops a few times and then rests, so a slow tablet does too. */
+.hd-model__pin { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+.hd-model__pin i { position: absolute; left: -8px; top: -14px; width: 16px; height: 28px; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); background: linear-gradient(90deg, color-mix(in oklab, var(--k-ink) 70%, #fff) 50%, var(--k-ink) 50%); }
+.hd-model__pin.is-gone i { background: linear-gradient(90deg, color-mix(in oklab, var(--ink-muted) 60%, #fff) 50%, var(--ink-muted) 50%); }
+.hd-model__pin.is-under { opacity: .55; }
+.hd-model__pin.is-picked { z-index: 1; }
+.hd-model__pin.is-picked i { left: -12px; top: -21px; width: 24px; height: 42px; background: linear-gradient(90deg, #7df07a 50%, #2fb336 50%); animation: hd-model-hop .7s ease-in-out 6 alternate; }
+@keyframes hd-model-hop { to { transform: translateY(-10px); } }
+.hd-model__name { text-shadow: 0 0 3px var(--ground), 0 0 6px var(--ground); position: absolute; left: 0; top: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink); white-space: nowrap; pointer-events: none; }
+.hd-model__name.is-floor { font-size: 15px; font-weight: 700; color: var(--ink-muted); }
+.hd-model__ring { position: absolute; left: 0; top: 0; pointer-events: none; }
+.hd-model__ring > span { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--k-ink); animation: hd-model-ping 2s ease-out 3 both; }
+.hd-model__ring.is-near > span { border: 2px dashed color-mix(in oklab, var(--k-ink) 65%, transparent); background: color-mix(in oklab, var(--k-ink) 12%, transparent); animation: none; }
+@keyframes hd-model-ping { from { scale: .15; opacity: .9; } to { scale: 1; opacity: 0; } }
+.hd-model .hd-house__device { left: 0; top: 0; transition: transform .3s ease-out, opacity .2s; }
+.hd-model.is-turning .hd-house__device { transition: none; }
+.hd-model .is-dimmed { opacity: .35; }
+.hd-model__floors { align-self: center; display: flex; max-width: 100%; padding: 4px; overflow-x: auto; scrollbar-width: none; border-radius: var(--radius-pill); background: var(--tile-surface); }
+.hd-model__floors button { flex: none; min-height: 44px; padding: 0 18px; border: 0; border-radius: var(--radius-pill); background: none; color: var(--ink-muted); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.hd-model__floors button[aria-pressed="true"] { background: var(--k-fill); color: var(--ink); }
+.hd-model__floors button:focus-visible { outline: 3px solid var(--k-ink); outline-offset: -3px; }
+@media (orientation: portrait) {
+  .hd-find__pane { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }
+  .hd-find__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); max-height: 32dvh; }
+}
+@media (max-width: 480px) { .hd-model__floors button { padding: 0 12px; font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { .hd-house__device, .hd-house__dot, .hd-house__near, .hd-house__room, .hd-model .hd-house__device { transition: none; } .hd-model__ring > span, .hd-model__pin.is-picked i { animation: none; } }

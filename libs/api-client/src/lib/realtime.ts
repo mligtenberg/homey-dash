@@ -8,6 +8,7 @@ import { PlexActor, PlexCommand, PlexItem, PlexOverview, PlexPage, PlexPerson, P
 import { Rule, RuleAnswer, RuleAnswers } from './rules';
 import { NewsFeed } from './news';
 import { TimerView } from './timers';
+import { EspresenseHouse } from './espresense';
 import { RouteTraffic } from './traffic';
 import { Forecast } from './weather';
 import { CapabilityValue, DeviceApp, HomeyDevice, HomeyEnergy, HomeyFlow, HomeyFlowFolder, HomeyMood, HomeyStatus, HomeyUser, HomeyWeather, HomeyZone, SpeakerMusic, SpeakerMusicKind } from './homey';
@@ -79,6 +80,8 @@ export interface RealtimeMessages {
   Forecasts: Forecast[];
   /** The traffic of every route in use, whenever one changes. */
   Traffic: RouteTraffic[];
+  /** Every ESPresense account's house and devices, whenever something moved. */
+  Espresense: EspresenseHouse[];
   /** The latest stories of every news source in use, whenever one changes. */
   News: NewsFeed[];
   /** What plays on AirPlay receivers, whenever it changes: started, paused, changed or ended. */
@@ -226,6 +229,11 @@ export class Realtime {
   /** The traffic of every route in use; changes that follow arrive as `Traffic`. */
   traffic() {
     return this.hub.invoke<RouteTraffic[]>('Traffic');
+  }
+
+  /** Every ESPresense account's house and where its devices are; changes that follow arrive as `Espresense`. */
+  espresense() {
+    return this.hub.invoke<EspresenseHouse[]>('Espresense');
   }
 
   /** The latest stories of every news source in use; changes that follow arrive as `News`. */
