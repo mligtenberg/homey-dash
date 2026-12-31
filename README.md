@@ -140,7 +140,8 @@ display app with a certificate the tablets trust:
 The https address is a new origin, so each screen runs setup again: take over its existing display there.
 
 To pick another camera, or see the lux a screen measured last and whether its sensor or camera gave it, tap its
-top-right corner five times quickly to open its screen settings.
+top-right corner five times quickly to open its screen settings. Its Screen tab
+switches the browser to full screen.
 
 ## Running
 

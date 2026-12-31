@@ -11,13 +11,13 @@ import { VoiceTest } from './voice-test';
  * Screen settings: what is set on this screen itself rather than in Management, such as the camera it estimates the
  * light falling on it with, where it has no light sensor, and whether it hears its wake word. Hidden from the household,
  * it opens with five quick taps in the top-right corner, over the whole screen: a Voice tab and a Light tab, each a list
- * of large rows beside a well that shows what a test or the camera found.
+ * of large rows beside a well that shows what a test or the camera found, and a Screen tab to go full screen.
  */
 @Component({
   selector: 'hd-screen-settings',
   imports: [DecimalPipe, TileDetails, TranslatePipe, VoiceTest],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { style: 'display: contents' },
+  host: { style: 'display: contents', '(document:fullscreenchange)': 'fullScreen.set(isFullScreen())' },
   template: `
     <hd-tile-details name="Screen settings" [closeOnBackdrop]="false" [screen]="true" (closed)="closed()" subtitle="This screen only" [icon]="icon">
       <div hdDetailsHead class="hd-segmented" role="group" [attr.aria-label]="'Screen settings' | t">
@@ -158,6 +158,22 @@ import { VoiceTest } from './voice-test';
             </div>
           </div>
         }
+        @case ('screen') {
+          <div class="column">
+            <div class="setting">
+              <div class="setting__text">
+                <span id="full-screen-label" class="setting__label">{{ 'Full screen' | t }}</span>
+                <span class="setting__hint">{{ (canFullScreen ? 'Hides the browser around the dashboard, until the page reloads' : 'This browser cannot do this') | t }}</span>
+              </div>
+              @if (canFullScreen) {
+                <button id="screen-full" type="button" class="switch" role="switch" [attr.aria-checked]="fullScreen()" aria-labelledby="full-screen-label" (click)="toggleFullScreen()">
+                  <span class="switch__state">{{ (fullScreen() ? 'On' : 'Off') | t }}</span>
+                  <span class="switch__track"><span class="switch__thumb"></span></span>
+                </button>
+              }
+            </div>
+          </div>
+        }
       }
     </hd-tile-details>
   `,
@@ -236,8 +252,11 @@ export class ScreenSettings {
   protected readonly tabs = [
     { id: 'voice', label: 'Voice' },
     { id: 'light', label: 'Light' },
+    { id: 'screen', label: 'Screen' },
   ] as const;
-  protected readonly tab = signal<'voice' | 'light'>('voice');
+  protected readonly tab = signal<'voice' | 'light' | 'screen'>('voice');
+  protected readonly canFullScreen = !!document.fullscreenEnabled;
+  protected readonly fullScreen = signal(this.isFullScreen());
   protected readonly previewing = signal(false);
   protected readonly previewError = signal('');
   private readonly details = viewChild.required(TileDetails);
@@ -278,6 +297,16 @@ export class ScreenSettings {
   async open() {
     this.details().open();
     if (this.meter.hasCamera) this.cameras.set(await this.meter.cameras().catch(() => []));
+  }
+
+  protected isFullScreen() {
+    return !!document.fullscreenElement;
+  }
+
+  /** The switch follows the browser's fullscreenchange, as Escape or a system gesture leaves full screen too. */
+  protected toggleFullScreen() {
+    const done = this.isFullScreen() ? document.exitFullscreen() : document.documentElement.requestFullscreen({ navigationUI: 'hide' });
+    done.catch((e) => console.warn('Could not switch full screen', e));
   }
 
   protected enableLight(on: boolean) {
